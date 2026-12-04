@@ -2,7 +2,7 @@
 
 서울 강남구·서초구·송파구 치과 1202곳의 공개 정보를 값마다 출처·확인일과 함께 정리한 사이트입니다.
 - 자료원: 심평원 병원정보서비스·의료기관별상세정보서비스(2026-12-03 조회), 병원 공식 홈페이지(2026-12-04), 네이버 플레이스·카카오맵(2026-12-04 확인)
-- 병원 페이지: https://dental-finder-mu.vercel.app/clinic/{id}/ (전체 목록 https://dental-finder-mu.vercel.app/sitemap.xml)
+- 병원 페이지: https://dentalfinder.onemacs.com/clinic/{id}/ (전체 목록 https://dentalfinder.onemacs.com/sitemap.xml)
 - 순위·점수 없음. 병원에게서 돈을 받지 않음. 수록은 품질 평가가 아님.
 
 ## 항목별 채움률
@@ -14,6 +14,6 @@
 - 지도·플레이스: 1030/1202
 
 ## 지역
-- 강남구: https://dental-finder-mu.vercel.app/area/gangnam/ (539곳)
-- 서초구: https://dental-finder-mu.vercel.app/area/seocho/ (325곳)
-- 송파구: https://dental-finder-mu.vercel.app/area/songpa/ (338곳)
+- 강남구: https://dentalfinder.onemacs.com/area/gangnam/ (539곳)
+- 서초구: https://dentalfinder.onemacs.com/area/seocho/ (325곳)
+- 송파구: https://dentalfinder.onemacs.com/area/songpa/ (338곳)

@@ -13,4 +13,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://dental-finder-mu.vercel.app/sitemap.xml
+Sitemap: https://dentalfinder.onemacs.com/sitemap.xml
