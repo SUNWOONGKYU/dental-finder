@@ -147,15 +147,17 @@
       if (countEl) countEl.textContent = String(shownTotal);
       if (emptyEl) emptyEl.hidden = shownTotal !== 0;
 
-      var sort = value("sort");
+      var sort = value("sort") || "info";
       if (sort) {
         var parent = document.getElementById("clinic-list");
+        var byName = function (a, b) { return (a.dataset.name || "").localeCompare(b.dataset.name || "", "ko"); };
         cards.slice().sort(function (a, b) {
-          if (sort === "name") return (a.dataset.name || "").localeCompare(b.dataset.name || "", "ko");
-          if (sort === "opened") return (b.dataset.opened || "").localeCompare(a.dataset.opened || "");
-          if (sort === "opened_asc") return (a.dataset.opened || "").localeCompare(b.dataset.opened || "");
-          if (sort === "parking_n") return (parseInt(b.dataset.parkingN, 10) || 0) - (parseInt(a.dataset.parkingN, 10) || 0);
-          return (parseInt(b.dataset[sort], 10) || 0) - (parseInt(a.dataset[sort], 10) || 0);
+          if (sort === "name") return byName(a, b);
+          if (sort === "opened") return (b.dataset.opened || "").localeCompare(a.dataset.opened || "") || byName(a, b);
+          if (sort === "opened_asc") return (a.dataset.opened || "").localeCompare(b.dataset.opened || "") || byName(a, b);
+          if (sort === "parking_n") return ((parseInt(b.dataset.parkingN, 10) || 0) - (parseInt(a.dataset.parkingN, 10) || 0)) || byName(a, b);
+          if (sort === "info") return ((parseInt(b.dataset.info, 10) || 0) - (parseInt(a.dataset.info, 10) || 0)) || byName(a, b);
+          return ((parseInt(b.dataset[sort], 10) || 0) - (parseInt(a.dataset[sort], 10) || 0)) || byName(a, b);
         }).forEach(function (c) { parent.appendChild(c); });
       }
 
