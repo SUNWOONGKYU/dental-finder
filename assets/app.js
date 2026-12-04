@@ -176,11 +176,11 @@
     if (advBtn && toggles && window.matchMedia("(max-width: 520px)").matches) {
       toggles.classList.add("is-collapsed");
       advBtn.setAttribute("aria-expanded", "false");
-      advBtn.innerHTML = '상세 필터 · 정렬 <span aria-hidden="true">▾</span>';
+      advBtn.innerHTML = '상세 필터 <span aria-hidden="true">▾</span>';
       advBtn.addEventListener("click", function () {
         var open = toggles.classList.toggle("is-collapsed");
         advBtn.setAttribute("aria-expanded", open ? "false" : "true");
-        advBtn.innerHTML = '상세 필터 · 정렬 <span aria-hidden="true">' + (open ? "▾" : "▴") + "</span>";
+        advBtn.innerHTML = '상세 필터 <span aria-hidden="true">' + (open ? "▾" : "▴") + "</span>";
       });
     }
     form.addEventListener("change", apply);

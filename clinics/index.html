@@ -117,13 +117,14 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
         <select name="sort"><option value="info">확인 정보 많은 순</option><option value="name">이름순</option>
         <option value="opened">최근 개설순</option><option value="parking_n">주차 대수 많은 순</option></select></label>
     </div>
-    <div class="toggles">
+    <div class="filter-row toggles">
       <label class="check"><input type="checkbox" name="parking"> 주차 가능</label>
       <label class="check"><input type="checkbox" name="evening"> 평일 19시 이후</label>
       <label class="check"><input type="checkbox" name="saturday"> 토요일 진료</label>
       <label class="check"><input type="checkbox" name="spec"> 전문의 있음</label>
       <label class="check"><input type="checkbox" name="ct"> 콘빔CT</label>
     </div>
+    <button class="btn btn-line btn-sm adv-btn" type="button" data-adv="1" aria-expanded="false">상세 필터</button>
   </form>
   <p class="list-meta"><span><b id="result-count">1202</b>곳 <span class="muted">· 심평원 공개자료 + 홈페이지·플레이스 보완</span></span></p>
   <div class="clinic-grid" id="clinic-list">
@@ -24196,7 +24197,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-04</span> 13:45</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-04</span> 13:57</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
