@@ -46,7 +46,15 @@ export const onRequestGet = async ({ request, env }) => {
     if (!data) return json({ ok: false, error: "empty_response" }, 502);
     const out = { ok: true, ...data };
     if (url.searchParams.get("debug") === "1") {
-      out.debug = { ua: request.headers.get("User-Agent") || "", country: (request.cf && request.cf.country) || null };
+      const hdrs = {};
+      for (const [k, v] of request.headers) hdrs[k] = v;
+      const cf = request.cf || {};
+      out.debug = {
+        ua: request.headers.get("User-Agent") || "",
+        country: cf.country || null,
+        cf: Object.fromEntries(Object.entries(cf).filter(([k]) => /bot|agent|client|verified/i.test(k))),
+        headers: hdrs,
+      };
     }
     return json(out);
   } catch (e) {
