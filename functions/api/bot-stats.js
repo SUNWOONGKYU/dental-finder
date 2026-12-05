@@ -93,17 +93,23 @@ const handleGet = async ({ request, env }) => {
         p_clinic_ids: clinicIds.length ? clinicIds : null,
       }),
     });
-    const text = await res.text();
     if (!res.ok) {
+      const text = await res.text();
       return json({ ok: false, error: "supabase_" + res.status,
                     content_type: res.headers.get("content-type") || "",
                     detail: text.slice(0, 300) }, 502);
     }
+    /* 큰 집계를 워커에서 다시 파싱·직렬화하지 않고 그대로 흘려보낸다.
+       (2026-12-05: 운영자 토큰으로 호출하면 이 지점에서 502 플랫폼 오류가 났다) */
+    if (url.searchParams.get("debug") !== "1") {
+      return new Response(res.body, { status: 200, headers: HEADERS });
+    }
+    const text = await res.text();
     const data = text ? JSON.parse(text) : null;
     if (!data) return json({ ok: false, error: "empty_response" }, 502);
     if (data && data.ok === false) return json(data, 403);
     const out = { ok: true, ...data };
-    if (url.searchParams.get("debug") === "1") {
+    if (true) {
       // 호출자 자신의 UA·국가만 돌려본다(다른 방문자 정보는 담지 않는다).
       out.debug = {
         ua: request.headers.get("User-Agent") || "",
