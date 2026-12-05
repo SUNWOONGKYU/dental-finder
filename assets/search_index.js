@@ -277,6 +277,7 @@
   function show(data) {
     var g = $("[data-si-gate]"); if (g) g.hidden = true;
     var app = $("[data-si-app]"), sum = $("[data-si-sum]"), state = $("[data-si-state]");
+    $all("[data-si-member-only]").forEach(function (e) { e.hidden = false; });
     app.hidden = false;
     if (!data.latest) {
       sum.hidden = true; state.hidden = false;
