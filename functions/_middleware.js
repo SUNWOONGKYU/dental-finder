@@ -109,6 +109,9 @@ const SCANNER_PATHS = [
   /\.php$/i,
   /\.(asp|aspx|jsp|cgi|env|bak|old|save|sql|gz|zip|tar|log)$/i,
   /^\/_next\//i,
+  /^\/_/i,                      // 사이트에 없는 _로 시작하는 경로(_environment, _profiler …)
+  /phpinfo/i,
+  /(key|credential|service-account|gcp)[-_a-z0-9]*\.json$/i,
   /^\/storage\//i,
   /^\/api\/v\d+/i,
 ];

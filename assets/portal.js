@@ -444,6 +444,12 @@
     var form = $("[data-bp-submit]", panel);
     var msg = $("[data-bp-submit-msg]", panel);
     var check = $("[data-bp-check]", panel);
+    // 확인일은 오늘로 미리 채워 두고, 필요하면 고친다.
+    try {
+      var d = new Date();
+      var p2 = function (v) { return (v < 10 ? "0" : "") + v; };
+      form.verified_on.value = d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+    } catch (e) {}
     function scan() {
       var text = (form.title.value || "") + " " + (form.body.value || "");
       var blocked = BLOCK.filter(function (t) { return text.indexOf(t) >= 0; });
