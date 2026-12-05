@@ -363,35 +363,16 @@
                  !(card._lunch && nowInfo.wd <= 5 && card._lunch.o <= nowInfo.mins && nowInfo.mins < card._lunch.c);
           }
         }
-        card.hidden = !ok;
-        if (ok) {
-          shownTotal++;
-          if (r) {
-            var rem = r.c - nowInfo.mins;
-            if (rem > 0 && rem <= 60) card.setAttribute("data-now", "마감 " + rem + "분 전");
-            else card.removeAttribute("data-now");
-          } else {
-            card.removeAttribute("data-now");
-          }
+        card._ok = ok;
+        if (ok) shownTotal++;
+        if (ok && r && nowInfo) {
+          var rem = r.c - nowInfo.mins;
+          if (rem > 0 && rem <= 60) card.setAttribute("data-now", "마감 " + rem + "분 전");
+          else card.removeAttribute("data-now");
         } else {
           card.removeAttribute("data-now");
         }
       });
-
-      var limit = shown, shownEl;
-      cards.forEach(function (card) {
-        if (card.hidden) return;
-        if (shownEl === undefined) shownEl = 0;
-        if (shownEl >= limit) { card.hidden = true; return; }
-        shownEl++;
-      });
-      if (moreBtn) {
-        var rest = Math.max(0, shownTotal - limit);
-        moreBtn.hidden = rest === 0;
-        moreBtn.textContent = rest ? "더 보기 (" + rest + "곳 남음)" : "더 보기";
-      }
-      if (countEl) countEl.textContent = String(shownTotal);
-      if (emptyEl) emptyEl.hidden = shownTotal !== 0;
 
       var sort = value("sort") || "info";
       var sortSig = sort + "|" + day;
@@ -407,7 +388,23 @@
           return ((parseInt(y.dataset.info, 10) || 0) - (parseInt(x.dataset.info, 10) || 0)) || byName(x, y);
         };
         cards.slice().sort(cmp).forEach(function (c) { parent.appendChild(c); });
+        cards = Array.prototype.slice.call(parent.children);   // DOM 순서(정렬 결과)를 다시 기준으로
       }
+
+      /* 자르기는 정렬 뒤에 — 정렬 기준 상위가 먼저 보이게 (2026-12-05) */
+      var seen = 0;
+      cards.forEach(function (card) {
+        if (!card._ok || seen >= shown) { card.hidden = true; return; }
+        card.hidden = false;
+        seen++;
+      });
+      if (moreBtn) {
+        var rest = Math.max(0, shownTotal - seen);
+        moreBtn.hidden = rest === 0;
+        moreBtn.textContent = rest ? "더 보기 (" + rest + "곳 남음)" : "더 보기";
+      }
+      if (countEl) countEl.textContent = String(shownTotal);
+      if (emptyEl) emptyEl.hidden = shownTotal !== 0;
 
       /* 결과 요약 한 줄 — 조건과 전체 건수를 함께 (미확인 제외를 밝힌다) */
       if (summaryEl) {
