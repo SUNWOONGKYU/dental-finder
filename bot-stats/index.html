@@ -359,7 +359,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .si-adm .ok{color:#0E7A4F;font-weight:700}.si-adm .bad{color:#B42318;font-weight:700}
 .si-adm .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px}
 </style>
-<script src="/assets/search_index_admin.js?v=202612052344" defer></script>
+<script src="/assets/search_index_admin.js?v=202612052351" defer></script>
 <p class="bs-foot"><a class="btn btn-line btn-sm" href="/briefings/admin/">공식 브리핑 승인 화면 →</a></p>
   </div>
 </div>
@@ -637,34 +637,26 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     if(!TOKEN) return;
     var ah={Authorization:'Bearer '+TOKEN};
     loadClinics().then(function(){
-      var qs=query();
-      var ids=idsForFilters();
       var body={p_portal_key:'dental-finder',p_days:state.days,p_class:state.cls,p_bot:state.bot||null,
                 p_types:state.types.length?state.types:null,p_district:state.district||null,
-                p_clinic_ids:(ids&&state.q)?ids:null};
+                p_clinic_ids:null};
+      var ids=idsForFilters();
+      if(ids && state.q) body.p_clinic_ids=ids;
       /* 집계는 Supabase RPC 를 브라우저에서 직접 부른다. 운영자 권한은 RPC 안에서 다시 검사한다.
-         Pages Function(/api/bot-stats)을 거치면 502 플랫폼 오류로 떨어져 화면이 비는 문제가 있었다(2026-12-05).
-         직접 호출이 막히는 환경에서는 기존 API 로 한 번 더 시도한다. */
-      var directErr='';
-      var direct = fetch(SUPABASE_URL+'/rest/v1/rpc/portal_dashboard_stats',
-          {method:'POST',cache:'no-store',headers:authHeaders(TOKEN),body:JSON.stringify(body)})
-        .then(jsonOf).then(function(d){
-          if(d && d.ok!==true && d.totals) d.ok=true;      // RPC 응답에는 ok 필드가 없다
-          if(d && d.ok===true) return d;
-          directErr='RPC HTTP '+(d&&d.__status)+' '+(d?(d.message||d.hint||d.details||d.error||''):'');
-          return fetch('/api/bot-stats?'+qs,{cache:'no-store',headers:ah}).then(jsonOf);
-        })
-        .catch(function(e){ directErr='RPC 예외 '+(e&&e.message||e);
-          return fetch('/api/bot-stats?'+qs,{cache:'no-store',headers:ah}).then(jsonOf); });
-      var first=Promise.all([
-        direct,
+         Pages Function(/api/bot-stats)을 거치면 502 플랫폼 오류로 떨어져 화면이 비었다(2026-12-05). */
+      return Promise.all([
+        fetch(SUPABASE_URL+'/rest/v1/rpc/portal_dashboard_stats',
+              {method:'POST',cache:'no-store',headers:authHeaders(TOKEN),body:JSON.stringify(body)}).then(jsonOf),
         fetch('/api/search-stats?days='+state.days,{cache:'no-store',headers:ah}).then(jsonOf).catch(function(){return null;})
       ]);
-      return first;
     }).then(function(a){
       if (seq!==reqSeq) return;
       var d=a[0], s=a[1];
-      if(!d||d.ok!==true){ fail((d&&d.error?d.error:'응답 오류'+(d&&d.__status?' (HTTP '+d.__status+')':''))+(directErr?' · '+directErr:'')); return; }
+      if(d && d.ok!==true && d.totals) d.ok=true;      // RPC 응답에는 ok 필드가 없다
+      if(!d||d.ok!==true){
+        fail('RPC HTTP '+(d&&d.__status)+' '+(d?(d.message||d.hint||d.details||d.code||d.error||JSON.stringify(d).slice(0,160)):'응답 없음'));
+        return;
+      }
       window.__searchStats = (s&&s.ok)?s:{total:0};
       render(d);
       if (s && s.ok) renderSearch(s); else renderSearch({});
@@ -739,7 +731,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 23:44</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 23:51</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -753,6 +745,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612052344" defer></script>
+<script src="/assets/app.js?v=202612052351" defer></script>
 </body>
 </html>
