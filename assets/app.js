@@ -109,6 +109,35 @@
       moreBtn.addEventListener("click", function () { shown += 120; apply(); });
     }
 
+    /* 사이트 내 검색 기록 — 운영자 대시보드 전용. IP·쿠키는 보내지 않는다.
+       타이핑이 멈춘 뒤 1.2초에 한 번만, 같은 검색은 다시 보내지 않는다. */
+    var logTimer = null, lastLogged = "";
+    function logSearch(total) {
+      var payload = { keyword: (form.elements.q ? form.elements.q.value : "").trim(), filters: {}, result_count: total, source: "clinics" };
+      var gu = value("gu"), treat = value("treat");
+      if (gu) payload.filters.gu = gu;
+      if (treat) payload.filters.treat = treat;
+      ["parking", "evening", "saturday", "sunday", "spec", "ct"].forEach(function (n) {
+        if (form.elements[n] && form.elements[n].checked) payload.filters[n] = "1";
+      });
+      if (!payload.keyword && !Object.keys(payload.filters).length) return;
+      var sig = JSON.stringify(payload);
+      if (sig === lastLogged) return;
+      lastLogged = sig;
+      try {
+        fetch("/api/search-log", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    function scheduleLog(total) {
+      clearTimeout(logTimer);
+      logTimer = setTimeout(function () { logSearch(total); }, 1200);
+    }
+
     function apply() {
       var gu = value("gu"), treat = value("treat"), q = value("q");
       var need = ["parking", "evening", "saturday", "sunday", "spec", "ct"].filter(function (n) {
@@ -168,6 +197,7 @@
       try {
         history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp.toString() : ""));
       } catch (e) {}
+      scheduleLog(shownTotal);
     }
 
     var advBtn = document.querySelector("[data-adv]");

@@ -1,5 +1,7 @@
 /**
- * 덴탈 파인더 — 검색엔진·AI 검색봇 접속 수집 미들웨어 (Cloudflare Pages Functions)
+ * Finder World 포털 엔진 v1 — 검색엔진·AI 검색봇 접속 수집 미들웨어 (Cloudflare Pages Functions)
+ * 1호 덴탈 파인더(portal_key = 'dental-finder')에서 검증하고, 2호 이후 카테고리는
+ * PORTAL_KEY 상수만 바꿔 그대로 복제한다.
  *
  * 하는 일
  *   HTML 페이지와 robots.txt·llms.txt·sitemap.xml 요청만 골라,
@@ -10,6 +12,11 @@
  *   - 개인정보를 저장하지 않는다: IP·쿠키·전체 UA 를 저장하지 않고
  *     경로·페이지 유형·치과 ID·봇 이름·분류·국가코드·시각만 남긴다.
  *   - 기록 실패가 페이지 응답에 영향을 주지 않는다(모든 예외를 삼킨다).
+ *
+ * 스캐너 분리 (2026-12-05)
+ *   /.env, /.git/config, /wp-login.php, /firebase-key.json 같은 취약점 스캔 경로는
+ *   Chrome UA 로 들어와도 사람(human)으로 세지 않는다. 경로를 먼저 보고
+ *   bot_class='scanner' · bot_name='scanner' 로 따로 모은다.
  *
  * 환경변수(Cloudflare Pages → Settings → Environment variables)
  *   SUPABASE_URL       (없으면 아래 기본값)
@@ -22,6 +29,9 @@ const DEFAULT_SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtaXlxZmtjb3Fkbmt4am54aWp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwMjgwNjYsImV4cCI6MjA4NTYwNDA2Nn0.f7CCtWxojyvvbmlG-zwujDIylqjqhBpE11uI1J8Vrj4";
 
 const TABLE = "df_bot_visits";
+
+// 카테고리(포털) 식별자 — 2호 여가 등은 이 값만 바꾼다.
+const PORTAL_KEY = "dental-finder";
 
 /* ── 봇 분류 ─────────────────────────────────────────────────────────────
    AI 목록을 먼저 본다. 그래야 Applebot-Extended 가 Applebot(검색)으로,
@@ -63,6 +73,50 @@ const SEARCH_BOTS = [
   ["SeznamBot", /SeznamBot/i],
 ];
 
+/* 스캐너가 훑는, 이 사이트에 존재하지 않는 경로.
+   UA 가 Chrome 이어도 사람으로 세지 않는다. */
+const SCANNER_PATHS = [
+  /^\/\.(env|git|svn|hg|aws|ssh|docker|vscode|idea|DS_Store|htaccess|htpasswd|npmrc|bash_history|profile)/i,
+  /^\/wp-/i,
+  /^\/wordpress/i,
+  /^\/xmlrpc\.php/i,
+  /^\/php/i,
+  /^\/pma/i,
+  /^\/myadmin/i,
+  /^\/phpmyadmin/i,
+  /^\/firebase/i,
+  /^\/config(\.|\/|$)/i,
+  /^\/admin/i,
+  /^\/administrator/i,
+  /^\/cgi-bin/i,
+  /^\/vendor\//i,
+  /^\/backup/i,
+  /^\/db(\.|\/|$)/i,
+  /^\/sql(\.|\/|$)/i,
+  /^\/dump/i,
+  /^\/actuator/i,
+  /^\/hudson/i,
+  /^\/jenkins/i,
+  /^\/boaform/i,
+  /^\/owa\//i,
+  /^\/autodiscover/i,
+  /^\/solr\//i,
+  /^\/console/i,
+  /^\/manager\//i,
+  /^\/telescope/i,
+  /^\/server-status/i,
+  /^\/\.well-known\/security\.txt$/i,
+  /\.php$/i,
+  /\.(asp|aspx|jsp|cgi|env|bak|old|save|sql|gz|zip|tar|log)$/i,
+  /^\/_next\//i,
+  /^\/storage\//i,
+  /^\/api\/v\d+/i,
+];
+
+function isScannerPath(path) {
+  return SCANNER_PATHS.some((re) => re.test(path));
+}
+
 function classifyBot(ua) {
   if (!ua) return { bot_name: "unknown", bot_class: "other" };
   for (const [name, re] of AI_BOTS) if (re.test(ua)) return { bot_name: name, bot_class: "ai_bot" };
@@ -79,7 +133,7 @@ function classifyBot(ua) {
 /* ── 경로 → 페이지 유형 ──────────────────────────────────────────────────
    page_type: home | clinics | clinic | area | condition | station |
               treatment | qna | method | about | correct | guide |
-              system | other
+              briefing | system | other
    clinic_id: /clinic/{id}/ 에서 추출 (치과별 집계용) */
 function classifyPage(path) {
   if (path === "/" || path === "/index.html") return ["home", null];
@@ -100,6 +154,7 @@ function classifyPage(path) {
   if (seg[0] === "method") return ["method", null];
   if (seg[0] === "about") return ["about", null];
   if (seg[0] === "correct") return ["correct", null];
+  if (seg[0] === "briefings") return ["briefing", null];
   if (seg[0] === "guide" || seg[0] === "community") return ["guide", null];
   if (path === "/robots.txt" || path === "/llms.txt" || path === "/sitemap.xml") return ["system", null];
   if (/\.(html|txt|xml)$/i.test(path)) return ["system", null];
@@ -110,6 +165,7 @@ function classifyPage(path) {
 const SKIP = [
   /^\/assets\//,
   /^\/bot-stats(\/|$)/,
+  /^\/briefings\/admin(\/|$)/,
   /^\/api(\/|$)/,
   /^\/favicon\.ico$/,
   /\.(css|js|mjs|png|jpe?g|gif|svg|ico|woff2?|ttf|webp|avif|map)$/i,
@@ -145,14 +201,17 @@ export const onRequest = async (context) => {
       const path = rawPath;
       if (!SKIP.some((re) => re.test(path))) {
         const [page_type, clinic_id] = classifyPage(path);
-        const { bot_name, bot_class } = classifyBot(userAgent);
+        const bot = isScannerPath(path)
+          ? { bot_name: "scanner", bot_class: "scanner" }
+          : classifyBot(userAgent);
         const cf = request.cf || {};
         const row = {
+          portal_key: PORTAL_KEY,
           path: path.slice(0, 300),
           page_type,
           clinic_id,
-          bot_name,
-          bot_class,
+          bot_name: bot.bot_name,
+          bot_class: bot.bot_class,
           country: cf.country || null,
         };
         waitUntil(save(row, env).catch(() => {}));

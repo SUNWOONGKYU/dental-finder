@@ -74,7 +74,7 @@
 - 거여역 인근 10곳: https://dentalfinder.onemacs.com/station/geoyeo/
 - 고속터미널역 인근 10곳: https://dentalfinder.onemacs.com/station/express-terminal/
 
-### 진료 가이드
+### 치과의료 지식
 - 임플란트: https://dentalfinder.onemacs.com/treatments/implant/
 - 치아교정: https://dentalfinder.onemacs.com/treatments/orthodontics/
 - 충치치료: https://dentalfinder.onemacs.com/treatments/caries/
@@ -100,6 +100,12 @@
 - 토요일 오후에 가면 진료시간이나 초진 접수 마감이 다를 수 있나요?: https://dentalfinder.onemacs.com/qna/saturday-first-visit/
 - 예약이 필수인 치과인지 어떻게 알 수 있나요?: https://dentalfinder.onemacs.com/qna/booking-required/
 - 치과 홈페이지가 이미지로만 되어 있으면 왜 AI 검색에서 불리한가요?: https://dentalfinder.onemacs.com/qna/image-only-homepage/
+
+### 공식 브리핑 (치과 회원 제출 · 운영자 팩트 심사 승인)
+- 전체: https://dentalfinder.onemacs.com/briefings/
+- 승인된 글만 게시됩니다. 각 글에 작성 치과·확인일·근거 출처와 「팩트 심사 통과」 표시가 붙습니다.
+- 치과 상세 페이지(/clinic/{id}/)에도 그 치과의 승인 브리핑이 함께 표시됩니다.
+- 운영자 승인 화면은 검색에 노출하지 않습니다.
 
 ### 병원 상세
 - 형식: https://dentalfinder.onemacs.com/clinic/{id}/ (전체 URL은 sitemap.xml)

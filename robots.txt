@@ -2,70 +2,84 @@ User-agent: *
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: Yeti
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: Claude-User
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 User-agent: CCBot
 Allow: /
 Disallow: /bot-stats/
 Disallow: /api/
+Disallow: /briefings/admin/
 
 Sitemap: https://dentalfinder.onemacs.com/sitemap.xml
