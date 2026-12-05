@@ -87,6 +87,13 @@
     var chron = runs.slice().reverse();
     if (!chron.length) return "";
     var keys = models.map(function (m) { return m.model_key; });
+    chron.forEach(function (r) {
+      Object.keys(r.model_totals || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+    });
+    function label(k) {
+      var m = models.filter(function (x) { return x.model_key === k; })[0];
+      return m ? shortModel(m) : k;
+    }
     var W = 720, H = 230, L = 46, R = 12, T = 16, B = 34, iw = W - L - R, ih = H - T - B;
     var n = chron.length;
     function px(i) { return L + (n > 1 ? iw * (i + 0.5) / n : iw / 2); }
@@ -105,15 +112,15 @@
         var y = py(c, 50);
         bars += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw - 2).toFixed(1) +
           '" height="' + (T + ih - y).toFixed(1) + '" rx="3" fill="' + COLORS[mi % COLORS.length] + '"><title>' +
-          esc(shortModel(models[mi])) + ' ' + c + '건</title></rect>';
+          esc(label(keys[mi])) + ' ' + c + '건</title></rect>';
         bars += '<text x="' + (x + (bw - 2) / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" font-size="9" text-anchor="middle" fill="#555">' + c + '</text>';
       });
     });
     var xlab = chron.map(function (r, i) {
       return '<text x="' + px(i).toFixed(1) + '" y="' + (H - 14) + '" font-size="10" text-anchor="middle" fill="#666">' + r.run_no + '회</text>';
     }).join("");
-    var legend = models.map(function (m, i) {
-      return '<span><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(shortModel(m)) + '</span>';
+    var legend = keys.map(function (k, i) {
+      return '<span><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(label(k)) + '</span>';
     }).join("");
     var barChart = '<div class="si-chart"><h3>모델별 언급 건수</h3>' +
       '<p class="cap">회차마다 각 모델 50문 중 치과 이름이 나온 답변 수(최대 50건).</p>' +
@@ -173,9 +180,16 @@
   function renderTable(data) {
     var models = data.models || [];
     var keys = models.map(function (m) { return m.model_key; });
+    (data.runs || []).forEach(function (r) {
+      Object.keys(r.model_totals || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+    });
+    function label(k) {
+      var m = models.filter(function (x) { return x.model_key === k; })[0];
+      return m ? shortModel(m) : k;
+    }
     var clinics = data.clinics || [];
     var head = "<tr><th class=\"num\">순위</th><th>치과</th><th class=\"num\">통합</th>" +
-      models.map(function (m) { return '<th class="num">' + esc(shortModel(m)) + '<br><small>/50건</small></th>'; }).join("") +
+      keys.map(function (k) { return '<th class="num">' + esc(label(k)) + '<br><small>/50건</small></th>'; }).join("") +
       '<th class="num">GEO<br><small>/' + (35 * (data.latest ? data.latest.model_count : 2)) + '건</small></th>' +
       '<th class="num">AEO<br><small>/' + (15 * (data.latest ? data.latest.model_count : 2)) + '건</small></th>' +
       '<th class="num">SEO<br><small>/20개</small></th><th class="num">전주 대비</th></tr>';
