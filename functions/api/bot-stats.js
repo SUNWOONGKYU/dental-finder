@@ -46,14 +46,10 @@ export const onRequestGet = async ({ request, env }) => {
     if (!data) return json({ ok: false, error: "empty_response" }, 502);
     const out = { ok: true, ...data };
     if (url.searchParams.get("debug") === "1") {
-      const hdrs = {};
-      for (const [k, v] of request.headers) hdrs[k] = v;
-      const cf = request.cf || {};
+      // 호출자 자신의 UA·국가만 돌려본다(다른 방문자 정보는 담지 않는다).
       out.debug = {
         ua: request.headers.get("User-Agent") || "",
-        country: cf.country || null,
-        cf: Object.fromEntries(Object.entries(cf).filter(([k]) => /bot|agent|client|verified/i.test(k))),
-        headers: hdrs,
+        country: (request.cf && request.cf.country) || null,
       };
     }
     return json(out);
