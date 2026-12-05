@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "잇몸치료", "item": "https://dentalfinder.onemacs.com/treatments/perio/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "잇몸치료", "item": "https://dentalfinder.onemacs.com/treatments/perio/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "잇몸치료", "url": "https://dentalfinder.onemacs.com/treatments/perio/", "inLanguage": "ko-KR", "description": "잇몸치료(치주치료)는 잇몸 염증과 치주낭을 관리해 치아를 유지하는 치료입니다. 스케일링·치근활택술 등 단계가 있고, 생활 관리가 결과에 큰 영향을 줍니다.", "dateModified": "2026-12-05", "lastReviewed": "2026-12-05", "audience": {"@type": "Patient"}, "isPartOf": {"@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/"}, "citation": [{"@type": "CreativeWork", "name": "질병관리청 국가건강정보포털", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716"}, {"@type": "CreativeWork", "name": "대한치주과학회 (대국민 페이지)", "url": "https://www.kperio.org/patient/disease.php"}, {"@type": "CreativeWork", "name": "대한치주과학회 (대국민 FAQ)", "url": "https://www.kperio.org/bbs/board.php?tbl=ffaq"}, {"@type": "CreativeWork", "name": "NIDCR / NIH", "url": "https://www.nidcr.nih.gov/health-info/gum-disease"}, {"@type": "CreativeWork", "name": "ADA MouthHealthy.org", "url": "https://www.mouthhealthy.org/all-topics-a-z/scaling-and-root-planing"}, {"@type": "CreativeWork", "name": "대한치주과학회 (대국민 페이지)", "url": "https://www.kperio.org/patient/General.php"}, {"@type": "CreativeWork", "name": "WHO (세계보건기구) 구강건강 데이터 포털 (Global Oral Health Status Report 2022 기반)", "url": "https://www.who.int/data/gho/data/themes/oral-health-data-portal"}, {"@type": "CreativeWork", "name": "대한치과의사협회", "url": "https://www.kda.or.kr/kda/kdaNews/kdaPress/board_read.kda?board_key=39861"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -186,8 +215,29 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="clinic-title">잇몸치료</h1>
   <p class="clinic-sum">잇몸치료(치주치료)는 잇몸 염증과 치주낭을 관리해 치아를 유지하는 치료입니다. 스케일링·치근활택술 등 단계가 있고, 생활 관리가 결과에 큰 영향을 줍니다.</p>
   <section class="block"><h2>상담 전에 확인할 것</h2><ul class="plain-list"><li>치주낭 측정 결과를 수치로 보여주는지</li><li>단계별 치료 계획과 각 단계 비용</li><li>재검사 주기와 관리 방법 안내</li><li>흡연·전신질환이 치료에 미치는 영향 설명</li></ul></section>
-  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>스케일링은 연 1회 건강보험이 적용되며(만 19세 이상, 조건 충족 시), 치주질환 치료는 단계와 조건에 따라 급여 범위가 다릅니다.</p>
-    <p class="srcline">출처 · 국민건강보험공단 — 치주질환 치료 급여 안내</p></section>
+  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>스케일링은 연 1회 건강보험이 적용되며(만 19세 이상, 조건 충족 시), 치주질환 치료는 단계와 조건에 따라 급여 범위가 다릅니다.</p><p class="srcline">출처 · 국민건강보험공단 — 치주질환 치료 급여 안내</p></section>
+  <section class="block" id="authoritative"><h2>공신력 자료로 확인한 사실</h2>
+<ul class="auth-list">
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>잇몸병은 잇몸에만 염증이 있는 치은염과, 잇몸뼈까지 파괴된 치주염으로 나뉩니다. 치은염은 치석 제거와 위생 관리로 회복되지만, 치주염은 원상 회복이 어렵습니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716" target="_blank" rel="noopener nofollow" title="잇몸병(치주질환)">질병관리청 국가건강정보포털</a> · <a href="https://www.kperio.org/patient/disease.php" target="_blank" rel="noopener nofollow" title="치주병이란 / 치주병의 진단 및 치료법">대한치주과학회 (대국민 페이지)</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>치료 후에도 3~6개월 간격의 유지 관리가 필요합니다. 학회는 위험도가 높으면 3~4개월, 낮으면 6~9개월 간격의 관리를 권고합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716" target="_blank" rel="noopener nofollow" title="잇몸병(치주질환)">질병관리청 국가건강정보포털</a> · <a href="https://www.kperio.org/bbs/board.php?tbl=ffaq" target="_blank" rel="noopener nofollow" title="FAQ 치주질환상담 (유지관리 주기·약물치료·잇몸치료 보험 등)">대한치주과학회 (대국민 FAQ)</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>흡연은 가장 중요한 위험요인 중 하나로, 치료 효과를 떨어뜨리고 예후를 나쁘게 합니다. 당뇨와 비만도 위험을 높입니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716" target="_blank" rel="noopener nofollow" title="잇몸병(치주질환)">질병관리청 국가건강정보포털</a> · <a href="https://www.nidcr.nih.gov/health-info/gum-disease" target="_blank" rel="noopener nofollow" title="Periodontal (Gum) Disease">NIDCR / NIH</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>건강한 잇몸은 치아 주위 주머니(치주낭)가 보통 1~3mm입니다. 더 깊으면 치주질환의 신호일 수 있어 치주낭 측정과 방사선 검사로 평가합니다.<span class="auth-src">출처 · <a href="https://www.nidcr.nih.gov/health-info/gum-disease" target="_blank" rel="noopener nofollow" title="Periodontal (Gum) Disease">NIDCR / NIH</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716" target="_blank" rel="noopener nofollow" title="잇몸병(치주질환)">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>잇몸 주머니가 깊으면 일반 스케일링으로는 닿지 않아 스케일링과 치근활택술(딥클리닝)이 필요합니다. 방문이 여러 번 필요할 수 있고 국소마취를 하기도 합니다.<span class="auth-src">출처 · <a href="https://www.mouthhealthy.org/all-topics-a-z/scaling-and-root-planing" target="_blank" rel="noopener nofollow" title="Scaling and Root Planing">ADA MouthHealthy.org</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716" target="_blank" rel="noopener nofollow" title="잇몸병(치주질환)">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>치주질환은 심혈관질환·당뇨·조산 등 전신질환과 연관되어 보고되고 있습니다. 학회는 치주병이 있는 사람에게서 심근경색 발병률이 3.8배 증가했다는 보고가 있다고 안내합니다.<span class="auth-src">출처 · <a href="https://www.kperio.org/patient/General.php" target="_blank" rel="noopener nofollow" title="잇몸질환이란 — 전신질환과 치주병">대한치주과학회 (대국민 페이지)</a></span></li>
+</ul>
+<h3>숫자로 보는 기준</h3><div class="num-grid">
+<div class="num-card"><span class="num-label">19세 이상 성인 치주질환 유병률</span><b>23.4%</b><span class="num-context">국민건강영양조사 제7기 3차년도(2018) 구강검사. 남성 50대 49.7%, 60대 55.2%, 70대 이상 53.2%로 연령이 높을수록 급격히 올라갑니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716" target="_blank" rel="noopener nofollow" title="잇몸병(치주질환)">질병관리청 국가건강정보포털</a></span></div>
+<div class="num-card"><span class="num-label">전 세계 중증 치주질환 인구</span><b>약 10억 명(2019년 추산)</b><span class="num-context">WHO 구강건강 데이터 포털(Global Oral Health Status Report 2022). 같은 자료에서 구강질환으로 영향을 받는 인구는 35억 명입니다.</span><span class="auth-src">출처 · <a href="https://www.who.int/data/gho/data/themes/oral-health-data-portal" target="_blank" rel="noopener nofollow" title="Oral health — Key figures">WHO (세계보건기구) 구강건강 데이터 포털 (Global Oral Health Status Report 2022 기반)</a></span></div>
+<div class="num-card"><span class="num-label">국내 치주질환 진료 규모</span><b>2024년 진료환자 2,404만 명(전체 5,302만 명의 약 45%), 총진료비 6조 1,973억 원</b><span class="num-context">국민건강보험공단 &#39;2025년 지역별 의료이용 통계연보&#39;를 인용한 대한치과의사협회 보도자료(<span class="nb">2026-11-30</span>). 인구 10만 명당 45,336명으로 고혈압(15,380명)의 약 2.9배입니다.</span><span class="auth-src">출처 · <a href="https://www.kda.or.kr/kda/kdaNews/kdaPress/board_read.kda?board_key=39861" target="_blank" rel="noopener nofollow" title="성인 10명 중 7명 이상이 놓치는 &#39;연 1회 스케일링 건강보험 혜택&#39;, 12월 31일 소멸 (보도자료)">대한치과의사협회</a></span></div>
+</div>
+<h3>오해와 진실</h3><div class="myth-list">
+<div class="myth-card"><p class="myth"><b>오해</b> 잇몸에서 피가 나면 가글과 약으로 치료할 수 있다.</p><p class="truth"><b>사실</b> 원인인 치태·치석을 물리적으로 제거해야 합니다. 학회는 먹는 약만으로는 치주질환이 치료되지 않으며 스케일링·잇몸치료·수술이 필요하고, 약물은 보조적이라고 안내합니다.</p><span class="auth-src">출처 · <a href="https://www.kperio.org/bbs/board.php?tbl=ffaq" target="_blank" rel="noopener nofollow" title="FAQ 치주질환상담 (유지관리 주기·약물치료·잇몸치료 보험 등)">대한치주과학회 (대국민 FAQ)</a></span></div>
+</div>
+<p class="srcline auth-foot">출처 기관 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716" target="_blank" rel="noopener nofollow" title="잇몸병(치주질환)">질병관리청 국가건강정보포털</a> · <a href="https://www.kperio.org/patient/disease.php" target="_blank" rel="noopener nofollow" title="치주병이란 / 치주병의 진단 및 치료법">대한치주과학회 (대국민 페이지)</a> · <a href="https://www.kperio.org/bbs/board.php?tbl=ffaq" target="_blank" rel="noopener nofollow" title="FAQ 치주질환상담 (유지관리 주기·약물치료·잇몸치료 보험 등)">대한치주과학회 (대국민 FAQ)</a> · <a href="https://www.nidcr.nih.gov/health-info/gum-disease" target="_blank" rel="noopener nofollow" title="Periodontal (Gum) Disease">NIDCR / NIH</a> · <a href="https://www.mouthhealthy.org/all-topics-a-z/scaling-and-root-planing" target="_blank" rel="noopener nofollow" title="Scaling and Root Planing">ADA MouthHealthy.org</a> · <a href="https://www.who.int/data/gho/data/themes/oral-health-data-portal" target="_blank" rel="noopener nofollow" title="Oral health — Key figures">WHO (세계보건기구) 구강건강 데이터 포털 (Global Oral Health Status Report 2022 기반)</a> · <a href="https://www.kda.or.kr/kda/kdaNews/kdaPress/board_read.kda?board_key=39861" target="_blank" rel="noopener nofollow" title="성인 10명 중 7명 이상이 놓치는 &#39;연 1회 스케일링 건강보험 혜택&#39;, 12월 31일 소멸 (보도자료)">대한치과의사협회</a> · 확인일 <span class="nb"><span class="nb">2026-12-05</span></span></p>
+<p class="auth-note">위 문장은 공공기관·학회·국제기구·체계적 문헌고찰 자료의 사실을 우리 문장으로 요약한 것입니다(원문 복제 아님). 기관명을 누르면 원문으로 갑니다. 이 사이트는 진단·치료를 대신하지 않습니다.</p>
+</section>
+  
+  
   <section class="block"><h2>이 분야 전문의를 신고한 치과 62곳</h2>
     <p class="clinic-sum">치주과 전문의를 1명 이상 심평원에 신고한 치과입니다(강남구 31곳 · 서초구 18곳 · 송파구 13곳).
     전문의 보유는 이 치료를 한다는 뜻이 아니므로, 실제 시술 가능 여부·장비·비용은 병원에 확인해야 합니다.</p>
@@ -195,7 +245,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가야치과병원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 177, 4~6층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-02" data-booking="0">
   <div class="card-top">
@@ -216,7 +266,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남레옹치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 415, 대동빌딩 4층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 틀니 보철 예방 구강악안면 치주 교합"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2014-05-22" data-booking="1">
   <div class="card-top">
@@ -237,7 +287,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남모아치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 543, 4층 (반포동, 국전빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치주과"
+  data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2000-04-28" data-booking="1">
   <div class="card-top">
@@ -258,7 +308,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남삼성치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 287, 석정빌딩 3층 (서초동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-09" data-booking="0">
   <div class="card-top">
@@ -279,7 +329,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남클리어치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 강남대로 406, GLASS TOWER 8,17층 (역삼동)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2017-08-23" data-booking="1">
   <div class="card-top">
@@ -300,7 +350,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남현대치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로87길 17, 마젤란 21 아스테리움 303호 (삼성동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치주과"
+  data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1998-11-06" data-booking="0">
   <div class="card-top">
@@ -321,7 +371,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="고운얼굴치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 328, 동우빌딩 701호 (역삼동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="치주과"
+  data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2013-03-27" data-booking="1">
   <div class="card-top">
@@ -342,7 +392,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="굿플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시]"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2018-11-21" data-booking="1">
   <div class="card-top">
@@ -363,7 +413,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="내곡웰치과의원" data-gu="seocho" data-addr="서울특별시 서초구 헌릉로8길 9-8, 402호 (내곡동, 내곡플라자)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치주과"
+  data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2015-03-02" data-booking="1">
   <div class="card-top">
@@ -384,7 +434,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="더이음치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 영동대로 421, 삼탄빌딩 2층 일부층 (대치동)"
   data-parking="1" data-parking-n="117"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치주과,치과보존과,통합치의학과"
+  data-sunday="0" data-treat="치주과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2026-04-07" data-booking="1">
   <div class="card-top">
@@ -405,7 +455,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="덴탑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사임당로 178, 이즈타워 3층 302호 (서초동)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치주과"
+  data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2007-06-28" data-booking="1">
   <div class="card-top">
@@ -426,7 +476,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="랭스치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 589, 3층 301호 302호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치주과"
+  data-sunday="0" data-treat="구강악안면외과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 예방 구강악안면 치주"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2022-11-07" data-booking="1">
   <div class="card-top">
@@ -447,7 +497,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="반포이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 고무래로 32, 반포트라이엄프메딕스빌딩 302호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="1982-11-23" data-booking="1">
   <div class="card-top">
@@ -468,7 +518,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="보아치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 107, 메디타워 4층 (역삼동)"
   data-parking="1" data-parking-n="20"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과교정과,치주과,치과보존과"
+  data-sunday="0" data-treat="치과교정과,치주과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2010-06-14" data-booking="0">
   <div class="card-top">
@@ -489,7 +539,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="사람사랑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 435, 13층 (서초동, 주류성빌딩)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치주과"
+  data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-09-18" data-booking="1">
   <div class="card-top">
@@ -507,81 +557,82 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">주차 10대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
   <div class="card-foot"><a href="/clinic/646/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="646" data-label="관심">관심</button></div>
 </article>
-<article class="clinic-card" data-name="아름다운치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로 225, 도곡렉슬상가 402호 (도곡동)"
-  data-parking="0" data-parking-n="0"
+<article class="clinic-card" data-name="서울의리치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로37길 130, 파크리오 제이동 4층 401호 (신천동)"
+  data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치주과,치과보존과"
+  data-sunday="0" data-treat="치주과,통합치의학과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="2" data-ct="1"
-  data-info="8" data-opened="2006-02-23" data-booking="0">
+  data-info="8" data-opened="2022-08-10" data-booking="1">
   <div class="card-top">
-    <div><h3><a href="/clinic/299/">아름다운치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 도곡동</p></div>
+    <div><h3><a href="/clinic/1015/">서울의리치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 신천동</p></div>
     <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
   </div>
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
-    <div><dt>주차</dt><dd>주차 불가(신고 0대) · 도곡렉슬상가 지하 주차장이용</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>주차 가능</dd></div>
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
-  <div class="card-foot"><a href="/clinic/299/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="299" data-label="관심">관심</button></div>
+  <div class="card-foot"><a href="/clinic/1015/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1015" data-label="관심">관심</button></div>
 </article>
-<article class="clinic-card" data-name="엘투치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 봉은사로 469, 4층 (삼성동)"
+<article class="clinic-card" data-name="서울하이안치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 학동로 335, 다른타워 5층 (논현동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치주과"
+  data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-spec="1" data-ct="1"
-  data-info="8" data-opened="2016-02-05" data-booking="0">
+  data-info="8" data-opened="2021-05-17" data-booking="1">
   <div class="card-top">
-    <div><h3><a href="/clinic/341/">엘투치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 삼성동</p></div>
+    <div><h3><a href="/clinic/252/">서울하이안치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 논현동</p></div>
     <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
   </div>
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–18:00 · 토 09:30–13:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>주차 건물 뒤편 주차장 입구 이용, 대형·SUV는 어려울 수 있습니다</dd></div>
+    <div><dt>주차</dt><dd>건물 지하 주차장과 주변 공영주차장을 이용하실 수 있습니다. 처음 오시는 길이 어려우면 대표전화로 문의해 주세요.</dd></div>
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
-  <div class="card-foot"><a href="/clinic/341/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="341" data-label="관심">관심</button></div>
+  <div class="card-foot"><a href="/clinic/252/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="252" data-label="관심">관심</button></div>
 </article>
-<article class="clinic-card" data-name="연세재신치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 일원로 41, 2층 (일원동)"
+<article class="clinic-card" data-name="송파시카고치과의원" data-gu="songpa" data-addr="서울특별시 송파구 양재대로 1164, 401호, 402호 (오금동, 홍일빌딩)"
   data-parking="0" data-parking-n="-1"
-  data-saturday="0" data-evening="1"
-  data-sunday="0" data-treat="치주과"
-  data-spec="1" data-ct="1"
-  data-info="8" data-opened="2019-02-12" data-booking="0">
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="치주과,통합치의학과" data-kw="임플란트 스케일링 잇몸 예방 치주"
+  data-spec="2" data-ct="1"
+  data-info="8" data-opened="1989-01-21" data-booking="1">
   <div class="card-top">
-    <div><h3><a href="/clinic/372/">연세재신치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 일원동</p></div>
+    <div><h3><a href="/clinic/1052/">송파시카고치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 오금동</p></div>
     <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
   </div>
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>무료</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–18:00 · 토 09:30–13:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 발렛파킹</dd></div>
   </dl>
-  <div class="card-tags"><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
-  <div class="card-foot"><a href="/clinic/372/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="372" data-label="관심">관심</button></div>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
+  <div class="card-foot"><a href="/clinic/1052/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1052" data-label="관심">관심</button></div>
 </article></div>
     <p class="listmore"><a class="btn btn-line" href="/clinics/?treat=치주과">치주과 전문의 62곳 보기</a></p>
     <div class="chips"><a class="chip-link" href="/area/gangnam/specialist/">강남구 전문의 보유 <b>207</b></a>
       <a class="chip-link" href="/area/seocho/specialist/">서초구 <b>132</b></a>
       <a class="chip-link" href="/area/songpa/specialist/">송파구 <b>138</b></a></div>
   </section>
-  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다.
-  대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다.</div>
+  <section class="block"><h2>관련 질문과 답</h2><div class="qna-list"><a class="qna-row" href="/qna/scaling-coverage-annual/"><span class="q-cat">급여·보험</span><span>스케일링은 1년에 몇 번까지 건강보험이 되나요?</span></a><a class="qna-row" href="/qna/scaling-frequency-evidence/"><span class="q-cat">근거와 연구</span><span>6개월마다 스케일링을 받아야 하나요? 근거가 있나요?</span></a></div></section>
+  
+  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다. 대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다. 기준일 <span class="nb"><span class="nb">2026-12-05</span></span>.</div>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -604,7 +655,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -618,6 +669,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

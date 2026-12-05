@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "사랑니 발치", "item": "https://dentalfinder.onemacs.com/treatments/wisdom/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "사랑니 발치", "item": "https://dentalfinder.onemacs.com/treatments/wisdom/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "사랑니 발치", "url": "https://dentalfinder.onemacs.com/treatments/wisdom/", "inLanguage": "ko-KR", "description": "사랑니 발치는 치아 위치와 매복 정도에 따라 난이도가 크게 달라집니다. 발치 전 촬영, 마취 방식, 회복 기간 안내가 병원마다 다릅니다.", "dateModified": "2026-12-05", "lastReviewed": "2026-12-05", "audience": {"@type": "Patient"}, "isPartOf": {"@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/"}, "citation": [{"@type": "CreativeWork", "name": "질병관리청 국가건강정보포털", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702"}, {"@type": "CreativeWork", "name": "Cochrane Oral Health", "url": "https://www.cochrane.org/evidence/CD003879_surgical-removal-versus-retention-management-asymptomatic-disease-free-impacted-wisdom-teeth"}, {"@type": "CreativeWork", "name": "ADA MouthHealthy.org", "url": "https://www.mouthhealthy.org/all-topics-a-z/extractions"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -186,16 +215,62 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="clinic-title">사랑니 발치</h1>
   <p class="clinic-sum">사랑니 발치는 치아 위치와 매복 정도에 따라 난이도가 크게 달라집니다. 발치 전 촬영, 마취 방식, 회복 기간 안내가 병원마다 다릅니다.</p>
   <section class="block"><h2>상담 전에 확인할 것</h2><ul class="plain-list"><li>발치 전 파노라마·CT 촬영을 하는지</li><li>신경과 가까운 경우의 위험 설명과 대응</li><li>발치 후 회복 기간과 주의사항 안내 자료</li><li>야간·주말 통증 발생 시 연락 방법</li></ul></section>
-  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>매복 사랑니는 신경 손상 위험을 판단하기 위해 CT를 사용하는 경우가 있습니다. 촬영 결과를 함께 보며 설명하는지가 확인 항목입니다.</p>
-    <p class="srcline">출처 · 대한구강악안면외과학회 — 발치 안내</p></section>
+  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>매복 사랑니는 신경 손상 위험을 판단하기 위해 CT를 사용하는 경우가 있습니다. 촬영 결과를 함께 보며 설명하는지가 확인 항목입니다.</p><p class="srcline">출처 · 대한구강악안면외과학회 — 발치 안내</p></section>
+  <section class="block" id="authoritative"><h2>공신력 자료로 확인한 사실</h2>
+<ul class="auth-list">
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>발치는 심한 충치, 치수 괴사, 중증 치주질환, 교정을 위한 공간 확보, 과잉치·매복치 등에서 필요해집니다. 다시 되돌릴 수 없는 치료라 필요할 때만 신중히 결정해야 합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>아래턱 사랑니는 하치조신경관과 가까워 발치 시 신경 손상 위험이 있습니다. 신경이 다치면 입술·턱 주변 감각이 남을 수 있어, 수술 전 방사선으로 신경관과의 관계를 확인합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>질병관리청은 매복치를 남겨두면 주변 치아·뼈 손실 위험이 커지고 나이가 많을수록 회복이 느려, 문제가 생기기 전 제거하는 것이 원칙이라고 안내합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 D — 체계적 문헌고찰·진료지침">근거 D</span>반면 Cochrane 체계적 문헌고찰은 증상도 없고 질환도 없는 매복 사랑니를 뺄지 두를지 결정할 근거가 불충분하다고 결론냈습니다. 연구 근거의 확실성은 낮음~매우 낮음이었습니다.<span class="auth-src">출처 · <a href="https://www.cochrane.org/evidence/CD003879_surgical-removal-versus-retention-management-asymptomatic-disease-free-impacted-wisdom-teeth" target="_blank" rel="noopener nofollow" title="Surgical removal versus retention for the management of asymptomatic disease-free impacted wisdom teeth (CD003879)">Cochrane Oral Health</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>발치 후에는 거즈를 약 1시간 30분 물고 있고, 3일간 빨대 사용을 피하며, 1주일 이상 술과 담배를 삼갑니다. 처방약 복용 중 두드러기·호흡곤란이 생기면 즉시 복용을 중단하고 병원을 찾아야 합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>미국치과의사협회(ADA)도 발치 후 흡연과 강한 입 헹구기를 피하고, 24시간 동안 빨대를 쓰지 않도록 안내합니다. 두 기관의 안내가 같은 방향입니다.<span class="auth-src">출처 · <a href="https://www.mouthhealthy.org/all-topics-a-z/extractions" target="_blank" rel="noopener nofollow" title="Extractions">ADA MouthHealthy.org</a></span></li>
+</ul>
+<h3>숫자로 보는 기준</h3><div class="num-grid">
+<div class="num-card"><span class="num-label">발치 후 거즈 압박 시간</span><b>약 1시간 30분</b><span class="num-context">질병관리청 발치 항목의 치료 후 주의사항. 피와 침은 삼키도록 안내합니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a></span></div>
+</div>
+<h3>오해와 진실</h3><div class="myth-list">
+<div class="myth-card"><p class="myth"><b>오해</b> 사랑니는 아프지 않아도 무조건 빼는 것이 좋다.</p><p class="truth"><b>사실</b> 증상도 질환도 없는 매복 사랑니를 예방적으로 빼는 것에 대해 Cochrane은 근거가 불충분하다고 봅니다. 반대로 국내 공공기관 안내는 매복치를 조기에 제거하는 원칙을 설명합니다. 사이트에서는 한쪽으로 단정하지 말고, 씹을 때 통증·부종·잇몸 염증이 반복되는지 여부와 방사선 소견을 기준으로 치과의사와 상의하도록 안내하는 편이 안전합니다.</p><span class="auth-src">출처 · <a href="https://www.cochrane.org/evidence/CD003879_surgical-removal-versus-retention-management-asymptomatic-disease-free-impacted-wisdom-teeth" target="_blank" rel="noopener nofollow" title="Surgical removal versus retention for the management of asymptomatic disease-free impacted wisdom teeth (CD003879)">Cochrane Oral Health</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a></span></div>
+</div>
+<p class="srcline auth-foot">출처 기관 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a> · <a href="https://www.cochrane.org/evidence/CD003879_surgical-removal-versus-retention-management-asymptomatic-disease-free-impacted-wisdom-teeth" target="_blank" rel="noopener nofollow" title="Surgical removal versus retention for the management of asymptomatic disease-free impacted wisdom teeth (CD003879)">Cochrane Oral Health</a> · <a href="https://www.mouthhealthy.org/all-topics-a-z/extractions" target="_blank" rel="noopener nofollow" title="Extractions">ADA MouthHealthy.org</a> · 확인일 <span class="nb"><span class="nb">2026-12-05</span></span></p>
+<p class="auth-note">위 문장은 공공기관·학회·국제기구·체계적 문헌고찰 자료의 사실을 우리 문장으로 요약한 것입니다(원문 복제 아님). 기관명을 누르면 원문으로 갑니다. 이 사이트는 진단·치료를 대신하지 않습니다.</p>
+</section>
+  <section class="block" id="conflicts"><h2>근거가 엇갈리는 부분</h2>
+<p class="clinic-sum">자료끼리 결론이 다르면 임의로 한쪽을 고르지 않고 양쪽을 그대로 적습니다. 어느 쪽이 맞는지는 대상·방법이 달라 생기는 차이이며, 상담에서 함께 확인할 항목입니다.</p>
+<div class="conflict-card"><h3>무증상·무질환 매복 사랑니의 예방적 발치</h3>
+<p class="conflict-pos"><b>A · Cochrane Oral Health (2020, CD003879)</b> 제거와 보존 중 어느 쪽이 나은지 결정할 근거가 불충분. 보존 시 옆 어치아 치주염 위험이 늘 수 있다는 관찰 연구가 있으나 확실성 매우 낮음.<span class="auth-src">출처 · <a href="https://www.cochrane.org/evidence/CD003879_surgical-removal-versus-retention-management-asymptomatic-disease-free-impacted-wisdom-teeth" target="_blank" rel="noopener nofollow" title="Surgical removal versus retention for the management of asymptomatic disease-free impacted wisdom teeth (CD003879)">Cochrane Oral Health</a></span></p>
+<p class="conflict-pos"><b>B · 질병관리청 국가건강정보포털 「발치」(<span class="nb">2026-05-15</span> 갱신)</b> 매복치는 문제가 생기기 전에 제거하는 것이 원칙. 나이가 많을수록 회복이 느리고, 남겨두면 주변 치아·뼈 손실 위험이 높아짐.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6702" target="_blank" rel="noopener nofollow" title="발치">질병관리청 국가건강정보포털</a></span></p>
+<p class="conflict-policy"><b>이 사이트의 처리</b> 한쪽을 채택하지 않는다. &#39;근거 수준&#39;과 &#39;국내 안내&#39;를 나란히 표시하고, 증상·방사선 소견에 따라 상담으로 결정하도록 안내.</p></div>
+<p class="srcline">출처 확인일 <span class="nb"><span class="nb">2026-12-05</span></span>.</p></section>
+  
   <section class="block"><h2>이 분야 전문의를 신고한 치과 73곳</h2>
     <p class="clinic-sum">구강악안면외과 전문의를 1명 이상 심평원에 신고한 치과입니다(강남구 35곳 · 서초구 24곳 · 송파구 14곳).
     전문의 보유는 이 치료를 한다는 뜻이 아니므로, 실제 시술 가능 여부·장비·비용은 병원에 확인해야 합니다.</p>
     <div class="clinic-grid">
+<article class="clinic-card" data-name="가락삼성치과의원" data-gu="songpa" data-addr="서울특별시 송파구 양재대로 932, 가락시장 업무동 5층 17호 (가락동, 가락동 농수산물도매시장)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2009-11-25" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/874/">가락삼성치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 가락동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">구강악안면외과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 08:30–17:30 · 토 08:30–12:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>주차 가능</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/874/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="874" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="강남레옹치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 415, 대동빌딩 4층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 틀니 보철 예방 구강악안면 치주 교합"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2014-05-22" data-booking="1">
   <div class="card-top">
@@ -216,7 +291,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남클리어치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 강남대로 406, GLASS TOWER 8,17층 (역삼동)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2017-08-23" data-booking="1">
   <div class="card-top">
@@ -237,7 +312,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="내인생치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로30길 82, 2층 (서초동, 우서빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-07-26" data-booking="1">
   <div class="card-top">
@@ -258,7 +333,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="더페이스치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 논현로 840, 압구정서울성형외과 2층 일부,4층 (신사동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2014-10-27" data-booking="1">
   <div class="card-top">
@@ -279,7 +354,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="랭스치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 589, 3층 301호 302호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치주과"
+  data-sunday="0" data-treat="구강악안면외과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 예방 구강악안면 치주"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2022-11-07" data-booking="1">
   <div class="card-top">
@@ -300,7 +375,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="리엔장치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 403, 13층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과교정과"
+  data-sunday="0" data-treat="구강악안면외과,치과교정과" data-kw="임플란트 교정 사랑니 구강악안면"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2024-04-23" data-booking="1">
   <div class="card-top">
@@ -321,7 +396,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="맥스구강악안면외과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 407, 5층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2023-06-26" data-booking="1">
   <div class="card-top">
@@ -342,7 +417,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="미유치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 439, 유화빌딩 12층(서초동) (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2016-03-25" data-booking="1">
   <div class="card-top">
@@ -363,7 +438,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="바로심는치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 119, 잠실파인애플상가 2층 B04,05호 (잠실동)"
   data-parking="1" data-parking-n="170"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-08-01" data-booking="0">
   <div class="card-top">
@@ -381,10 +456,31 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">주차 170대</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
   <div class="card-foot"><a href="/clinic/947/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="947" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="사람사랑치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 98, 8층 (잠실동, 성진빌딩)"
+  data-parking="1" data-parking-n="3"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2015-07-08" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/973/">사람사랑치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 잠실동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">구강악안면외과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 2명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>3대 · 무료 · 건물 주차권 드립니다.</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 3대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/973/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="973" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="사랑니를부탁해구강악안면외과치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 압구정로 162, 베네하임시티 B층 105호 (신사동)"
   data-parking="1" data-parking-n="8"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2020-08-20" data-booking="1">
   <div class="card-top">
@@ -402,10 +498,31 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">주차 8대</span><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span></div>
   <div class="card-foot"><a href="/clinic/188/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="188" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="삼성연세고운미소치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 528, 슈페리어타워 7층 (대치동)"
+  data-parking="1" data-parking-n="100"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="구강악안면외과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 구강악안면 보존"
+  data-spec="3" data-ct="1"
+  data-info="8" data-opened="2010-11-29" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/192/">삼성연세고운미소치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 대치동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">구강악안면외과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–20:00 · 토 09:30–13:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 3명 · 전문의 3명</dd></div>
+    <div><dt>주차</dt><dd>100대 · 무료 · 주차는 건물 뒷편 기계식 주차장을 이용하시면 됩니다.</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 100대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/192/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="192" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="서울리마치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 396, 강남빌딩 8층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과교정과,치과보존과,통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과교정과,치과보존과,통합치의학과" data-kw="임플란트 교정 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합"
   data-spec="6" data-ct="1"
   data-info="8" data-opened="2011-06-08" data-booking="1">
   <div class="card-top">
@@ -426,7 +543,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이수플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 도구로 95, 지하1층~지상4층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-10-05" data-booking="1">
   <div class="card-top">
@@ -447,7 +564,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이엔이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 302, 교대역인앤인오피스 4층 401호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="구강악안면외과,통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,통합치의학과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2022-09-16" data-booking="1">
   <div class="card-top">
@@ -468,7 +585,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이웰치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 134, 7층 (방배동, 가나안빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2008-09-19" data-booking="1">
   <div class="card-top">
@@ -489,7 +606,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울턱치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로85길 5, 대유빌딩 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2010-04-08" data-booking="0">
   <div class="card-top">
@@ -506,82 +623,20 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
   <div class="card-foot"><a href="/clinic/691/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="691" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="석플란트치과병원" data-gu="gangnam" data-addr="서울특별시 강남구 도산대로 238, 1~14층 (논현동)"
-  data-parking="1" data-parking-n="30"
-  data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과"
-  data-spec="1" data-ct="1"
-  data-info="8" data-opened="2007-05-21" data-booking="1">
-  <div class="card-top">
-    <div><h3><a href="/clinic/256/">석플란트치과병원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과병원</span> 강남구 논현동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
-  </div>
-  
-  <span class="cond-note">구강악안면외과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–21:00 · 토 09:30–17:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 20명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>30대 · 유료 · 발렛 파킹 가능</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">주차 30대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
-  <div class="card-foot"><a href="/clinic/256/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="256" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="세이프플란트치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로25길 7, 창성재단빌딩 4층 (역삼동)"
-  data-parking="1" data-parking-n="5"
-  data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="구강악안면외과"
-  data-spec="1" data-ct="1"
-  data-info="8" data-opened="2011-02-23" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/268/">세이프플란트치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 역삼동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
-  </div>
-  
-  <span class="cond-note">구강악안면외과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–17:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 3명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>5대 · 무료</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">주차 5대</span><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span></div>
-  <div class="card-foot"><a href="/clinic/268/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="268" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="소망치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 일원로 49, 2,3층 (일원동)"
-  data-parking="1" data-parking-n="5"
-  data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과"
-  data-spec="2" data-ct="1"
-  data-info="8" data-opened="2009-07-21" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/270/">소망치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 일원동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
-  </div>
-  
-  <span class="cond-note">구강악안면외과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:00 · 토 10:00–13:30 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
-    <div><dt>주차</dt><dd>5대 · 무료 · 주차자리가 협소하오니 만차시 인근 공영주차장(영희초등학교) 및 유료주차장(바로 옆 주차타워) 이용바랍니다.</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">주차 5대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
-  <div class="card-foot"><a href="/clinic/270/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="270" data-label="관심">관심</button></div>
 </article></div>
     <p class="listmore"><a class="btn btn-line" href="/clinics/?treat=구강악안면외과">구강악안면외과 전문의 73곳 보기</a></p>
     <div class="chips"><a class="chip-link" href="/area/gangnam/specialist/">강남구 전문의 보유 <b>207</b></a>
       <a class="chip-link" href="/area/seocho/specialist/">서초구 <b>132</b></a>
       <a class="chip-link" href="/area/songpa/specialist/">송파구 <b>138</b></a></div>
   </section>
-  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다.
-  대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다.</div>
+  <section class="block"><h2>관련 질문과 답</h2><div class="qna-list"><a class="qna-row" href="/qna/wisdom-asymptomatic/"><span class="q-cat">근거와 연구</span><span>아프지 않은 사랑니도 미리 빼는 게 좋나요?</span></a><a class="qna-row" href="/qna/anticoagulant-treatment/"><span class="q-cat">전신질환·복용약</span><span>항응고제를 먹고 있는데 스케일링·발치를 받아도 되나요?</span></a></div></section>
+  
+  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다. 대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다. 기준일 <span class="nb"><span class="nb">2026-12-05</span></span>.</div>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -604,7 +659,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -618,6 +673,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

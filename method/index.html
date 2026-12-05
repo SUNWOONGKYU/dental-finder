@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "수록 기준", "item": "https://dentalfinder.onemacs.com/method/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "덴탈 파인더 자료 명세", "description": "서울 강남·서초·송파 치과 1202곳의 공개정보 데이터셋. 조사 범위·기준일·출처·수집 방법·갱신·중립 원칙. 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/method/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-04", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "조사 범위"}, {"@type": "PropertyValue", "name": "기준일"}, {"@type": "PropertyValue", "name": "출처"}, {"@type": "PropertyValue", "name": "수집 방법"}, {"@type": "PropertyValue", "name": "갱신"}, {"@type": "PropertyValue", "name": "비영리·무순위 원칙"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "자료원 4종", "url": "https://dentalfinder.onemacs.com/method/", "numberOfItems": 4, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "건강보험심사평가원 병원정보서비스"}, {"@type": "ListItem", "position": 2, "name": "병원 공식 홈페이지"}, {"@type": "ListItem", "position": 3, "name": "네이버 플레이스"}, {"@type": "ListItem", "position": 4, "name": "카카오맵"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "수록 기준", "item": "https://dentalfinder.onemacs.com/method/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "덴탈 파인더 자료 명세", "description": "서울 강남·서초·송파 치과 1202곳의 공개정보 데이터셋. 조사 범위·기준일·출처·수집 방법·갱신·중립 원칙. 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/method/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-05", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "조사 범위"}, {"@type": "PropertyValue", "name": "기준일"}, {"@type": "PropertyValue", "name": "출처"}, {"@type": "PropertyValue", "name": "수집 방법"}, {"@type": "PropertyValue", "name": "갱신"}, {"@type": "PropertyValue", "name": "비영리·무순위 원칙"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "자료원 4종", "url": "https://dentalfinder.onemacs.com/method/", "numberOfItems": 4, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "건강보험심사평가원 병원정보서비스"}, {"@type": "ListItem", "position": 2, "name": "병원 공식 홈페이지"}, {"@type": "ListItem", "position": 3, "name": "네이버 플레이스"}, {"@type": "ListItem", "position": 4, "name": "카카오맵"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -191,7 +220,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <dl>
     <div class="fact-row src-row"><dt>조사 범위</dt><dd>서울특별시 강남구·서초구·송파구 치과의원·치과병원 1202곳
       <span class="src">치과의원 1182곳 · 치과병원 20곳 (심평원 등재 기준)</span></dd></div>
-    <div class="fact-row src-row"><dt>기준일</dt><dd>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span>
+    <div class="fact-row src-row"><dt>기준일</dt><dd>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> · 누락 항목 재조회 <span class="nb">2026-12-05</span>
       <span class="src">값마다 다른 기준일은 병원 페이지의 항목별 출처에 표시합니다.</span></dd></div>
     <div class="fact-row src-row"><dt>출처</dt><dd>건강보험심사평가원, 병원 공식 홈페이지, 네이버 플레이스, 카카오맵
       <span class="src">외부 자료를 그대로 옮기며, 없는 값은 추정하지 않고 ‘미제공’으로 둡니다.</span></dd></div>
@@ -214,12 +243,14 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       <span class="src">사업자가 플레이스에 등록한 값</span></dd></div>
     <div class="fact-row src-row"><dt>카카오맵</dt><dd>카카오맵 장소 정보와 그 안의 진료시간(응급의료포털 e-gen 자료)·홈페이지 <span class="nb">· 2026-12-04</span> 확인
       <span class="src">진료시간은 e-gen 원자료 표기를 그대로 옮겼습니다</span></dd></div>
+    <div class="fact-row src-row"><dt>공신력 자료 48건</dt><dd>질병관리청 국가건강정보포털·국민건강보험공단·심평원·대한치과의사협회·대한치주과학회·대한치과교정학회·대한소아치과학회·NIDCR·ADA·WHO·FDI·Cochrane <span class="nb">· 2026-12-05</span> 확인
+      <span class="src">치과의료 지식·질문과 답의 사실·수치에만 쓴 자료입니다. 원문 복제 없이 사실을 요약하고 출처를 링크했습니다.</span></dd></div>
   </dl></section>
 
   <section class="block"><h2>항목별 채움률 (전체 1202곳)</h2>
   <div class="table-wrap"><table class="data-table method-table">
     <thead><tr><th>항목</th><th>값 있음</th><th>비율</th><th>출처별</th></tr></thead>
-    <tbody><tr><th scope='row'>진료시간(요일별)</th><td>1059</td><td>88%</td><td>심평원 336 · 네이버 플레이스 423 · 카카오맵(e-gen) 300</td></tr><tr><th scope='row'>점심시간</th><td>734</td><td>61%</td><td>심평원 359 · 네이버 플레이스 347 · 홈페이지 28</td></tr><tr><th scope='row'>일·공휴일 휴진</th><td>742</td><td>62%</td><td>심평원 296 · 네이버 플레이스 386 · 홈페이지 60</td></tr><tr><th scope='row'>주차</th><td>617</td><td>51%</td><td>심평원 296 · 네이버 플레이스 269 · 홈페이지 52</td></tr><tr><th scope='row'>교통편</th><td>643</td><td>53%</td><td>심평원 250 · 네이버 플레이스 312 · 홈페이지 81</td></tr><tr><th scope='row'>홈페이지 주소</th><td>687</td><td>57%</td><td>심평원 신고 244 · 검색 확인 120 · 네이버 플레이스 198 · 카카오맵 125</td></tr><tr><th scope='row'>지도·플레이스 연결</th><td>1030</td><td>86%</td><td>네이버 플레이스 610 · 카카오맵 925</td></tr><tr><th scope='row'>네이버 예약</th><td>240</td><td>20%</td><td>네이버 플레이스 240</td></tr><tr><th scope='row'>과목별 전문의</th><td>477</td><td>40%</td><td>심평원 477</td></tr><tr><th scope='row'>보유 의료장비</th><td>1003</td><td>83%</td><td>심평원 1003</td></tr></tbody></table></div>
+    <tbody><tr><th scope='row'>진료시간(요일별)</th><td>1,180</td><td>98%</td><td>심평원 336 · 네이버 플레이스 530 · 카카오맵(e-gen) 314</td></tr><tr><th scope='row'>점심시간</th><td>822</td><td>68%</td><td>심평원 359 · 네이버 플레이스 435 · 홈페이지 28</td></tr><tr><th scope='row'>일·공휴일 휴진</th><td>836</td><td>70%</td><td>심평원 296 · 네이버 플레이스 480 · 홈페이지 60</td></tr><tr><th scope='row'>주차</th><td>705</td><td>59%</td><td>심평원 296 · 네이버 플레이스 357 · 홈페이지 52</td></tr><tr><th scope='row'>교통편</th><td>726</td><td>60%</td><td>심평원 250 · 네이버 플레이스 395 · 홈페이지 81</td></tr><tr><th scope='row'>홈페이지 주소</th><td>760</td><td>63%</td><td>심평원 신고 244 · 검색 확인 122 · 네이버 플레이스 257 · 카카오맵 137</td></tr><tr><th scope='row'>지도·플레이스 연결</th><td>1,199</td><td>99.8%</td><td>네이버 플레이스 757 · 카카오맵 1073</td></tr><tr><th scope='row'>전화번호</th><td>1,197</td><td>99.6%</td><td>심평원 신고 1188 · 플레이스·카카오맵 재조회(<span class="nb">2026-12-05</span>) 9</td></tr><tr><th scope='row'>네이버 예약</th><td>316</td><td>26%</td><td>네이버 플레이스 316</td></tr><tr><th scope='row'>과목별 전문의</th><td>477</td><td>40%</td><td>심평원 477</td></tr><tr><th scope='row'>보유 의료장비</th><td>1,003</td><td>83%</td><td>심평원 1003</td></tr></tbody></table></div>
   <p class="srcline">출처별 숫자는 그 출처로 채워진 곳 수입니다. 같은 항목을 두 자료가 모두 갖고 있으면
   심평원 → 홈페이지 → 네이버 플레이스 → 카카오맵 순으로 앞선 것을 씁니다.
   지도·플레이스 연결은 두 지도에 모두 있는 병원이 있어 출처별 합계가 전체보다 큽니다.<br>
@@ -249,7 +280,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -272,7 +303,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -286,6 +317,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

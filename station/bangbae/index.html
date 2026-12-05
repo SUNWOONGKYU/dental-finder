@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "역세권", "item": "https://dentalfinder.onemacs.com/station/"}, {"@type": "ListItem", "position": 4, "name": "방배역", "item": "https://dentalfinder.onemacs.com/station/bangbae/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "방배역 인근 치과 목록", "description": "교통편 자료에 방배역이 확인된 강남·서초·송파 치과 14곳의 목록과 항목별 출처·확인일 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/station/bangbae/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-04", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "역세권"}, {"@type": "PropertyValue", "name": "진료시간"}, {"@type": "PropertyValue", "name": "주차 안내"}, {"@type": "PropertyValue", "name": "도보 거리"}, {"@type": "PropertyValue", "name": "출처와 확인일"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "방배역 인근 치과", "url": "https://dentalfinder.onemacs.com/station/bangbae/", "numberOfItems": 14, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dentalfinder.onemacs.com/clinic/553/", "name": "고운치과의원"}, {"@type": "ListItem", "position": 2, "url": "https://dentalfinder.onemacs.com/clinic/678/", "name": "서울연세조이치과의원"}, {"@type": "ListItem", "position": 3, "url": "https://dentalfinder.onemacs.com/clinic/735/", "name": "양지바른치과의원"}, {"@type": "ListItem", "position": 4, "url": "https://dentalfinder.onemacs.com/clinic/610/", "name": "미드림치과의원"}, {"@type": "ListItem", "position": 5, "url": "https://dentalfinder.onemacs.com/clinic/688/", "name": "서울참조은치과의원"}, {"@type": "ListItem", "position": 6, "url": "https://dentalfinder.onemacs.com/clinic/717/", "name": "시크릿치과의원"}, {"@type": "ListItem", "position": 7, "url": "https://dentalfinder.onemacs.com/clinic/767/", "name": "예원치과의원"}, {"@type": "ListItem", "position": 8, "url": "https://dentalfinder.onemacs.com/clinic/819/", "name": "조혜연치과의원"}, {"@type": "ListItem", "position": 9, "url": "https://dentalfinder.onemacs.com/clinic/620/", "name": "박상균치과의원"}, {"@type": "ListItem", "position": 10, "url": "https://dentalfinder.onemacs.com/clinic/664/", "name": "서울명인치과의원"}, {"@type": "ListItem", "position": 11, "url": "https://dentalfinder.onemacs.com/clinic/670/", "name": "서울선부부치과의원"}, {"@type": "ListItem", "position": 12, "url": "https://dentalfinder.onemacs.com/clinic/773/", "name": "올치과의원"}, {"@type": "ListItem", "position": 13, "url": "https://dentalfinder.onemacs.com/clinic/849/", "name": "하상현치과의원"}, {"@type": "ListItem", "position": 14, "url": "https://dentalfinder.onemacs.com/clinic/631/", "name": "방배서울하이안치과의원"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "역세권", "item": "https://dentalfinder.onemacs.com/station/"}, {"@type": "ListItem", "position": 4, "name": "방배역", "item": "https://dentalfinder.onemacs.com/station/bangbae/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "방배역 인근 치과 목록", "description": "교통편 자료에 방배역이 확인된 강남·서초·송파 치과 14곳의 목록과 항목별 출처·확인일 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/station/bangbae/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-05", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "역세권"}, {"@type": "PropertyValue", "name": "진료시간"}, {"@type": "PropertyValue", "name": "주차 안내"}, {"@type": "PropertyValue", "name": "도보 거리"}, {"@type": "PropertyValue", "name": "출처와 확인일"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "방배역 인근 치과", "url": "https://dentalfinder.onemacs.com/station/bangbae/", "numberOfItems": 14, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dentalfinder.onemacs.com/clinic/553/", "name": "고운치과의원"}, {"@type": "ListItem", "position": 2, "url": "https://dentalfinder.onemacs.com/clinic/678/", "name": "서울연세조이치과의원"}, {"@type": "ListItem", "position": 3, "url": "https://dentalfinder.onemacs.com/clinic/735/", "name": "양지바른치과의원"}, {"@type": "ListItem", "position": 4, "url": "https://dentalfinder.onemacs.com/clinic/610/", "name": "미드림치과의원"}, {"@type": "ListItem", "position": 5, "url": "https://dentalfinder.onemacs.com/clinic/631/", "name": "방배서울하이안치과의원"}, {"@type": "ListItem", "position": 6, "url": "https://dentalfinder.onemacs.com/clinic/688/", "name": "서울참조은치과의원"}, {"@type": "ListItem", "position": 7, "url": "https://dentalfinder.onemacs.com/clinic/717/", "name": "시크릿치과의원"}, {"@type": "ListItem", "position": 8, "url": "https://dentalfinder.onemacs.com/clinic/767/", "name": "예원치과의원"}, {"@type": "ListItem", "position": 9, "url": "https://dentalfinder.onemacs.com/clinic/819/", "name": "조혜연치과의원"}, {"@type": "ListItem", "position": 10, "url": "https://dentalfinder.onemacs.com/clinic/620/", "name": "박상균치과의원"}, {"@type": "ListItem", "position": 11, "url": "https://dentalfinder.onemacs.com/clinic/664/", "name": "서울명인치과의원"}, {"@type": "ListItem", "position": 12, "url": "https://dentalfinder.onemacs.com/clinic/670/", "name": "서울선부부치과의원"}, {"@type": "ListItem", "position": 13, "url": "https://dentalfinder.onemacs.com/clinic/773/", "name": "올치과의원"}, {"@type": "ListItem", "position": 14, "url": "https://dentalfinder.onemacs.com/clinic/849/", "name": "하상현치과의원"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -203,7 +232,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="고운치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 132, 지하1,1층일부,2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-02-28" data-booking="0">
   <div class="card-top">
@@ -224,7 +253,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울연세조이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 12, 102호 (방배동, 현대힐스)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2012-04-13" data-booking="1">
   <div class="card-top">
@@ -245,7 +274,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="양지바른치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 118, 5,6층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과" data-kw=""
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2008-04-29" data-booking="1">
   <div class="card-top">
@@ -266,7 +295,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="미드림치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 104, 안혜빌딩 301호 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2008-11-17" data-booking="1">
   <div class="card-top">
@@ -284,10 +313,31 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">콘빔CT</span></div>
   <div class="card-foot"><a href="/clinic/610/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="610" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="방배서울하이안치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 120, 3층 (방배동)"
+  data-parking="0" data-parking-n="0"
+  data-saturday="1" data-evening="0"
+  data-sunday="0" data-treat="" data-kw=""
+  data-spec="0" data-ct="1"
+  data-info="7" data-opened="2009-08-14" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/631/">방배서울하이안치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 방배동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 7/8</span>
+  </div>
+  
+  <span class="cond-note">지하철 2호선 방배역 · 도보 1분</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:00–18:00 · 토 09:00–13:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 미제공</dd></div>
+    <div><dt>주차</dt><dd>주차 불가(신고 0대) · 주차장 이용 고객으로 인한 만차시 주차가 어려울수 있습니다 (진료시간내 주차 무료 제공=^^=)</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">콘빔CT</span></div>
+  <div class="card-foot"><a href="/clinic/631/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="631" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="서울참조은치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 103, 서리풀타워 3층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2018-12-06" data-booking="1">
   <div class="card-top">
@@ -308,7 +358,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="시크릿치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 95, 서경빌딩 4층 402호 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2016-08-16" data-booking="1">
   <div class="card-top">
@@ -329,7 +379,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="예원치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 115, 3층 (방배동, 방배메디칼)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2001-05-17" data-booking="0">
   <div class="card-top">
@@ -350,7 +400,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="조혜연치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 93, 201호 (방배동, 보령빌딩)"
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="1989-10-06" data-booking="1">
   <div class="card-top">
@@ -371,7 +421,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="박상균치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로20길 4, (방배동,5층)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="0"
   data-info="6" data-opened="1980-06-19" data-booking="0">
   <div class="card-top">
@@ -392,7 +442,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울명인치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동광로1길 112, 208,209호 (방배동, 방배롯데캐슬상가)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2008-12-29" data-booking="0">
   <div class="card-top">
@@ -413,7 +463,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울선부부치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 36, (방배동, 이삭빌딩)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2002-01-17" data-booking="0">
   <div class="card-top">
@@ -434,7 +484,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="올치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 22, 201호 (방배동)"
   data-parking="1" data-parking-n="2"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2006-11-15" data-booking="0">
   <div class="card-top">
@@ -455,7 +505,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="하상현치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 91, 2층 (방배동, 신진빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2007-11-30" data-booking="0">
   <div class="card-top">
@@ -472,35 +522,14 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">콘빔CT</span></div>
   <div class="card-foot"><a href="/clinic/849/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="849" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="방배서울하이안치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 120, 3층 (방배동)"
-  data-parking="0" data-parking-n="0"
-  data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
-  data-spec="0" data-ct="1"
-  data-info="5" data-opened="2009-08-14" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/631/">방배서울하이안치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 방배동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 5/8</span>
-  </div>
-  
-  <span class="cond-note">지하철 2호선 방배역 · 도보 1분</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:00–18:00 · 토 09:00–13:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 미제공</dd></div>
-    <div><dt>주차</dt><dd>주차 불가(신고 0대) · 주차장 이용 고객으로 인한 만차시 주차가 어려울수 있습니다 (진료시간내 주차 무료 제공=^^=)</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">콘빔CT</span></div>
-  <div class="card-foot"><a href="/clinic/631/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="631" data-label="관심">관심</button></div>
 </article></div>
   </section>
-  <section class="block"><h2>다른 역세권</h2><div class="chips"><a class="chip-link" href="/station/gangnam/">강남역 <b>65</b></a><a class="chip-link" href="/station/gyodae/">교대역 <b>42</b></a><a class="chip-link" href="/station/seolleung/">선릉역 <b>32</b></a><a class="chip-link" href="/station/apgujeong/">압구정역 <b>30</b></a><a class="chip-link" href="/station/sinsa/">신사역 <b>29</b></a><a class="chip-link" href="/station/yangjae/">양재역 <b>28</b></a><a class="chip-link" href="/station/sinnonhyeon/">신논현역 <b>25</b></a><a class="chip-link" href="/station/isu/">이수역 <b>23</b></a><a class="chip-link" href="/station/hanti/">한티역 <b>23</b></a><a class="chip-link" href="/station/yeoksam/">역삼역 <b>22</b></a><a class="chip-link" href="/station/nonhyeon/">논현역 <b>19</b></a><a class="chip-link" href="/station/samseong/">삼성역 <b>19</b></a><a class="chip-link" href="/station/gangnam-gucheong/">강남구청역 <b>17</b></a><a class="chip-link" href="/station/jamsil/">잠실역 <b>15</b></a><a class="chip-link" href="/station/cheongdam/">청담역 <b>15</b></a><a class="chip-link" href="/station/naebang/">내방역 <b>14</b></a><a class="chip-link" href="/station/apgujeong-rodeo/">압구정로데오역 <b>12</b></a><a class="chip-link" href="/station/daechi/">대치역 <b>11</b></a><a class="chip-link" href="/station/dogok/">도곡역 <b>11</b></a><a class="chip-link" href="/station/hakdong/">학동역 <b>11</b></a><a class="chip-link" href="/station/geoyeo/">거여역 <b>10</b></a><a class="chip-link" href="/station/express-terminal/">고속터미널역 <b>10</b></a></div></section>
+  <section class="block"><h2>다른 역세권</h2><div class="chips"><a class="chip-link" href="/station/gangnam/">강남역 <b>71</b></a><a class="chip-link" href="/station/gyodae/">교대역 <b>42</b></a><a class="chip-link" href="/station/seolleung/">선릉역 <b>36</b></a><a class="chip-link" href="/station/apgujeong/">압구정역 <b>33</b></a><a class="chip-link" href="/station/sinsa/">신사역 <b>32</b></a><a class="chip-link" href="/station/yangjae/">양재역 <b>31</b></a><a class="chip-link" href="/station/sinnonhyeon/">신논현역 <b>26</b></a><a class="chip-link" href="/station/yeoksam/">역삼역 <b>26</b></a><a class="chip-link" href="/station/isu/">이수역 <b>25</b></a><a class="chip-link" href="/station/hanti/">한티역 <b>23</b></a><a class="chip-link" href="/station/nonhyeon/">논현역 <b>21</b></a><a class="chip-link" href="/station/samseong/">삼성역 <b>20</b></a><a class="chip-link" href="/station/jamsil/">잠실역 <b>19</b></a><a class="chip-link" href="/station/gangnam-gucheong/">강남구청역 <b>18</b></a><a class="chip-link" href="/station/cheongdam/">청담역 <b>15</b></a><a class="chip-link" href="/station/naebang/">내방역 <b>14</b></a><a class="chip-link" href="/station/daechi/">대치역 <b>12</b></a><a class="chip-link" href="/station/apgujeong-rodeo/">압구정로데오역 <b>12</b></a><a class="chip-link" href="/station/hakdong/">학동역 <b>12</b></a><a class="chip-link" href="/station/dogok/">도곡역 <b>11</b></a><a class="chip-link" href="/station/geoyeo/">거여역 <b>10</b></a><a class="chip-link" href="/station/express-terminal/">고속터미널역 <b>10</b></a></div></section>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -523,7 +552,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -537,6 +566,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

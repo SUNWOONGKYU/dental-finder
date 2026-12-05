@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "소아치과", "item": "https://dentalfinder.onemacs.com/treatments/pediatric/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "소아치과", "item": "https://dentalfinder.onemacs.com/treatments/pediatric/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "소아치과", "url": "https://dentalfinder.onemacs.com/treatments/pediatric/", "inLanguage": "ko-KR", "description": "소아치과는 어린이의 충치 치료, 예방, 습관 관리까지 다룹니다. 아이가 긴장하지 않는 환경과 보호자 설명 방식이 중요합니다.", "dateModified": "2026-12-05", "lastReviewed": "2026-12-05", "audience": {"@type": "Patient"}, "isPartOf": {"@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/"}, "citation": [{"@type": "CreativeWork", "name": "대한소아치과학회 (대국민 상담)", "url": "https://www.kapd.org/general/content/info/information03.php"}, {"@type": "CreativeWork", "name": "대한소아치과학회", "url": "https://www.kapd.org/general/content/guide/guideline01.php"}, {"@type": "CreativeWork", "name": "질병관리청 국가건강정보포털", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891"}, {"@type": "CreativeWork", "name": "NIDCR / NIH", "url": "https://www.nidcr.nih.gov/health-info/dental-sealants"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -186,8 +215,26 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="clinic-title">소아치과</h1>
   <p class="clinic-sum">소아치과는 어린이의 충치 치료, 예방, 습관 관리까지 다룹니다. 아이가 긴장하지 않는 환경과 보호자 설명 방식이 중요합니다.</p>
   <section class="block"><h2>상담 전에 확인할 것</h2><ul class="plain-list"><li>아이 눈높이의 설명과 진정 관리 방식</li><li>불소 도포·실란트 등 예방 치료 항목</li><li>보호자 상담 시간을 따로 두는지</li><li>응급 상황 시 대응 절차</li></ul></section>
-  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>어린이 구강검진은 국가 구강검진 대상 연령에 따라 무료로 받을 수 있는 경우가 있습니다. 대상 연령은 국민건강보험공단 안내에서 확인할 수 있습니다.</p>
-    <p class="srcline">출처 · 국민건강보험공단 — 아동 구강검진 안내</p></section>
+  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>어린이 구강검진은 국가 구강검진 대상 연령에 따라 무료로 받을 수 있는 경우가 있습니다. 대상 연령은 국민건강보험공단 안내에서 확인할 수 있습니다.</p><p class="srcline">출처 · 국민건강보험공단 — 아동 구강검진 안내</p></section>
+  <section class="block" id="authoritative"><h2>공신력 자료로 확인한 사실</h2>
+<ul class="auth-list">
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>학회는 만 12개월을 첫 치과검진 시기로 권합니다. 이 시기에는 치아 맹출 상태, 구강 위생, 수유·이유 방법, 초기 충치, 불소 사용을 함께 확인합니다.<span class="auth-src">출처 · <a href="https://www.kapd.org/general/content/info/information03.php" target="_blank" rel="noopener nofollow" title="소아치과 Q&amp;A — 처음 치과에 가야 하는 시기 등">대한소아치과학회 (대국민 상담)</a></span></li>
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>불소치약은 첫 유치가 나면 보호자 지도 아래 사용하고, 3세 미만은 쌀알 크기, 4세 이후는 완두콩 크기로 하루 2회 닦습니다. 학회는 불소치약의 최소 농도를 1,000ppm으로 제시합니다.<span class="auth-src">출처 · <a href="https://www.kapd.org/general/content/guide/guideline01.php" target="_blank" rel="noopener nofollow" title="학회 가이드라인 및 권고사항 — 주산기·영유아 구강관리, 불소 사용">대한소아치과학회</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>영구치 어금니가 나온 직후에는 홈메우기(실런트)가 충치 예방에 도움이 됩니다. 첫 큰어금니는 약 6세, 둘째 큰어금니는 약 12세에 나옵니다.<span class="auth-src">출처 · <a href="https://www.nidcr.nih.gov/health-info/dental-sealants" target="_blank" rel="noopener nofollow" title="Dental Sealants">NIDCR / NIH</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>유치 충치는 통증·저작·성장에 영향을 주고, 심하면 영구치 맹출에도 문제를 일으킵니다. &#39;어차피 빠질 이&#39;라도 치료가 필요합니다.<span class="auth-src">출처 · <a href="https://www.kapd.org/general/content/info/information03.php" target="_blank" rel="noopener nofollow" title="소아치과 Q&amp;A — 처음 치과에 가야 하는 시기 등">대한소아치과학회 (대국민 상담)</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></li>
+</ul>
+<h3>숫자로 보는 기준</h3><div class="num-grid">
+<div class="num-card"><span class="num-label">영유아 구강검진</span><b>생후 18~65개월, 총 4회 무료</b><span class="num-context">질병관리청 충치 항목의 지원체계 설명. 검진에서 충치 발생 여부와 치아 발육 상태를 확인하고 보호자 교육을 함께 받습니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></div>
+<div class="num-card"><span class="num-label">홈메우기 건강보험</span><b>만 18세 이하, 충치가 없는 제1·제2큰어금니</b><span class="num-context">질병관리청 안내. 비용 부담이 비교적 적어 예방 목적으로 활용할 수 있습니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></div>
+</div>
+<h3>오해와 진실</h3><div class="myth-list">
+<div class="myth-card"><p class="myth"><b>오해</b> 젖니는 어차피 빠지니까 충치를 놔둬도 된다.</p><p class="truth"><b>사실</b> 유치 충치는 통증과 식사 문제를 일으키고, 뿌리 염증이 아래 영구치에 영향을 줄 수 있으며, 조기 상실 시 부정교합 위험이 커집니다.</p><span class="auth-src">출처 · <a href="https://www.kapd.org/general/content/info/information03.php" target="_blank" rel="noopener nofollow" title="소아치과 Q&amp;A — 처음 치과에 가야 하는 시기 등">대한소아치과학회 (대국민 상담)</a></span></div>
+</div>
+<p class="srcline auth-foot">출처 기관 · <a href="https://www.kapd.org/general/content/info/information03.php" target="_blank" rel="noopener nofollow" title="소아치과 Q&amp;A — 처음 치과에 가야 하는 시기 등">대한소아치과학회 (대국민 상담)</a> · <a href="https://www.kapd.org/general/content/guide/guideline01.php" target="_blank" rel="noopener nofollow" title="학회 가이드라인 및 권고사항 — 주산기·영유아 구강관리, 불소 사용">대한소아치과학회</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a> · <a href="https://www.nidcr.nih.gov/health-info/dental-sealants" target="_blank" rel="noopener nofollow" title="Dental Sealants">NIDCR / NIH</a> · 확인일 <span class="nb"><span class="nb">2026-12-05</span></span></p>
+<p class="auth-note">위 문장은 공공기관·학회·국제기구·체계적 문헌고찰 자료의 사실을 우리 문장으로 요약한 것입니다(원문 복제 아님). 기관명을 누르면 원문으로 갑니다. 이 사이트는 진단·치료를 대신하지 않습니다.</p>
+</section>
+  
+  
   <section class="block"><h2>이 분야 전문의를 신고한 치과 26곳</h2>
     <p class="clinic-sum">소아치과 전문의를 1명 이상 심평원에 신고한 치과입니다(강남구 9곳 · 서초구 8곳 · 송파구 9곳).
     전문의 보유는 이 치료를 한다는 뜻이 아니므로, 실제 시술 가능 여부·장비·비용은 병원에 확인해야 합니다.</p>
@@ -195,7 +242,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="꿈꾸는치과의원" data-gu="songpa" data-addr="서울특별시 송파구 가락로 210, 301호 (송파동)"
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2008-01-28" data-booking="0">
   <div class="card-top">
@@ -213,10 +260,31 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">주차 5대</span><span class="tag">토요일 진료</span><span class="tag">전문의 2명</span></div>
   <div class="card-foot"><a href="/clinic/908/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="908" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="서울튼튼키즈치과소아치과의원" data-gu="songpa" data-addr="서울특별시 송파구 석촌호수로 61, 트리지움 2층 238호 (잠실동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="0"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-spec="2" data-ct="1"
+  data-info="8" data-opened="2010-11-18" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/1031/">서울튼튼키즈치과소아치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 잠실동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">소아치과 2명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–16:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 건물 지하 주차장 이용</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 2명</span><span class="tag">콘빔CT</span></div>
+  <div class="card-foot"><a href="/clinic/1031/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1031" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="서초주니어치과의원" data-gu="seocho" data-addr="서울특별시 서초구 청계산로9길 70, 내곡 SH 플라자 2층 208호 (내곡동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-10-04" data-booking="1">
   <div class="card-top">
@@ -237,7 +305,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="씨디씨어린이치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 학동로97길 11, (청담동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2015-07-31" data-booking="1">
   <div class="card-top">
@@ -258,7 +326,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아빠의치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 225, 6층 (반포동, 남도빌딩)"
   data-parking="1" data-parking-n="8"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2013-11-04" data-booking="0">
   <div class="card-top">
@@ -276,10 +344,52 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">주차 8대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
   <div class="card-foot"><a href="/clinic/728/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="728" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="연세꿈꾸는치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 14, 305~307호 (개포동, 개포자이 프레지던스)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="0"
+  data-sunday="0" data-treat="소아치과,통합치의학과" data-kw="어린이 소아"
+  data-spec="3" data-ct="1"
+  data-info="8" data-opened="2023-02-02" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/350/">연세꿈꾸는치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 개포동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">소아치과 2명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 2명 · 전문의 3명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 개포자이스퀘어 상가 지하주차장 이용, 무료주차</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 3명</span><span class="tag">콘빔CT</span></div>
+  <div class="card-foot"><a href="/clinic/350/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="350" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="연세어린이치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 98, (문정동, 선도빌딩)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-spec="1" data-ct="0"
+  data-info="8" data-opened="2015-06-03" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/1086/">연세어린이치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 문정동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">소아치과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 맞은 편 가든파이브 및 현대시티몰 주차 시 주차권(1시간)을 제공합니다.</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/1086/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1086" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="연세키즈앤주니어치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 212, 205.206호 (대치동, 은마아파트)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="1995-03-31" data-booking="0">
   <div class="card-top">
@@ -300,7 +410,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세키즈앤틴즈치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 227, 5층 (반포동, 진일빌딩)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-05-11" data-booking="1">
   <div class="card-top">
@@ -321,7 +431,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이을치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서래로 49, 4층 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="소아치과,치주과"
+  data-sunday="0" data-treat="소아치과,치주과" data-kw="임플란트 스케일링 잇몸 어린이 소아 예방 치주"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2019-01-24" data-booking="1">
   <div class="card-top">
@@ -339,10 +449,31 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
   <div class="card-foot"><a href="/clinic/799/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="799" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="자곡서울치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 자곡로 114, 서강플라자 3층 301,302,305-1호 (자곡동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="구강악안면외과,치과교정과,소아치과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 어린이 소아 사랑니 구강악안면 보존"
+  data-spec="5" data-ct="1"
+  data-info="8" data-opened="2016-02-22" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/452/">자곡서울치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 자곡동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">소아치과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 6명 · 전문의 5명</dd></div>
+    <div><dt>주차</dt><dd>무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 5명</span></div>
+  <div class="card-foot"><a href="/clinic/452/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="452" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="강남연세치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로 30, 개포빌딩 2층 2호 (개포동)"
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과교정과,소아치과"
+  data-sunday="0" data-treat="치과교정과,소아치과" data-kw="교정 어린이 소아"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="1997-09-03" data-booking="0">
   <div class="card-top">
@@ -363,7 +494,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울S(에스)치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 119, 잠실파인애플상가 4층 23~24호 (잠실동)"
   data-parking="1" data-parking-n="230"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과교정과,소아치과"
+  data-sunday="0" data-treat="치과교정과,소아치과" data-kw="교정 어린이 소아"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="2019-05-28" data-booking="0">
   <div class="card-top">
@@ -384,7 +515,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울더키즈치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 211, sm빌딩 2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2020-03-10" data-booking="0">
   <div class="card-top">
@@ -402,10 +533,73 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
   <div class="card-foot"><a href="/clinic/661/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="661" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="서울토토치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 도곡로 521, (대치동, 대치플라자 203호)"
+  data-parking="1" data-parking-n="10"
+  data-saturday="1" data-evening="0"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-spec="1" data-ct="0"
+  data-info="7" data-opened="2005-01-11" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/244/">서울토토치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 대치동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 7/8</span>
+  </div>
+  
+  <span class="cond-note">소아치과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>10대 · 무료 · Valet비용 별도</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 10대</span><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/244/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="244" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="연세꿈꾸는아이치과의원" data-gu="songpa" data-addr="서울특별시 송파구 위례송파로 77, 4층 403,404,405,406호 (거여동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="소아치과,통합치의학과" data-kw="어린이 소아"
+  data-spec="2" data-ct="1"
+  data-info="7" data-opened="2024-05-03" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/1075/">연세꿈꾸는아이치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 거여동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 7/8</span>
+  </div>
+  
+  <span class="cond-note">소아치과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:30–14:30</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 신축 건물로 지하 4층까지 주차 공간이 마련되어 있습니다.</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
+  <div class="card-foot"><a href="/clinic/1075/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1075" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="연세웰주니어치과의원" data-gu="songpa" data-addr="서울특별시 송파구 오금로 404, 원일빌딩 2층 205, 206호 (가락동)"
+  data-parking="1" data-parking-n="20"
+  data-saturday="1" data-evening="0"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-spec="2" data-ct="1"
+  data-info="7" data-opened="2021-12-07" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/1092/">연세웰주니어치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 가락동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 7/8</span>
+  </div>
+  
+  <span class="cond-note">소아치과 2명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>20대 · 유료 · 진료 2시간 무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 20대</span><span class="tag">토요일 진료</span><span class="tag">전문의 2명</span></div>
+  <div class="card-foot"><a href="/clinic/1092/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1092" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="김지연소아치과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로 24, 반포자이플라자 5층 507호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
   data-spec="1" data-ct="0"
   data-info="6" data-opened="2019-03-28" data-booking="1">
   <div class="card-top">
@@ -422,166 +616,20 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span></div>
   <div class="card-foot"><a href="/clinic/570/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="570" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="서울송파쥬니어치과의원" data-gu="songpa" data-addr="서울특별시 송파구 가락로12길 4, (석촌동)"
-  data-parking="0" data-parking-n="-1"
-  data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="소아치과"
-  data-spec="1" data-ct="1"
-  data-info="6" data-opened="2010-05-10" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/1004/">서울송파쥬니어치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 석촌동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 6/8</span>
-  </div>
-  
-  <span class="cond-note">소아치과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:30 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd><span class="missing-val">미제공</span></dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
-  <div class="card-foot"><a href="/clinic/1004/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1004" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="서울토토치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 도곡로 521, (대치동, 대치플라자 203호)"
-  data-parking="1" data-parking-n="10"
-  data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
-  data-spec="1" data-ct="0"
-  data-info="6" data-opened="2005-01-11" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/244/">서울토토치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 대치동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 6/8</span>
-  </div>
-  
-  <span class="cond-note">소아치과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 10:00–14:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>10대 · 무료 · Valet비용 별도</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">주차 10대</span><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span></div>
-  <div class="card-foot"><a href="/clinic/244/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="244" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="아이들치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 245, 강남빌딩 2층 (반포동)"
-  data-parking="0" data-parking-n="-1"
-  data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
-  data-spec="2" data-ct="0"
-  data-info="6" data-opened="2001-06-14" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/729/">아이들치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 반포동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 6/8</span>
-  </div>
-  
-  <span class="cond-note">소아치과 2명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:00 · 토 09:30–14:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
-    <div><dt>주차</dt><dd><span class="missing-val">미제공</span></dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 2명</span></div>
-  <div class="card-foot"><a href="/clinic/729/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="729" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="연세웰주니어치과의원" data-gu="songpa" data-addr="서울특별시 송파구 오금로 404, 원일빌딩 2층 205, 206호 (가락동)"
-  data-parking="1" data-parking-n="20"
-  data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
-  data-spec="2" data-ct="1"
-  data-info="6" data-opened="2021-12-07" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/1092/">연세웰주니어치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 가락동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 6/8</span>
-  </div>
-  
-  <span class="cond-note">소아치과 2명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:00–14:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
-    <div><dt>주차</dt><dd>20대 · 유료 · 진료 2시간 무료</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">주차 20대</span><span class="tag">토요일 진료</span><span class="tag">전문의 2명</span></div>
-  <div class="card-foot"><a href="/clinic/1092/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1092" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="위키즈주니어치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 145, 리센츠 3층 제3에이 34,35호 (잠실동)"
-  data-parking="0" data-parking-n="-1"
-  data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="소아치과"
-  data-spec="1" data-ct="1"
-  data-info="4" data-opened="2024-07-25" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/1120/">위키즈주니어치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 잠실동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 4/8</span>
-  </div>
-  
-  <span class="cond-note">소아치과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:00–14:00</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd><span class="missing-val">미제공</span></dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
-  <div class="card-foot"><a href="/clinic/1120/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1120" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="바른숨치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 145, 리센츠 상가  4B01호 (잠실동)"
-  data-parking="0" data-parking-n="-1"
-  data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="소아치과"
-  data-spec="1" data-ct="1"
-  data-info="3" data-opened="2021-07-09" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/950/">바른숨치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 잠실동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 3/8</span>
-  </div>
-  
-  <span class="cond-note">소아치과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 13:30–19:30 · 토 09:00–15:00</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd><span class="missing-val">미제공</span></dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
-  <div class="card-foot"><a href="/clinic/950/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="950" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="연세꿈꾸는치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로4길 50, 메이플 자이 근린생활시설 1동 5층 501~502호 (잠원동)"
-  data-parking="0" data-parking-n="-1"
-  data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="소아치과"
-  data-spec="1" data-ct="1"
-  data-info="3" data-opened="2025-09-04" data-booking="0">
-  <div class="card-top">
-    <div><h3><a href="/clinic/743/">연세꿈꾸는치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 잠원동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 3/8</span>
-  </div>
-  <p class="card-sum">진료시간·주차·교통 정보가 공개자료에 없습니다</p>
-  <span class="cond-note">소아치과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd><span class="missing-val">미제공</span></dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd><span class="missing-val">미제공</span></dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
-  <div class="card-foot"><a href="/clinic/743/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="743" data-label="관심">관심</button></div>
 </article></div>
     <p class="listmore"><a class="btn btn-line" href="/clinics/?treat=소아치과">소아치과 전문의 26곳 보기</a></p>
     <div class="chips"><a class="chip-link" href="/area/gangnam/specialist/">강남구 전문의 보유 <b>207</b></a>
       <a class="chip-link" href="/area/seocho/specialist/">서초구 <b>132</b></a>
       <a class="chip-link" href="/area/songpa/specialist/">송파구 <b>138</b></a></div>
   </section>
-  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다.
-  대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다.</div>
+  <section class="block"><h2>관련 질문과 답</h2><div class="qna-list"><a class="qna-row" href="/qna/fluoride-toothpaste-ppm/"><span class="q-cat">근거와 연구</span><span>치약 불소 농도는 얼마나 되어야 충치 예방에 효과가 있나요?</span></a><a class="qna-row" href="/qna/baby-first-visit/"><span class="q-cat">소아</span><span>아이는 언제 처음 치과에 가야 하나요?</span></a></div></section>
+  
+  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다. 대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다. 기준일 <span class="nb"><span class="nb">2026-12-05</span></span>.</div>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -604,7 +652,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -618,6 +666,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

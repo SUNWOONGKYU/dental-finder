@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "틀니·보철", "item": "https://dentalfinder.onemacs.com/treatments/prosthodontics/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "틀니·보철", "item": "https://dentalfinder.onemacs.com/treatments/prosthodontics/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "틀니·보철", "url": "https://dentalfinder.onemacs.com/treatments/prosthodontics/", "inLanguage": "ko-KR", "description": "틀니·보철은 빠지거나 손상된 치아를 대체하는 치료입니다. 재료와 제작 방식, 보증 기간, 수리 절차가 병원별로 다릅니다.", "dateModified": "2026-12-05", "lastReviewed": "2026-12-05", "audience": {"@type": "Patient"}, "isPartOf": {"@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/"}, "citation": [{"@type": "CreativeWork", "name": "ADA MouthHealthy.org", "url": "https://www.mouthhealthy.org/all-topics-a-z/dentures"}, {"@type": "CreativeWork", "name": "보건복지부 (대한민국 정책브리핑)", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148929765"}, {"@type": "CreativeWork", "name": "국민건강보험공단 웹진 '건강보험 돋보기'", "url": "https://www.nhis.or.kr/static/alim/paper/oldpaper/202206/sub/17.html"}, {"@type": "CreativeWork", "name": "건강보험심사평가원 (고객의 소리 FAQ)", "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=47504&brdScnBltNo=4&pgmid=HIRAA010006011400"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -186,8 +215,26 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="clinic-title">틀니·보철</h1>
   <p class="clinic-sum">틀니·보철은 빠지거나 손상된 치아를 대체하는 치료입니다. 재료와 제작 방식, 보증 기간, 수리 절차가 병원별로 다릅니다.</p>
   <section class="block"><h2>상담 전에 확인할 것</h2><ul class="plain-list"><li>보철 재료의 종류와 각각의 보증 기간</li><li>제작 과정과 내원 횟수, 임시 보철 여부</li><li>틀니의 경우 적응 기간과 수리 비용</li><li>건강보험 적용 여부(연령·조건) 안내</li></ul></section>
-  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>틀니는 연령과 조건에 따라 건강보험이 적용될 수 있습니다. 급여 여부는 환자 조건에 따라 달라 국민건강보험공단 확인이 정확합니다.</p>
-    <p class="srcline">출처 · 국민건강보험공단 — 틀니 급여 안내</p></section>
+  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>틀니는 연령과 조건에 따라 건강보험이 적용될 수 있습니다. 급여 여부는 환자 조건에 따라 달라 국민건강보험공단 확인이 정확합니다.</p><p class="srcline">출처 · 국민건강보험공단 — 틀니 급여 안내</p></section>
+  <section class="block" id="authoritative"><h2>공신력 자료로 확인한 사실</h2>
+<ul class="auth-list">
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>틀니는 잇몸이 치유된 뒤 만드는 통상 틀니와, 발치 당일 바로 끼우는 즉시틀니, 남은 치아나 임플란트에 얹는 오버덴처로 나뉩니다. 즉시틀니는 치유 후 재조정이나 재제작이 필요할 수 있습니다.<span class="auth-src">출처 · <a href="https://www.mouthhealthy.org/all-topics-a-z/dentures" target="_blank" rel="noopener nofollow" title="Dentures">ADA MouthHealthy.org</a></span></li>
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>새 틀니는 처음 몇 주간은 이물감과 눌리는 통증이 있을 수 있고, 볼·혀 근육이 적응하는 동안 헐겁게 느껴질 수 있습니다. 사후 점검과 조정이 필요합니다.<span class="auth-src">출처 · <a href="https://www.mouthhealthy.org/all-topics-a-z/dentures" target="_blank" rel="noopener nofollow" title="Dentures">ADA MouthHealthy.org</a></span></li>
+<li><span class="grade" title="근거 등급 C — 국내외 학회 대중 안내·임상 권고">근거 C</span>틀니는 매일 닦아야 하며, 연마제가 없는 세정제와 부드러운 칫솔을 씁니다. 사용하지 않을 때는 물에 담가 보관해 변형을 막습니다.<span class="auth-src">출처 · <a href="https://www.mouthhealthy.org/all-topics-a-z/dentures" target="_blank" rel="noopener nofollow" title="Dentures">ADA MouthHealthy.org</a></span></li>
+<li><span class="grade" title="근거 등급 A — 법령·고시·급여 기준·국제기구 공식 통계">근거 A</span>보건복지부 안내에 따르면 틀니는 치약이 아니라 중성세제나 틀니 전용 세정제로 관리하는 편이 좋습니다.<span class="auth-src">출처 · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148929765" target="_blank" rel="noopener nofollow" title="[Q&amp;A] &#39;구강건강&#39; 올바른 팩트 체크!">보건복지부 (대한민국 정책브리핑)</a></span></li>
+</ul>
+<h3>숫자로 보는 기준</h3><div class="num-grid">
+<div class="num-card"><span class="num-label">노인 틀니 건강보험 기준</span><b>만 65세 이상, 상·하악 각각 7년에 1회, 본인부담 30%</b><span class="num-context">차상위 희귀난치(C) 5%, 차상위 만성질환(E·F) 15%, 의료급여 1종 5%·2종 15%(심평원 회신, <span class="nb">2024-09-12</span>). 급여 대상은 레진상·금속상 완전틀니와 클라스프 부분틀니입니다.</span><span class="auth-src">출처 · <a href="https://www.nhis.or.kr/static/alim/paper/oldpaper/202206/sub/17.html" target="_blank" rel="noopener nofollow" title="건강보험 적용되는 치과 시술항목 — 적용횟수 사전에 확인하고 혜택 받으세요">국민건강보험공단 웹진 &#39;건강보험 돋보기&#39;</a> · <a href="https://www.hira.or.kr/bbsDummy.do?brdBltNo=47504&amp;brdScnBltNo=4&amp;pgmid=HIRAA010006011400" target="_blank" rel="noopener nofollow" title="65세 이상 틀니 비용에 대한 본인부담률은 어떻게 되나요?">건강보험심사평가원 (고객의 소리 FAQ)</a></span></div>
+<div class="num-card"><span class="num-label">틀니 유지관리 급여</span><b>수리·조정 11개 항목, 연간 인정 횟수 1~4개</b><span class="num-context">국민건강보험공단 웹진(2022년 6월호) 기준. 시행 기준은 이후 변경될 수 있어 청구 전 확인이 필요합니다.</span><span class="auth-src">출처 · <a href="https://www.nhis.or.kr/static/alim/paper/oldpaper/202206/sub/17.html" target="_blank" rel="noopener nofollow" title="건강보험 적용되는 치과 시술항목 — 적용횟수 사전에 확인하고 혜택 받으세요">국민건강보험공단 웹진 &#39;건강보험 돋보기&#39;</a></span></div>
+</div>
+<h3>오해와 진실</h3><div class="myth-list">
+<div class="myth-card"><p class="myth"><b>오해</b> 틀니는 한 번 맞추면 계속 쓸 수 있다.</p><p class="truth"><b>사실</b> 잇몸과 잇몸뼈 모양은 시간이 지나며 변합니다. 그래서 정기 검진으로 맞음새를 확인하고 조정해야 하며, 건강보험도 상·하악 각각 7년에 1회를 기준으로 삼고 있습니다.</p><span class="auth-src">출처 · <a href="https://www.mouthhealthy.org/all-topics-a-z/dentures" target="_blank" rel="noopener nofollow" title="Dentures">ADA MouthHealthy.org</a> · <a href="https://www.nhis.or.kr/static/alim/paper/oldpaper/202206/sub/17.html" target="_blank" rel="noopener nofollow" title="건강보험 적용되는 치과 시술항목 — 적용횟수 사전에 확인하고 혜택 받으세요">국민건강보험공단 웹진 &#39;건강보험 돋보기&#39;</a></span></div>
+</div>
+<p class="srcline auth-foot">출처 기관 · <a href="https://www.mouthhealthy.org/all-topics-a-z/dentures" target="_blank" rel="noopener nofollow" title="Dentures">ADA MouthHealthy.org</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148929765" target="_blank" rel="noopener nofollow" title="[Q&amp;A] &#39;구강건강&#39; 올바른 팩트 체크!">보건복지부 (대한민국 정책브리핑)</a> · <a href="https://www.nhis.or.kr/static/alim/paper/oldpaper/202206/sub/17.html" target="_blank" rel="noopener nofollow" title="건강보험 적용되는 치과 시술항목 — 적용횟수 사전에 확인하고 혜택 받으세요">국민건강보험공단 웹진 &#39;건강보험 돋보기&#39;</a> · <a href="https://www.hira.or.kr/bbsDummy.do?brdBltNo=47504&amp;brdScnBltNo=4&amp;pgmid=HIRAA010006011400" target="_blank" rel="noopener nofollow" title="65세 이상 틀니 비용에 대한 본인부담률은 어떻게 되나요?">건강보험심사평가원 (고객의 소리 FAQ)</a> · 확인일 <span class="nb"><span class="nb">2026-12-05</span></span></p>
+<p class="auth-note">위 문장은 공공기관·학회·국제기구·체계적 문헌고찰 자료의 사실을 우리 문장으로 요약한 것입니다(원문 복제 아님). 기관명을 누르면 원문으로 갑니다. 이 사이트는 진단·치료를 대신하지 않습니다.</p>
+</section>
+  
+  
   <section class="block"><h2>이 분야 전문의를 신고한 치과 93곳</h2>
     <p class="clinic-sum">치과보철과 전문의를 1명 이상 심평원에 신고한 치과입니다(강남구 42곳 · 서초구 31곳 · 송파구 20곳).
     전문의 보유는 이 치료를 한다는 뜻이 아니므로, 실제 시술 가능 여부·장비·비용은 병원에 확인해야 합니다.</p>
@@ -195,7 +242,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가야치과병원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 177, 4~6층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-02" data-booking="0">
   <div class="card-top">
@@ -216,7 +263,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남레옹치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 415, 대동빌딩 4층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 틀니 보철 예방 구강악안면 치주 교합"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2014-05-22" data-booking="1">
   <div class="card-top">
@@ -237,7 +284,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남물방울치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 548, 5층 (삼성동, SISOMO TOWER)"
   data-parking="1" data-parking-n="4"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2009-03-10" data-booking="1">
   <div class="card-top">
@@ -258,7 +305,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남삼성치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 287, 석정빌딩 3층 (서초동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-09" data-booking="0">
   <div class="card-top">
@@ -279,7 +326,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남심미치과보철과치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 도곡로51길 4, 역삼프라자 3층 (역삼동)"
   data-parking="1" data-parking-n="30"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1998-08-13" data-booking="0">
   <div class="card-top">
@@ -300,7 +347,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="갤러리아치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 212, A동 206호 (잠실동, 갤러리아팰리스)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2005-03-19" data-booking="0">
   <div class="card-top">
@@ -321,7 +368,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="고운치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 132, 지하1,1층일부,2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-02-28" data-booking="0">
   <div class="card-top">
@@ -342,7 +389,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="굿플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시]"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2018-11-21" data-booking="1">
   <div class="card-top">
@@ -363,7 +410,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김성훈치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로86길 31, 201호 (대치동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2019-05-14" data-booking="0">
   <div class="card-top">
@@ -384,7 +431,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김준엽치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 언주로 846, 글로벌메디컬빌딩 5층 (신사동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-06-07" data-booking="1">
   <div class="card-top">
@@ -405,7 +452,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="라임프로치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 3-4, 301,309호 (방배동, 방배디오슈페리움1)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-01-21" data-booking="1">
   <div class="card-top">
@@ -426,7 +473,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="르블랑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 519, 도충빌딩 2층 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과" data-kw="임플란트 틀니 보철 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2023-11-20" data-booking="1">
   <div class="card-top">
@@ -447,7 +494,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="미유치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 439, 유화빌딩 12층(서초동) (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2016-03-25" data-booking="1">
   <div class="card-top">
@@ -468,7 +515,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="반포이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 고무래로 32, 반포트라이엄프메딕스빌딩 302호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="1982-11-23" data-booking="1">
   <div class="card-top">
@@ -489,7 +536,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="방배이튼치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 174, 3층 (방배동, 태창빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-06-30" data-booking="0">
   <div class="card-top">
@@ -510,7 +557,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="비오케이김봉옥치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 압구정로 208, 본경빌딩 4층 (신사동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-04-18" data-booking="0">
   <div class="card-top">
@@ -531,7 +578,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울0.1치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 488, 호련빌딩 2~6층 (방이동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치과보존과,통합치의학과"
+  data-sunday="0" data-treat="치과보철과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 틀니 보철 보존 교합"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2023-10-04" data-booking="0">
   <div class="card-top">
@@ -552,7 +599,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울로뎀치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 272, 4층 (서초동, 한국아이비에스빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-04-11" data-booking="1">
   <div class="card-top">
@@ -575,13 +622,14 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       <a class="chip-link" href="/area/seocho/specialist/">서초구 <b>132</b></a>
       <a class="chip-link" href="/area/songpa/specialist/">송파구 <b>138</b></a></div>
   </section>
-  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다.
-  대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다.</div>
+  <section class="block"><h2>관련 질문과 답</h2><div class="qna-list"><a class="qna-row" href="/qna/denture-coverage-7year/"><span class="q-cat">급여·보험</span><span>틀니는 몇 년마다 건강보험이 되나요?</span></a></div></section>
+  
+  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다. 대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다. 기준일 <span class="nb"><span class="nb">2026-12-05</span></span>.</div>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -604,7 +652,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -618,6 +666,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

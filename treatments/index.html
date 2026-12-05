@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>치과의료 지식 — 상담 전 확인 항목 | 덴탈 파인더</title>
-<meta name="description" content="임플란트·교정·충치·신경·잇몸·미백 등 치과 진료 10종의 상담 전 확인 항목과 공공기관 사실.">
+<meta name="description" content="임플란트·교정·충치·신경·잇몸·미백 등 치과 진료 10종과 임신 중 치과치료·구강건조증·입냄새 등 생활·건강 주제 7개. 공공기관·학회·국제기구 자료에서 확인한 사실과 출처·확인일.">
 <meta name="theme-color" content="#0E6B5F">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="750b2a41af0f623bef474b6cbd80ee212fde97ef">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="덴탈 파인더">
 <meta property="og:title" content="치과의료 지식 — 상담 전 확인 항목 | 덴탈 파인더">
-<meta property="og:description" content="임플란트·교정·충치·신경·잇몸·미백 등 치과 진료 10종의 상담 전 확인 항목과 공공기관 사실.">
+<meta property="og:description" content="임플란트·교정·충치·신경·잇몸·미백 등 치과 진료 10종과 임신 중 치과치료·구강건조증·입냄새 등 생활·건강 주제 7개. 공공기관·학회·국제기구 자료에서 확인한 사실과 출처·확인일.">
 <meta property="og:url" content="https://dentalfinder.onemacs.com/treatments/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
-</style>
 
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "치과의료 지식", "url": "https://dentalfinder.onemacs.com/treatments/", "description": "치과 진료 10종과 생활·건강 주제 7개를, 공공기관·학회·국제기구·체계적 문헌고찰 자료 48건에서 확인한 사실 47건·수치 22건·오해와 진실 11건으로 정리했습니다. 문장마다 출처 기관과 확인일을 붙였고, 출처끼리 결론이 다른 5건은 한쪽을 고르지 않고 양쪽을 함께 적었습니다.", "inLanguage": "ko-KR", "dateModified": "2026-12-05"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "치과의료 지식 항목", "url": "https://dentalfinder.onemacs.com/treatments/", "numberOfItems": 17, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "임플란트", "url": "https://dentalfinder.onemacs.com/treatments/implant/"}, {"@type": "ListItem", "position": 2, "name": "치아교정", "url": "https://dentalfinder.onemacs.com/treatments/orthodontics/"}, {"@type": "ListItem", "position": 3, "name": "충치치료", "url": "https://dentalfinder.onemacs.com/treatments/caries/"}, {"@type": "ListItem", "position": 4, "name": "신경치료", "url": "https://dentalfinder.onemacs.com/treatments/endo/"}, {"@type": "ListItem", "position": 5, "name": "잇몸치료", "url": "https://dentalfinder.onemacs.com/treatments/perio/"}, {"@type": "ListItem", "position": 6, "name": "치아미백", "url": "https://dentalfinder.onemacs.com/treatments/whitening/"}, {"@type": "ListItem", "position": 7, "name": "사랑니 발치", "url": "https://dentalfinder.onemacs.com/treatments/wisdom/"}, {"@type": "ListItem", "position": 8, "name": "틀니·보철", "url": "https://dentalfinder.onemacs.com/treatments/prosthodontics/"}, {"@type": "ListItem", "position": 9, "name": "소아치과", "url": "https://dentalfinder.onemacs.com/treatments/pediatric/"}, {"@type": "ListItem", "position": 10, "name": "예방·스케일링", "url": "https://dentalfinder.onemacs.com/treatments/prevention/"}, {"@type": "ListItem", "position": 11, "name": "임신 중 치과치료 — 언제, 무엇까지 받을 수 있나", "url": "https://dentalfinder.onemacs.com/treatments/pregnancy-dental-care/"}, {"@type": "ListItem", "position": 12, "name": "구강건조증 — 입이 마르는 이유와 관리", "url": "https://dentalfinder.onemacs.com/treatments/dry-mouth/"}, {"@type": "ListItem", "position": 13, "name": "입냄새 — 원인의 85~90%는 입 안", "url": "https://dentalfinder.onemacs.com/treatments/bad-breath/"}, {"@type": "ListItem", "position": 14, "name": "이갈이와 턱관절 — 교합 조정이 답은 아니다", "url": "https://dentalfinder.onemacs.com/treatments/bruxism-tmd/"}, {"@type": "ListItem", "position": 15, "name": "치아 외상 — 빠진 이는 30분이 아니라 '즉시'가 기준", "url": "https://dentalfinder.onemacs.com/treatments/dental-trauma/"}, {"@type": "ListItem", "position": 16, "name": "당뇨·고혈압·항응고제 복용자의 치과치료", "url": "https://dentalfinder.onemacs.com/treatments/systemic-medication/"}, {"@type": "ListItem", "position": 17, "name": "구강암 — 2주 이상 낫지 않는 입안 병변은 확인", "url": "https://dentalfinder.onemacs.com/treatments/oral-cancer/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -184,9 +213,11 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <div class="wrap sec">
   <p class="eyebrow">치과의료 지식</p>
   <h1 class="page-head">상담 전에 확인할 것</h1>
+  <div class="answer"><p>치과 진료 10종과 생활·건강 주제 7개를, 공공기관·학회·국제기구·체계적 문헌고찰 자료 48건에서 확인한 사실 47건·수치 22건·오해와 진실 11건으로 정리했습니다. 문장마다 출처 기관과 확인일을 붙였고, 출처끼리 결론이 다른 5건은 한쪽을 고르지 않고 양쪽을 함께 적었습니다.</p>
+  <small>공공기관·학회·국제기구·체계적 문헌고찰 자료 · 확인일 <span class="nb"><span class="nb">2026-12-05</span></span> · 이 사이트는 진단·치료를 대신하지 않습니다.</small></div>
   <p class="clinic-sum">치료 이름이 같아도 검사·상담·사후 관리 방식은 다릅니다. 공공기관 자료로 확인되는 사실과
-  상담 때 물어볼 항목을 정리했습니다.</p>
-  <div class="treat-grid"><a class="treat-card" href="/treatments/implant/"><span class="treat-kicker">상담 전 확인</span>
+  상담 때 물어볼 항목을 정리했습니다. 병원 목록 쪽은 <a href="/clinics/">치과 찾기</a>에 있습니다.</p>
+  <section class="block"><h2>치료 10종</h2><div class="treat-grid"><a class="treat-card" href="/treatments/implant/"><span class="treat-kicker">상담 전 확인</span>
       <b>임플란트</b><span class="treat-short">잇몸뼈에 인공 치근을 식립해 빠진 치아를 대신하는 치료</span></a><a class="treat-card" href="/treatments/orthodontics/"><span class="treat-kicker">기간·장치 비교</span>
       <b>치아교정</b><span class="treat-short">치아 배열과 맞물림을 바로잡는 치료</span></a><a class="treat-card" href="/treatments/caries/"><span class="treat-kicker">재료·범위 확인</span>
       <b>충치치료</b><span class="treat-short">충치 부위를 제거하고 재료로 메우는 치료</span></a><a class="treat-card" href="/treatments/endo/"><span class="treat-kicker">내원 횟수 확인</span>
@@ -196,12 +227,25 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       <b>사랑니 발치</b><span class="treat-short">매복·충치 사랑니를 발치하는 치료</span></a><a class="treat-card" href="/treatments/prosthodontics/"><span class="treat-kicker">재료·보증</span>
       <b>틀니·보철</b><span class="treat-short">빠진 치아를 틀니·브릿지·크라운으로 대체</span></a><a class="treat-card" href="/treatments/pediatric/"><span class="treat-kicker">진료 환경</span>
       <b>소아치과</b><span class="treat-short">어린이 구강 관리와 예방 치료</span></a><a class="treat-card" href="/treatments/prevention/"><span class="treat-kicker">주기·급여</span>
-      <b>예방·스케일링</b><span class="treat-short">정기 검진과 치석 제거로 구강을 관리</span></a></div>
+      <b>예방·스케일링</b><span class="treat-short">정기 검진과 치석 제거로 구강을 관리</span></a></div></section>
+  <section class="block"><h2>생활·건강 주제 7개</h2>
+    <p class="clinic-sum">임신·복용약·구강건조·입냄새·이갈이·치아 외상·구강암처럼 진료 전에 미리 알아 두면 좋은 주제입니다.</p>
+    <div class="treat-grid"><a class="treat-card" href="/treatments/pregnancy-dental-care/"><span class="treat-kicker">시기별 안내</span>
+      <b>임신 중 치과치료 — 언제, 무엇까지 받을 수 있나</b><span class="treat-short">임신 자체가 치과 진료를 막는 조건은 아닙니다. 다만 기관마다 권고하는 시기가 조금씩 다르고, 엑스레이·마취·약물은</span></a><a class="treat-card" href="/treatments/dry-mouth/"><span class="treat-kicker">약물·전신질환</span>
+      <b>구강건조증 — 입이 마르는 이유와 관리</b><span class="treat-short">입마름은 노화 자체의 결과가 아닙니다. 가장 흔한 원인은 복용 중인 약이고, 그다음이 방사선 치료·쇼그렌 증후군 같</span></a><a class="treat-card" href="/treatments/bad-breath/"><span class="treat-kicker">구취 관리</span>
+      <b>입냄새 — 원인의 85~90%는 입 안</b><span class="treat-short">입냄새의 대부분은 혀 뒤쪽 설태와 치주질환·충치·입마름에서 나옵니다. 가글은 냄새를 잠시 가릴 뿐이고, 원인을 없애</span></a><a class="treat-card" href="/treatments/bruxism-tmd/"><span class="treat-kicker">습관·장치 치료</span>
+      <b>이갈이와 턱관절 — 교합 조정이 답은 아니다</b><span class="treat-short">이갈이는 부정교합 때문에 생긴다는 예전 설명이 뒤집혔습니다. 치료의 중심은 원인 요인 조절과 교합안정장치이고, 턱관</span></a><a class="treat-card" href="/treatments/dental-trauma/"><span class="treat-kicker">응급처치</span>
+      <b>치아 외상 — 빠진 이는 30분이 아니라 &#39;즉시&#39;가 기준</b><span class="treat-short">이가 완전히 빠졌을 때 무엇을 먼저 하느냐가 이를 살릴 수 있느냐를 가릅니다. 치근은 만지지 말고, 젖은 상태로 즉</span></a><a class="treat-card" href="/treatments/systemic-medication/"><span class="treat-kicker">복용 약 확인</span>
+      <b>당뇨·고혈압·항응고제 복용자의 치과치료</b><span class="treat-short">치과 치료 전에 복용 약과 전신질환을 알리는 것은 형식이 아닙니다. 출혈·감염·치유 지연 위험을 미리 조정하는 근거</span></a><a class="treat-card" href="/treatments/oral-cancer/"><span class="treat-kicker">조기 발견</span>
+      <b>구강암 — 2주 이상 낫지 않는 입안 병변은 확인</b><span class="treat-short">구강암은 40세 이상, 남성에서 더 흔합니다. 정기 구강검진 때 몇 분이면 함께 볼 수 있는 부위이고, 2주 이상 </span></a></div></section>
+  <section class="block"><h2>근거가 엇갈리는 5건</h2>
+    <ul class="plain-list"><li><a href="/treatments/wisdom/#conflicts">무증상·무질환 매복 사랑니의 예방적 발치</a> — 두 자료의 결론이 달라 양쪽을 병기했습니다.</li><li><a href="/treatments/prevention/#conflicts">정기 스케일링 주기(6개월 vs 12개월)</a> — 두 자료의 결론이 달라 양쪽을 병기했습니다.</li><li><a href="/treatments/pregnancy-dental-care/#conflicts">임신 중 치과 치료 적기</a> — 두 자료의 결론이 달라 양쪽을 병기했습니다.</li><li><a href="/treatments/dry-mouth/#conflicts">구강건조증 유병률</a> — 두 자료의 결론이 달라 양쪽을 병기했습니다.</li><li><a href="/treatments/caries/#conflicts">전 세계 충치 인구 표기 차이</a> — 두 자료의 결론이 달라 양쪽을 병기했습니다.</li></ul></section>
+  <div class="note-card"><b>구강건강이란</b><br>구강건강은 말하고, 웃고, 냄새 맡고, 맛보고, 만지고, 씹고, 삼키는 기능과 얼굴 표정으로 감정을 전달하는 능력을 통증·불편·질환 없이 유지하는 상태입니다. 입의 건강은 나이와 관계없이 전신 건강과 삶의 질의 일부입니다.<br><span class="src">출처 · <a href="https://www.fdiworlddental.org/fdis-definition-oral-health" target="_blank" rel="noopener nofollow" title="FDI&#39;s definition of oral health">FDI World Dental Federation (세계치과연맹)</a> · 확인일 <span class="nb">2026-12-05</span></span></div>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -224,7 +268,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -238,6 +282,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

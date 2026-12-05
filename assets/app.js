@@ -149,7 +149,7 @@
         if (gu && card.dataset.gu !== gu) ok = false;
         if (ok && treat && ("," + card.dataset.treat + ",").indexOf("," + treat + ",") < 0) ok = false;
         if (ok && q) {
-          var hay = (card.dataset.name + " " + (card.dataset.treat || "") + " " + (card.dataset.addr || "") + " " + card.textContent).toLowerCase();
+          var hay = (card.dataset.name + " " + (card.dataset.treat || "") + " " + (card.dataset.kw || "") + " " + (card.dataset.addr || "") + " " + card.textContent).toLowerCase();
           if (!q.split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; })) ok = false;
         }
         need.forEach(function (n) {

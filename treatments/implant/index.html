@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "임플란트", "item": "https://dentalfinder.onemacs.com/treatments/implant/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "임플란트", "item": "https://dentalfinder.onemacs.com/treatments/implant/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "임플란트", "url": "https://dentalfinder.onemacs.com/treatments/implant/", "inLanguage": "ko-KR", "description": "임플란트는 빠진 치아 자리에 티타늄 재질의 인공 치근을 심고 그 위에 보철물을 올리는 치료입니다. 치과마다 상담 절차와 검사 장비, 사후 관리 방식이 달라 같은 이름의 치료라도 비교할 항목이 적지 않습니다.", "dateModified": "2026-12-05", "lastReviewed": "2026-12-05", "audience": {"@type": "Patient"}, "isPartOf": {"@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/"}, "citation": [{"@type": "CreativeWork", "name": "질병관리청 국가건강정보포털", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576"}, {"@type": "CreativeWork", "name": "ADA (미국치과의사협회) MouthHealthy.org", "url": "https://www.mouthhealthy.org/all-topics-a-z/implants"}, {"@type": "CreativeWork", "name": "국민건강보험공단", "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -186,16 +215,57 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="clinic-title">임플란트</h1>
   <p class="clinic-sum">임플란트는 빠진 치아 자리에 티타늄 재질의 인공 치근을 심고 그 위에 보철물을 올리는 치료입니다. 치과마다 상담 절차와 검사 장비, 사후 관리 방식이 달라 같은 이름의 치료라도 비교할 항목이 적지 않습니다.</p>
   <section class="block"><h2>상담 전에 확인할 것</h2><ul class="plain-list"><li>상담 전에 어떤 검사(방사선·CT)를 하는지, 검사 비용이 상담비에 포함되는지</li><li>뼈 이식이 필요한지, 필요하다면 비용과 회복 기간을 어떻게 안내하는지</li><li>사용하는 임플란트 제품군과 보증 기간을 문서로 주는지</li><li>정기 점검 주기와 점검 비용을 처음에 알려주는지</li></ul></section>
-  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>임플란트는 건강보험이 적용되는 경우와 그렇지 않은 경우가 나뉩니다. 만 65세 이상 등 급여 대상 여부와 본인부담률은 환자 조건과 치료 부위에 따라 달라지므로, 병원 상담 전에 국민건강보험공단(1577-1000)에서 본인 해당 여부를 확인하는 것이 정확합니다.</p>
-    <p class="srcline">출처 · 국민건강보험공단 — 치과 임플란트 급여 안내</p></section>
+  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>임플란트는 건강보험이 적용되는 경우와 그렇지 않은 경우가 나뉩니다. 만 65세 이상 등 급여 대상 여부와 본인부담률은 환자 조건과 치료 부위에 따라 달라지므로, 병원 상담 전에 국민건강보험공단(1577-1000)에서 본인 해당 여부를 확인하는 것이 정확합니다.</p><p class="srcline">출처 · 국민건강보험공단 — 치과 임플란트 급여 안내</p></section>
+  <section class="block" id="authoritative"><h2>공신력 자료로 확인한 사실</h2>
+<ul class="auth-list">
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>임플란트는 티타늄 인공 치근이 잇몸뼈와 하나로 붙는 &#39;골유착&#39;을 원리로 합니다. 뼈가 임플란트를 단단히 감싸 고정하기 때문에 씹는 힘을 견딥니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a> · <a href="https://www.mouthhealthy.org/all-topics-a-z/implants" target="_blank" rel="noopener nofollow" title="Implants">ADA (미국치과의사협회) MouthHealthy.org</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>뼈와 붙는 데 걸리는 치유 기간은 보통 3~4개월이며, 뼈 이식이 필요하면 더 길어집니다. 수술 전에 고혈압·심장약 복용, 당뇨 조절 상태, 골다공증 약 복용 여부를 반드시 확인합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>흡연은 임플란트 실패와 직접적인 관련이 있어, 수술 전후 금연이 권고됩니다. 흡연자는 잇몸과 뼈의 염증(임플란트 주위염) 위험도 커집니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a> · <a href="https://www.mouthhealthy.org/all-topics-a-z/implants" target="_blank" rel="noopener nofollow" title="Implants">ADA (미국치과의사협회) MouthHealthy.org</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>임플란트를 심은 뒤에도 3~6개월마다 정기 검진이 필요합니다. 검진에서는 임플란트 주위 염증, 위아래 치아의 맞물림 변화, 임플란트 종류에 따른 상부 구조물 분리·소독을 확인합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a></span></li>
+</ul>
+<h3>숫자로 보는 기준</h3><div class="num-grid">
+<div class="num-card"><span class="num-label">국내 보험 임플란트 시술자</span><b>2022년 기준 80만 명 이상</b><span class="num-context">65세 이상 건강보험이 적용되는 임플란트 시술을 받은 국민 수. 질병관리청은 이 수치를 임플란트의 장기 안정성이 검증된 근거로 제시합니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a></span></div>
+<div class="num-card"><span class="num-label">국내 사용 임플란트 국산 비중</span><b>약 90% 이상</b><span class="num-context">국내에 상용화된 것은 1980년대이며, 현재는 대부분 국산 제품을 씁니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a></span></div>
+<div class="num-card"><span class="num-label">건강보험 적용 조건과 본인부담</span><b>만 65세 이상 부분 무치악, 1인당 평생 2개, 요양급여비용 총액의 30%</b><span class="num-context">완전 무치악, 골 이식, 일체형 식립재료, 비귀금속도재관(PFM)이 아닌 보철은 급여 대상이 아닙니다. 보철 장착 후 3개월 이내에는 같은 병원에서 진찰료만 냅니다.</span><span class="auth-src">출처 · <a href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html" target="_blank" rel="noopener nofollow" title="치과임플란트 급여안내">국민건강보험공단</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a></span></div>
+</div>
+<h3>오해와 진실</h3><div class="myth-list">
+<div class="myth-card"><p class="myth"><b>오해</b> 임플란트는 한 번 심으면 평생 그대로 쓴다.</p><p class="truth"><b>사실</b> 임플란트는 영구적인 것이 아닙니다. 흡연 등 생활습관과 구강 위생이 나쁘면 임플란트 주위염으로 뼈가 무너질 수 있고, 이때는 임플란트가 흔들리지 않아 증상을 늦게 알아차리기 쉽습니다. 정기 검진과 위생 관리가 필수입니다.</p><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a></span></div>
+<div class="myth-card"><p class="myth"><b>오해</b> 나이가 많으면 임플란트를 할 수 없다.</p><p class="truth"><b>사실</b> 미국치과의사협회(ADA)는 나이보다 전신 건강 상태가 더 중요한 요인이라고 안내합니다. 다만 당뇨·백혈병 같은 만성질환과 흡연은 치유를 늦출 수 있어 수술 전 평가가 필요합니다.</p><span class="auth-src">출처 · <a href="https://www.mouthhealthy.org/all-topics-a-z/implants" target="_blank" rel="noopener nofollow" title="Implants">ADA (미국치과의사협회) MouthHealthy.org</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a></span></div>
+</div>
+<p class="srcline auth-foot">출처 기관 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6576" target="_blank" rel="noopener nofollow" title="치과 임플란트">질병관리청 국가건강정보포털</a> · <a href="https://www.mouthhealthy.org/all-topics-a-z/implants" target="_blank" rel="noopener nofollow" title="Implants">ADA (미국치과의사협회) MouthHealthy.org</a> · <a href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html" target="_blank" rel="noopener nofollow" title="치과임플란트 급여안내">국민건강보험공단</a> · 확인일 <span class="nb"><span class="nb">2026-12-05</span></span></p>
+<p class="auth-note">위 문장은 공공기관·학회·국제기구·체계적 문헌고찰 자료의 사실을 우리 문장으로 요약한 것입니다(원문 복제 아님). 기관명을 누르면 원문으로 갑니다. 이 사이트는 진단·치료를 대신하지 않습니다.</p>
+</section>
+  
+  
   <section class="block"><h2>이 분야 전문의를 신고한 치과 154곳</h2>
     <p class="clinic-sum">구강악안면외과 · 치과보철과 전문의를 1명 이상 심평원에 신고한 치과입니다(강남구 73곳 · 서초구 50곳 · 송파구 31곳).
     전문의 보유는 이 치료를 한다는 뜻이 아니므로, 실제 시술 가능 여부·장비·비용은 병원에 확인해야 합니다.</p>
     <div class="clinic-grid">
+<article class="clinic-card" data-name="가락삼성치과의원" data-gu="songpa" data-addr="서울특별시 송파구 양재대로 932, 가락시장 업무동 5층 17호 (가락동, 가락동 농수산물도매시장)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2009-11-25" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/874/">가락삼성치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 가락동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">구강악안면외과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 08:30–17:30 · 토 08:30–12:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>주차 가능</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/874/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="874" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="가야치과병원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 177, 4~6층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-02" data-booking="0">
   <div class="card-top">
@@ -216,7 +286,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남레옹치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 415, 대동빌딩 4층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 틀니 보철 예방 구강악안면 치주 교합"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2014-05-22" data-booking="1">
   <div class="card-top">
@@ -237,7 +307,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남물방울치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 548, 5층 (삼성동, SISOMO TOWER)"
   data-parking="1" data-parking-n="4"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2009-03-10" data-booking="1">
   <div class="card-top">
@@ -258,7 +328,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남삼성치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 287, 석정빌딩 3층 (서초동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-09" data-booking="0">
   <div class="card-top">
@@ -279,7 +349,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남심미치과보철과치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 도곡로51길 4, 역삼프라자 3층 (역삼동)"
   data-parking="1" data-parking-n="30"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1998-08-13" data-booking="0">
   <div class="card-top">
@@ -300,7 +370,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남클리어치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 강남대로 406, GLASS TOWER 8,17층 (역삼동)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2017-08-23" data-booking="1">
   <div class="card-top">
@@ -321,7 +391,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="갤러리아치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 212, A동 206호 (잠실동, 갤러리아팰리스)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2005-03-19" data-booking="0">
   <div class="card-top">
@@ -342,7 +412,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="고운치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 132, 지하1,1층일부,2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-02-28" data-booking="0">
   <div class="card-top">
@@ -363,7 +433,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="굿플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시]"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2018-11-21" data-booking="1">
   <div class="card-top">
@@ -384,7 +454,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김성훈치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로86길 31, 201호 (대치동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2019-05-14" data-booking="0">
   <div class="card-top">
@@ -405,7 +475,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김준엽치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 언주로 846, 글로벌메디컬빌딩 5층 (신사동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-06-07" data-booking="1">
   <div class="card-top">
@@ -426,7 +496,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="내인생치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로30길 82, 2층 (서초동, 우서빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-07-26" data-booking="1">
   <div class="card-top">
@@ -447,7 +517,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="더페이스치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 논현로 840, 압구정서울성형외과 2층 일부,4층 (신사동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2014-10-27" data-booking="1">
   <div class="card-top">
@@ -468,7 +538,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="라임프로치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 3-4, 301,309호 (방배동, 방배디오슈페리움1)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-01-21" data-booking="1">
   <div class="card-top">
@@ -489,7 +559,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="랭스치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 589, 3층 301호 302호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치주과"
+  data-sunday="0" data-treat="구강악안면외과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 예방 구강악안면 치주"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2022-11-07" data-booking="1">
   <div class="card-top">
@@ -510,7 +580,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="르블랑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 519, 도충빌딩 2층 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과" data-kw="임플란트 틀니 보철 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2023-11-20" data-booking="1">
   <div class="card-top">
@@ -531,7 +601,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="리엔장치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 403, 13층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과교정과"
+  data-sunday="0" data-treat="구강악안면외과,치과교정과" data-kw="임플란트 교정 사랑니 구강악안면"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2024-04-23" data-booking="1">
   <div class="card-top">
@@ -548,40 +618,20 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
   <div class="card-foot"><a href="/clinic/600/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="600" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="맥스구강악안면외과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 407, 5층 (서초동)"
-  data-parking="0" data-parking-n="-1"
-  data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="구강악안면외과"
-  data-spec="1" data-ct="1"
-  data-info="8" data-opened="2023-06-26" data-booking="1">
-  <div class="card-top">
-    <div><h3><a href="/clinic/603/">맥스구강악안면외과치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 서초동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
-  </div>
-  
-  <span class="cond-note">구강악안면외과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:00–14:30 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>무료</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
-  <div class="card-foot"><a href="/clinic/603/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="603" data-label="관심">관심</button></div>
 </article></div>
     <p class="listmore"><a class="btn btn-line" href="/clinics/?treat=구강악안면외과">구강악안면외과 전문의 73곳 보기</a><a class="btn btn-line" href="/clinics/?treat=치과보철과">치과보철과 전문의 93곳 보기</a></p>
     <div class="chips"><a class="chip-link" href="/area/gangnam/specialist/">강남구 전문의 보유 <b>207</b></a>
       <a class="chip-link" href="/area/seocho/specialist/">서초구 <b>132</b></a>
       <a class="chip-link" href="/area/songpa/specialist/">송파구 <b>138</b></a></div>
   </section>
-  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다.
-  대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다.</div>
+  <section class="block"><h2>관련 질문과 답</h2><div class="qna-list"><a class="qna-row" href="/qna/implant-coverage-65/"><span class="q-cat">급여·보험</span><span>만 65세 이상 임플란트 건강보험, 어디까지 되나요?</span></a><a class="qna-row" href="/qna/implant-maintenance/"><span class="q-cat">치과의료 지식</span><span>임플란트는 심고 나면 관리가 얼마나 필요한가요?</span></a></div></section>
+  
+  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다. 대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다. 기준일 <span class="nb"><span class="nb">2026-12-05</span></span>.</div>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -604,7 +654,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -618,6 +668,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "충치치료", "item": "https://dentalfinder.onemacs.com/treatments/caries/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "충치치료", "item": "https://dentalfinder.onemacs.com/treatments/caries/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "충치치료", "url": "https://dentalfinder.onemacs.com/treatments/caries/", "inLanguage": "ko-KR", "description": "충치치료(충전)는 손상된 치아 조직을 제거하고 레진·아말감·인레이 등 재료로 메우는 치료입니다. 충치의 깊이와 범위에 따라 치료법과 내원 횟수가 달라집니다.", "dateModified": "2026-12-05", "lastReviewed": "2026-12-05", "audience": {"@type": "Patient"}, "isPartOf": {"@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/"}, "citation": [{"@type": "CreativeWork", "name": "질병관리청 국가건강정보포털", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891"}, {"@type": "CreativeWork", "name": "NIDCR / NIH (미국 국립치아·두개안면연구소)", "url": "https://www.nidcr.nih.gov/health-info/tooth-decay"}, {"@type": "CreativeWork", "name": "WHO (세계보건기구) 구강건강 데이터 포털 (Global Oral Health Status Report 2022 기반)", "url": "https://www.who.int/data/gho/data/themes/oral-health-data-portal"}, {"@type": "CreativeWork", "name": "WHO", "url": "https://www.who.int/news/item/18-11-2022-who-highlights-oral-health-neglect-affecting-nearly-half-of-the-world-s-population"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -186,8 +215,34 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="clinic-title">충치치료</h1>
   <p class="clinic-sum">충치치료(충전)는 손상된 치아 조직을 제거하고 레진·아말감·인레이 등 재료로 메우는 치료입니다. 충치의 깊이와 범위에 따라 치료법과 내원 횟수가 달라집니다.</p>
   <section class="block"><h2>상담 전에 확인할 것</h2><ul class="plain-list"><li>충치 범위를 어떤 검사로 확인했는지(시진·방사선)</li><li>사용하는 재료의 종류와 보증 기간</li><li>치료 후 통증·시린 증상이 있을 때의 대응 절차</li><li>치료비와 건강보험 적용 여부를 항목별로 안내하는지</li></ul></section>
-  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>충치는 초기에 증상이 거의 없어 정기 검진에서 발견되는 경우가 많습니다. 검진 주기와 스케일링 급여 기준은 국민건강보험공단 안내에서 확인할 수 있습니다.</p>
-    <p class="srcline">출처 · 국민건강보험공단 — 구강검진·스케일링 안내</p></section>
+  <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>충치는 초기에 증상이 거의 없어 정기 검진에서 발견되는 경우가 많습니다. 검진 주기와 스케일링 급여 기준은 국민건강보험공단 안내에서 확인할 수 있습니다.</p><p class="srcline">출처 · 국민건강보험공단 — 구강검진·스케일링 안내</p></section>
+  <section class="block" id="authoritative"><h2>공신력 자료로 확인한 사실</h2>
+<ul class="auth-list">
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>충치는 치태 속 세균이 음식물의 당류를 분해해 만든 산이 법랑질의 무기질을 녹이면서 시작됩니다. 그래서 당류의 양뿐 아니라 섭취 빈도가 중요합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a> · <a href="https://www.nidcr.nih.gov/health-info/tooth-decay" target="_blank" rel="noopener nofollow" title="Tooth Decay">NIDCR / NIH (미국 국립치아·두개안면연구소)</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>법랑질에만 생긴 초기 충치(흰 반점)는 불소와 구강 위생, 식이 조절로 진행을 멈추거나 되돌릴 수 있습니다. 법랑질을 넘어 상아질까지 진행되면 자연 회복은 되지 않아 치료가 필요합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a> · <a href="https://www.nidcr.nih.gov/health-info/tooth-decay" target="_blank" rel="noopener nofollow" title="Tooth Decay">NIDCR / NIH (미국 국립치아·두개안면연구소)</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>충치는 초기에 증상이 거의 없습니다. 통증이 생기면 이미 깊어진 경우가 많아, 6개월 간격의 정기 검진이 권장됩니다(위험이 높으면 더 자주).<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></li>
+<li><span class="grade" title="근거 등급 B — 국가 공공기관 건강정보·국가 통계">근거 B</span>치료한 치아도 다시 충치가 생길 수 있습니다. 치료 후에도 위생 관리와 식이 조절, 정기 검진이 계속 필요합니다.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></li>
+</ul>
+<h3>숫자로 보는 기준</h3><div class="num-grid">
+<div class="num-card"><span class="num-label">12세 아동 영구치 우식 경험자율</span><b>60.3% (현재 충치 유병자율 7.3%)</b><span class="num-context">질병관리청 「2024년 아동구강건강실태조사」. 현재 충치가 있거나 치료한 경험이 있는 비율입니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></div>
+<div class="num-card"><span class="num-label">전 세계 충치 인구</span><b>약 20억 명(영구치), 약 5억 1천만 명(어린이 유치)</b><span class="num-context">2025년 기준 추산. 질병관리청은 충치를 가장 흔한 비전염성 질환 중 하나로 설명합니다.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></div>
+<div class="num-card"><span class="num-label">전 세계 구강질환 인구</span><b>약 35억 명(2019년), 이 중 치료받지 않은 충치 약 25억 명</b><span class="num-context">WHO. 세계 인구의 약 45%에 해당하며, 구강질환은 주요 비전염성 질환 5종을 합친 것보다 많다고 WHO는 설명합니다.</span><span class="auth-src">출처 · <a href="https://www.who.int/data/gho/data/themes/oral-health-data-portal" target="_blank" rel="noopener nofollow" title="Oral health — Key figures">WHO (세계보건기구) 구강건강 데이터 포털 (Global Oral Health Status Report 2022 기반)</a> · <a href="https://www.who.int/news/item/18-11-2022-who-highlights-oral-health-neglect-affecting-nearly-half-of-the-world-s-population" target="_blank" rel="noopener nofollow" title="WHO highlights oral health neglect affecting nearly half of the world&#39;s population (2022-11-18 보도자료)">WHO</a></span></div>
+<div class="num-card"><span class="num-label">국내 치약 불소 함량</span><b>일반 치약 1,000ppm 내외, 국내 최대 허용 1,500ppm</b><span class="num-context">질병관리청 충치 항목의 자주하는 질문 답변 기준.</span><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></div>
+</div>
+<h3>오해와 진실</h3><div class="myth-list">
+<div class="myth-card"><p class="myth"><b>오해</b> 충치는 한 번 치료하면 다시 생기지 않는다.</p><p class="truth"><b>사실</b> 재발 가능성이 높은 질환입니다. 치료 부위 주변이나 다른 치아에 다시 생길 수 있어 꾸준한 칫솔질·불소·식이 관리·정기 검진이 필요합니다.</p><span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></div>
+</div>
+<p class="srcline auth-foot">출처 기관 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a> · <a href="https://www.nidcr.nih.gov/health-info/tooth-decay" target="_blank" rel="noopener nofollow" title="Tooth Decay">NIDCR / NIH (미국 국립치아·두개안면연구소)</a> · <a href="https://www.who.int/data/gho/data/themes/oral-health-data-portal" target="_blank" rel="noopener nofollow" title="Oral health — Key figures">WHO (세계보건기구) 구강건강 데이터 포털 (Global Oral Health Status Report 2022 기반)</a> · <a href="https://www.who.int/news/item/18-11-2022-who-highlights-oral-health-neglect-affecting-nearly-half-of-the-world-s-population" target="_blank" rel="noopener nofollow" title="WHO highlights oral health neglect affecting nearly half of the world&#39;s population (2022-11-18 보도자료)">WHO</a> · 확인일 <span class="nb"><span class="nb">2026-12-05</span></span></p>
+<p class="auth-note">위 문장은 공공기관·학회·국제기구·체계적 문헌고찰 자료의 사실을 우리 문장으로 요약한 것입니다(원문 복제 아님). 기관명을 누르면 원문으로 갑니다. 이 사이트는 진단·치료를 대신하지 않습니다.</p>
+</section>
+  <section class="block" id="conflicts"><h2>근거가 엇갈리는 부분</h2>
+<p class="clinic-sum">자료끼리 결론이 다르면 임의로 한쪽을 고르지 않고 양쪽을 그대로 적습니다. 어느 쪽이 맞는지는 대상·방법이 달라 생기는 차이이며, 상담에서 함께 확인할 항목입니다.</p>
+<div class="conflict-card"><h3>전 세계 충치 인구 표기 차이</h3>
+<p class="conflict-pos"><b>A · 질병관리청 「충치」(2025년 기준 추산)</b> 영구치 충치 약 20억 명, 유치 충치 어린이 약 5억 1천만 명.<span class="auth-src">출처 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891" target="_blank" rel="noopener nofollow" title="충치">질병관리청 국가건강정보포털</a></span></p>
+<p class="conflict-pos"><b>B · WHO (GBD 2019 기반 팩트시트)</b> 영구치 충치 약 20억 명, 유치 충치 어린이 5억 2천만 명.<span class="auth-src">출처 · <a href="https://www.who.int/news-room/fact-sheets/detail/oral-health" target="_blank" rel="noopener nofollow" title="Oral health (Fact sheet, 2022-03-15)">WHO</a></span></p>
+<p class="conflict-policy"><b>이 사이트의 처리</b> 출처별로 연도·기준(GBD 연도)이 다르므로 한 문장에 섞지 않는다. 우리 사이트에서는 &#39;약 20억 명(영구치)&#39;처럼 큰 자릿수만 쓰고 출처·연도를 붙인다.</p></div>
+<p class="srcline">출처 확인일 <span class="nb"><span class="nb">2026-12-05</span></span>.</p></section>
+  
   <section class="block"><h2>이 분야 전문의를 신고한 치과 44곳</h2>
     <p class="clinic-sum">치과보존과 전문의를 1명 이상 심평원에 신고한 치과입니다(강남구 17곳 · 서초구 15곳 · 송파구 12곳).
     전문의 보유는 이 치료를 한다는 뜻이 아니므로, 실제 시술 가능 여부·장비·비용은 병원에 확인해야 합니다.</p>
@@ -195,7 +250,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남루덴치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로77길 24, 7층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2006-04-12" data-booking="1">
   <div class="card-top">
@@ -216,7 +271,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남클리어치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 강남대로 406, GLASS TOWER 8,17층 (역삼동)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2017-08-23" data-booking="1">
   <div class="card-top">
@@ -237,7 +292,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="더이음치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 영동대로 421, 삼탄빌딩 2층 일부층 (대치동)"
   data-parking="1" data-parking-n="117"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치주과,치과보존과,통합치의학과"
+  data-sunday="0" data-treat="치주과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2026-04-07" data-booking="1">
   <div class="card-top">
@@ -258,7 +313,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="미유치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 439, 유화빌딩 12층(서초동) (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2016-03-25" data-booking="1">
   <div class="card-top">
@@ -279,7 +334,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="보아치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 107, 메디타워 4층 (역삼동)"
   data-parking="1" data-parking-n="20"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과교정과,치주과,치과보존과"
+  data-sunday="0" data-treat="치과교정과,치주과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2010-06-14" data-booking="0">
   <div class="card-top">
@@ -300,7 +355,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="봄치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 177, 3동 3층 (잠원동, 반포쇼핑타운)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1981-01-09" data-booking="1">
   <div class="card-top">
@@ -318,10 +373,31 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
   <div class="card-foot"><a href="/clinic/640/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="640" data-label="관심">관심</button></div>
 </article>
+<article class="clinic-card" data-name="삼성연세고운미소치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 528, 슈페리어타워 7층 (대치동)"
+  data-parking="1" data-parking-n="100"
+  data-saturday="1" data-evening="1"
+  data-sunday="0" data-treat="구강악안면외과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 구강악안면 보존"
+  data-spec="3" data-ct="1"
+  data-info="8" data-opened="2010-11-29" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/192/">삼성연세고운미소치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 대치동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과보존과 2명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–20:00 · 토 09:30–13:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 3명 · 전문의 3명</dd></div>
+    <div><dt>주차</dt><dd>100대 · 무료 · 주차는 건물 뒷편 기계식 주차장을 이용하시면 됩니다.</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 100대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/192/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="192" data-label="관심">관심</button></div>
+</article>
 <article class="clinic-card" data-name="서울0.1치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 488, 호련빌딩 2~6층 (방이동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치과보존과,통합치의학과"
+  data-sunday="0" data-treat="치과보철과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 틀니 보철 보존 교합"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2023-10-04" data-booking="0">
   <div class="card-top">
@@ -342,7 +418,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울리마치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 396, 강남빌딩 8층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과교정과,치과보존과,통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과교정과,치과보존과,통합치의학과" data-kw="임플란트 교정 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합"
   data-spec="6" data-ct="1"
   data-info="8" data-opened="2011-06-08" data-booking="1">
   <div class="card-top">
@@ -363,7 +439,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울열린치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 개포로 615, 석탑프라자 4층 (개포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2019-05-09" data-booking="0">
   <div class="card-top">
@@ -384,7 +460,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울탑치과병원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 261-1, 4,5,6,7층 (서초동)"
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과,통합치의학과"
+  data-sunday="0" data-treat="치과보존과,통합치의학과" data-kw="신경치료 충치 미백 보존"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2008-11-04" data-booking="1">
   <div class="card-top">
@@ -405,7 +481,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울테헤란치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 403, 리치타워 302호 (삼성동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2018-01-29" data-booking="1">
   <div class="card-top">
@@ -426,7 +502,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울혜치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 131, (역삼동, 지식재산센터 지하1층일부)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2014-07-31" data-booking="1">
   <div class="card-top">
@@ -447,7 +523,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서초엘치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 141, 텔콤빌딩 내방 2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2024-03-18" data-booking="1">
   <div class="card-top">
@@ -468,7 +544,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서초하나로치과의원" data-gu="seocho" data-addr="서울특별시 서초구 양재대로2길 116-19, 2층 204호 (우면동)"
   data-parking="1" data-parking-n="240"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-02-28" data-booking="0">
   <div class="card-top">
@@ -489,7 +565,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아름다운치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로 225, 도곡렉슬상가 402호 (도곡동)"
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치주과,치과보존과"
+  data-sunday="0" data-treat="치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2006-02-23" data-booking="0">
   <div class="card-top">
@@ -510,7 +586,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아트부부치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로 38, 3층 (서초동, 와라빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-09-22" data-booking="0">
   <div class="card-top">
@@ -528,60 +604,40 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
   <div class="card-foot"><a href="/clinic/732/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="732" data-label="관심">관심</button></div>
 </article>
-<article class="clinic-card" data-name="연세더편한치과의원" data-gu="seocho" data-addr="서울특별시 서초구 태봉로 68, 402호 (우면동, 우면프라자)"
-  data-parking="0" data-parking-n="-1"
-  data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="치과보존과"
-  data-spec="1" data-ct="1"
-  data-info="8" data-opened="2013-06-13" data-booking="1">
-  <div class="card-top">
-    <div><h3><a href="/clinic/745/">연세더편한치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 우면동</p></div>
-    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
-  </div>
-  
-  <span class="cond-note">치과보존과 1명</span>
-  <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:00–13:30 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>무료 · 지하주차장 주차 가능합니다. 장소가 협소하여 본건물 옆쪽에 이마트에브리데이 우면점 황금빌딩 3층 주차장 이용하시면 진료후 확인도장 찍어 드립니다~</dd></div>
-  </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
-  <div class="card-foot"><a href="/clinic/745/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="745" data-label="관심">관심</button></div>
-</article>
-<article class="clinic-card" data-name="연세로운치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 언주로 110, 201,206호 (개포동, 경남아파트)"
+<article class="clinic-card" data-name="연세굿데이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 206, 5,6층일부호 (양재동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치과보존과"
-  data-spec="2" data-ct="1"
-  data-info="8" data-opened="2019-07-03" data-booking="1">
+  data-sunday="0" data-treat="치과보철과,치과교정과,치주과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 스케일링 잇몸 틀니 보철 예방 치주 보존 교합"
+  data-spec="7" data-ct="1"
+  data-info="8" data-opened="2009-04-01" data-booking="1">
   <div class="card-top">
-    <div><h3><a href="/clinic/355/">연세로운치과의원</a></h3>
-      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 개포동</p></div>
+    <div><h3><a href="/clinic/742/">연세굿데이치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 양재동</p></div>
     <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
   </div>
   
   <span class="cond-note">치과보존과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:00–18:00 · 토 09:00–14:00 · 일 휴진</dd></div>
-    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
-    <div><dt>주차</dt><dd>경남아파트 주차장 사용</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 7명 · 전문의 7명</dd></div>
+    <div><dt>주차</dt><dd>무료</dd></div>
   </dl>
-  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
-  <div class="card-foot"><a href="/clinic/355/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="355" data-label="관심">관심</button></div>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 7명</span></div>
+  <div class="card-foot"><a href="/clinic/742/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="742" data-label="관심">관심</button></div>
 </article></div>
     <p class="listmore"><a class="btn btn-line" href="/clinics/?treat=치과보존과">치과보존과 전문의 44곳 보기</a></p>
     <div class="chips"><a class="chip-link" href="/area/gangnam/specialist/">강남구 전문의 보유 <b>207</b></a>
       <a class="chip-link" href="/area/seocho/specialist/">서초구 <b>132</b></a>
       <a class="chip-link" href="/area/songpa/specialist/">송파구 <b>138</b></a></div>
   </section>
-  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다.
-  대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다.</div>
+  <section class="block"><h2>관련 질문과 답</h2><div class="qna-list"><a class="qna-row" href="/qna/fluoride-toothpaste-ppm/"><span class="q-cat">근거와 연구</span><span>치약 불소 농도는 얼마나 되어야 충치 예방에 효과가 있나요?</span></a></div></section>
+  
+  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다. 대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다. 기준일 <span class="nb"><span class="nb">2026-12-05</span></span>.</div>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -604,7 +660,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -618,6 +674,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>

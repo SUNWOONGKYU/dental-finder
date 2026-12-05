@@ -31,20 +31,20 @@
   <url><loc>https://dentalfinder.onemacs.com/station/sinsa/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/yangjae/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/sinnonhyeon/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/station/yeoksam/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/isu/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/hanti/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://dentalfinder.onemacs.com/station/yeoksam/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/nonhyeon/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/samseong/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://dentalfinder.onemacs.com/station/gangnam-gucheong/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/jamsil/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/station/gangnam-gucheong/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/cheongdam/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/naebang/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/bangbae/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://dentalfinder.onemacs.com/station/apgujeong-rodeo/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/daechi/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://dentalfinder.onemacs.com/station/dogok/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/station/apgujeong-rodeo/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/hakdong/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/station/dogok/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/geoyeo/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/station/express-terminal/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/clinic/0/</loc><lastmod>2026-12-05</lastmod></url>
@@ -1261,6 +1261,13 @@
   <url><loc>https://dentalfinder.onemacs.com/treatments/prosthodontics/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/treatments/pediatric/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/treatments/prevention/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/treatments/pregnancy-dental-care/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/treatments/dry-mouth/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/treatments/bad-breath/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/treatments/bruxism-tmd/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/treatments/dental-trauma/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/treatments/systemic-medication/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/treatments/oral-cancer/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/qna/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/qna/night-clinic/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/qna/how-to-choose/</loc><lastmod>2026-12-05</lastmod></url>
@@ -1275,6 +1282,22 @@
   <url><loc>https://dentalfinder.onemacs.com/qna/saturday-first-visit/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/qna/booking-required/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/qna/image-only-homepage/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/scaling-coverage-annual/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/scaling-frequency-evidence/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/implant-coverage-65/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/denture-coverage-7year/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/fluoride-toothpaste-ppm/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/wisdom-asymptomatic/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/pregnancy-timing/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/anticoagulant-treatment/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/whitening-sensitivity/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/root-canal-visits/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/implant-maintenance/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/baby-first-visit/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/dry-mouth-care/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/bruxism-occlusal-adjustment/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/tooth-avulsion/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://dentalfinder.onemacs.com/qna/checkup-interval-evidence/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/method/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/about/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dentalfinder.onemacs.com/correct/</loc><lastmod>2026-12-05</lastmod></url>

@@ -162,8 +162,37 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
 @media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "역세권", "item": "https://dentalfinder.onemacs.com/station/"}, {"@type": "ListItem", "position": 4, "name": "고속터미널역", "item": "https://dentalfinder.onemacs.com/station/express-terminal/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "고속터미널역 인근 치과 목록", "description": "교통편 자료에 고속터미널역이 확인된 강남·서초·송파 치과 10곳의 목록과 항목별 출처·확인일 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/station/express-terminal/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-04", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "역세권"}, {"@type": "PropertyValue", "name": "진료시간"}, {"@type": "PropertyValue", "name": "주차 안내"}, {"@type": "PropertyValue", "name": "도보 거리"}, {"@type": "PropertyValue", "name": "출처와 확인일"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "고속터미널역 인근 치과", "url": "https://dentalfinder.onemacs.com/station/express-terminal/", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dentalfinder.onemacs.com/clinic/627/", "name": "반포이치과의원"}, {"@type": "ListItem", "position": 2, "url": "https://dentalfinder.onemacs.com/clinic/640/", "name": "봄치과의원"}, {"@type": "ListItem", "position": 3, "url": "https://dentalfinder.onemacs.com/clinic/677/", "name": "서울엘치과의원"}, {"@type": "ListItem", "position": 4, "url": "https://dentalfinder.onemacs.com/clinic/711/", "name": "센트럴연세치과의원"}, {"@type": "ListItem", "position": 5, "url": "https://dentalfinder.onemacs.com/clinic/799/", "name": "이을치과의원"}, {"@type": "ListItem", "position": 6, "url": "https://dentalfinder.onemacs.com/clinic/628/", "name": "반포좋은치과의원"}, {"@type": "ListItem", "position": 7, "url": "https://dentalfinder.onemacs.com/clinic/643/", "name": "비앤씨치과의원"}, {"@type": "ListItem", "position": 8, "url": "https://dentalfinder.onemacs.com/clinic/654/", "name": "서래치과의원"}, {"@type": "ListItem", "position": 9, "url": "https://dentalfinder.onemacs.com/clinic/693/", "name": "서울필치과의원"}, {"@type": "ListItem", "position": 10, "url": "https://dentalfinder.onemacs.com/clinic/785/", "name": "윤석대치과의원"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "역세권", "item": "https://dentalfinder.onemacs.com/station/"}, {"@type": "ListItem", "position": 4, "name": "고속터미널역", "item": "https://dentalfinder.onemacs.com/station/express-terminal/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "고속터미널역 인근 치과 목록", "description": "교통편 자료에 고속터미널역이 확인된 강남·서초·송파 치과 10곳의 목록과 항목별 출처·확인일 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/station/express-terminal/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-05", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "역세권"}, {"@type": "PropertyValue", "name": "진료시간"}, {"@type": "PropertyValue", "name": "주차 안내"}, {"@type": "PropertyValue", "name": "도보 거리"}, {"@type": "PropertyValue", "name": "출처와 확인일"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "고속터미널역 인근 치과", "url": "https://dentalfinder.onemacs.com/station/express-terminal/", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dentalfinder.onemacs.com/clinic/627/", "name": "반포이치과의원"}, {"@type": "ListItem", "position": 2, "url": "https://dentalfinder.onemacs.com/clinic/640/", "name": "봄치과의원"}, {"@type": "ListItem", "position": 3, "url": "https://dentalfinder.onemacs.com/clinic/677/", "name": "서울엘치과의원"}, {"@type": "ListItem", "position": 4, "url": "https://dentalfinder.onemacs.com/clinic/711/", "name": "센트럴연세치과의원"}, {"@type": "ListItem", "position": 5, "url": "https://dentalfinder.onemacs.com/clinic/799/", "name": "이을치과의원"}, {"@type": "ListItem", "position": 6, "url": "https://dentalfinder.onemacs.com/clinic/628/", "name": "반포좋은치과의원"}, {"@type": "ListItem", "position": 7, "url": "https://dentalfinder.onemacs.com/clinic/643/", "name": "비앤씨치과의원"}, {"@type": "ListItem", "position": 8, "url": "https://dentalfinder.onemacs.com/clinic/654/", "name": "서래치과의원"}, {"@type": "ListItem", "position": 9, "url": "https://dentalfinder.onemacs.com/clinic/693/", "name": "서울필치과의원"}, {"@type": "ListItem", "position": 10, "url": "https://dentalfinder.onemacs.com/clinic/785/", "name": "윤석대치과의원"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -203,7 +232,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="반포이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 고무래로 32, 반포트라이엄프메딕스빌딩 302호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과,치주과"
+  data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="1982-11-23" data-booking="1">
   <div class="card-top">
@@ -224,7 +253,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="봄치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 177, 3동 3층 (잠원동, 반포쇼핑타운)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1981-01-09" data-booking="1">
   <div class="card-top">
@@ -245,7 +274,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울엘치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 165, 2동 2층 (잠원동, 반포쇼핑)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과" data-kw=""
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2014-06-02" data-booking="1">
   <div class="card-top">
@@ -266,7 +295,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="센트럴연세치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사평대로 205, 1층 (반포동, 파미에스테이션)"
   data-parking="0" data-parking-n="0"
   data-saturday="0" data-evening="1"
-  data-sunday="0" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과" data-kw=""
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2014-11-26" data-booking="0">
   <div class="card-top">
@@ -287,7 +316,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이을치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서래로 49, 4층 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="소아치과,치주과"
+  data-sunday="0" data-treat="소아치과,치주과" data-kw="임플란트 스케일링 잇몸 어린이 소아 예방 치주"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2019-01-24" data-booking="1">
   <div class="card-top">
@@ -308,7 +337,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="반포좋은치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 205, 6동 3층 19호 (잠원동, 반포쇼핑타운)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2003-03-26" data-booking="1">
   <div class="card-top">
@@ -329,7 +358,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="비앤씨치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로 287, 329,330,331,332호 (반포동, 래미안퍼스티지중심상가)"
   data-parking="1" data-parking-n="50"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2005-08-31" data-booking="1">
   <div class="card-top">
@@ -350,7 +379,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서래치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서래로 39, 가송빌딩 3층 (반포동)"
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2000-11-08" data-booking="0">
   <div class="card-top">
@@ -371,7 +400,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울필치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 189, (잠원동, 반포쇼핑타운 4동 3층)"
   data-parking="1" data-parking-n="10"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2005-08-25" data-booking="0">
   <div class="card-top">
@@ -392,7 +421,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="윤석대치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로23길 41, 306호 (잠원동, 잠원쇼핑센터)"
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat=""
+  data-sunday="0" data-treat="" data-kw=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1986-05-01" data-booking="0">
   <div class="card-top">
@@ -411,12 +440,12 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/785/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="785" data-label="관심">관심</button></div>
 </article></div>
   </section>
-  <section class="block"><h2>다른 역세권</h2><div class="chips"><a class="chip-link" href="/station/gangnam/">강남역 <b>65</b></a><a class="chip-link" href="/station/gyodae/">교대역 <b>42</b></a><a class="chip-link" href="/station/seolleung/">선릉역 <b>32</b></a><a class="chip-link" href="/station/apgujeong/">압구정역 <b>30</b></a><a class="chip-link" href="/station/sinsa/">신사역 <b>29</b></a><a class="chip-link" href="/station/yangjae/">양재역 <b>28</b></a><a class="chip-link" href="/station/sinnonhyeon/">신논현역 <b>25</b></a><a class="chip-link" href="/station/isu/">이수역 <b>23</b></a><a class="chip-link" href="/station/hanti/">한티역 <b>23</b></a><a class="chip-link" href="/station/yeoksam/">역삼역 <b>22</b></a><a class="chip-link" href="/station/nonhyeon/">논현역 <b>19</b></a><a class="chip-link" href="/station/samseong/">삼성역 <b>19</b></a><a class="chip-link" href="/station/gangnam-gucheong/">강남구청역 <b>17</b></a><a class="chip-link" href="/station/jamsil/">잠실역 <b>15</b></a><a class="chip-link" href="/station/cheongdam/">청담역 <b>15</b></a><a class="chip-link" href="/station/naebang/">내방역 <b>14</b></a><a class="chip-link" href="/station/bangbae/">방배역 <b>14</b></a><a class="chip-link" href="/station/apgujeong-rodeo/">압구정로데오역 <b>12</b></a><a class="chip-link" href="/station/daechi/">대치역 <b>11</b></a><a class="chip-link" href="/station/dogok/">도곡역 <b>11</b></a><a class="chip-link" href="/station/hakdong/">학동역 <b>11</b></a><a class="chip-link" href="/station/geoyeo/">거여역 <b>10</b></a></div></section>
+  <section class="block"><h2>다른 역세권</h2><div class="chips"><a class="chip-link" href="/station/gangnam/">강남역 <b>71</b></a><a class="chip-link" href="/station/gyodae/">교대역 <b>42</b></a><a class="chip-link" href="/station/seolleung/">선릉역 <b>36</b></a><a class="chip-link" href="/station/apgujeong/">압구정역 <b>33</b></a><a class="chip-link" href="/station/sinsa/">신사역 <b>32</b></a><a class="chip-link" href="/station/yangjae/">양재역 <b>31</b></a><a class="chip-link" href="/station/sinnonhyeon/">신논현역 <b>26</b></a><a class="chip-link" href="/station/yeoksam/">역삼역 <b>26</b></a><a class="chip-link" href="/station/isu/">이수역 <b>25</b></a><a class="chip-link" href="/station/hanti/">한티역 <b>23</b></a><a class="chip-link" href="/station/nonhyeon/">논현역 <b>21</b></a><a class="chip-link" href="/station/samseong/">삼성역 <b>20</b></a><a class="chip-link" href="/station/jamsil/">잠실역 <b>19</b></a><a class="chip-link" href="/station/gangnam-gucheong/">강남구청역 <b>18</b></a><a class="chip-link" href="/station/cheongdam/">청담역 <b>15</b></a><a class="chip-link" href="/station/naebang/">내방역 <b>14</b></a><a class="chip-link" href="/station/bangbae/">방배역 <b>14</b></a><a class="chip-link" href="/station/daechi/">대치역 <b>12</b></a><a class="chip-link" href="/station/apgujeong-rodeo/">압구정로데오역 <b>12</b></a><a class="chip-link" href="/station/hakdong/">학동역 <b>12</b></a><a class="chip-link" href="/station/dogok/">도곡역 <b>11</b></a><a class="chip-link" href="/station/geoyeo/">거여역 <b>10</b></a></div></section>
 </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
@@ -439,7 +468,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 15:50</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 16:17</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -453,6 +482,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051550" defer></script>
+<script src="/assets/app.js?v=202612051617" defer></script>
 </body>
 </html>
