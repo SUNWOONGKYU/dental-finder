@@ -1,43 +1,71 @@
 User-agent: *
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: Yeti
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 User-agent: CCBot
 Allow: /
+Disallow: /bot-stats/
+Disallow: /api/
 
 Sitemap: https://dentalfinder.onemacs.com/sitemap.xml

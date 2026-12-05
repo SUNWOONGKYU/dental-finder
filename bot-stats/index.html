@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>검색엔진·AI 봇 접속 현황 — 덴탈 파인더</title>
+<meta name="description" content="검색엔진·AI 검색봇 접속 집계(운영 화면).">
+<meta name="theme-color" content="#0E6B5F">
+<meta name="robots" content="noindex,nofollow">
+<meta name="naver-site-verification" content="750b2a41af0f623bef474b6cbd80ee212fde97ef">
+<link rel="canonical" href="https://dentalfinder.onemacs.com/bot-stats/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="덴탈 파인더">
+<meta property="og:title" content="검색엔진·AI 봇 접속 현황 — 덴탈 파인더">
+<meta property="og:description" content="검색엔진·AI 검색봇 접속 집계(운영 화면).">
+<meta property="og:url" content="https://dentalfinder.onemacs.com/bot-stats/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+/* 홈 통계·Q&A·교통 줄 — 이 사이트 CSS에 없는 클래스 보충 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+/* 데스크톱 히어로 오른쪽 통계는 2열로 (2026-12-04) */
+.hero-side .stats{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+@media(max-width:1020px){.hero-side .stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.hero-side .stats{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.treat-grid{grid-template-columns:1fr 1fr}.treat-card{padding:11px 12px 12px}}
+.stat{background:#fff;border:1px solid #d9e5e0;border-radius:12px;padding:8px 11px;min-width:0}
+.stat b{display:block;font-size:23px;color:var(--brand-2);letter-spacing:-.04em;line-height:1.15;white-space:nowrap}
+.stat span{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat small{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.hero-facts{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:11.5px;color:var(--ink-2);margin-top:8px}
+.hero-facts .badge-src{flex:0 0 auto}
+/* 밴드 안의 .sec는 밴드 여백만 쓴다(위아래 40px 중복 방지) (2026-12-04) */
+.band .sec{padding-top:0;padding-bottom:0}
+/* 날짜·짧은 값은 중간에서 줄바꿈하지 않는다 (2026-12-04) */
+.nb{white-space:nowrap}
+.chips + .clinic-grid{margin-top:12px}
+/* 자료원 설명처럼 라벨이 긴 줄은 좁은 화면에서 위아래로 (2026-12-04) */
+@media(max-width:520px){.src-row{grid-template-columns:1fr;gap:2px}.src-row dt{font-size:12.5px}.src-row dd{font-size:13.5px}}
+.qna-row{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;background:#fff;
+border:1px solid var(--line);border-radius:10px;margin-bottom:4px;color:var(--ink);font-size:13px}
+.qna-row .q-cat{flex:0 0 auto}
+.tline{margin:0 0 6px;font-size:13px;color:var(--ink-2);line-height:1.5}
+.detail{padding-top:4px}
+.page-head{background:none;border:0;padding:0 0 10px;font-size:clamp(26px,3.4vw,34px)}
+@media(max-width:700px){.data-table{min-width:0;font-size:12.5px}.data-table th,.data-table td{padding:9px 8px}
+.method-table td:last-child{font-size:11.5px;line-height:1.45}}
+
+/* 값마다 붙는 출처 표기 · 지도 링크 · 요일 시간 격자 (2026-12-04) */
+.src{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px;letter-spacing:0}
+.srcline{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
+.hourgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+@media(min-width:700px){.hourgrid{grid-template-columns:repeat(6,1fr)}}
+.hourcell{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:10px;padding:8px 9px}
+.hourcell b{display:block;font-size:12.5px;letter-spacing:-.02em}
+.hourcell span{font-size:10.5px;color:var(--muted)}
+.hourcell.off{background:#fdf7ea;border-color:#efe3c8}
+.hourcell.off b{color:#8a5a12}
+.maplinks{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
+.maplinks a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+padding:5px 11px;background:#fff;color:var(--brand-2)}
+.coverage-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+@media(min-width:700px){.coverage-grid{grid-template-columns:repeat(4,1fr)}}
+.coverage-grid div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.coverage-grid b{display:block;font-size:19px;color:var(--brand-2);letter-spacing:-.03em}
+.coverage-grid span{font-size:11.5px;color:var(--muted)}
+.tag-src{display:inline-block;font-size:10.5px;font-weight:700;color:var(--brand-2);background:var(--brand-soft);
+border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+.badge-src{font-size:10.5px;font-weight:700;color:#7a5a18;background:#fbf1d8;border:1px solid #eddfb8;
+border-radius:5px;padding:2px 7px}
+.listmore{display:flex;justify-content:center;margin:16px 0 4px}
+.pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
+padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
+.pick-bar[hidden]{display:none}
+.pick-bar b{color:#f0c36b}
+.stat b{white-space:nowrap}
+@media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
+@media(min-width:881px){.menu-btn{display:none}}
+.pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
+
+/* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
+.answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);border-radius:12px;
+  padding:14px 16px;margin:10px 0 14px}
+.answer p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.answer b{color:var(--brand-2)}
+.answer small{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.fact-summary{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;
+  padding:13px 15px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.fact-summary b{color:var(--brand-2)}
+.fact-summary .src{font-size:11.5px;margin-top:6px}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media(min-width:760px){.cond-grid{grid-template-columns:repeat(3,1fr)}}
+.cond-card{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;color:var(--ink)}
+.cond-card:hover{border-color:var(--brand);background:var(--paper);text-decoration:none}
+.cond-card b{font-size:14px;letter-spacing:-.02em}
+.cond-card span{font-size:12px;color:var(--muted)}
+.cond-card em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand-2)}
+.cond-sum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.cond-sum a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;background:#fff;color:var(--brand-2)}
+.cond-sum a[aria-current]{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+.cond-note{display:block;font-size:11.5px;color:var(--brand-2);font-weight:700;margin-top:4px}
+.station-table td b{color:var(--brand-2)}
+.tr-answer{font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 8px}
+.tag-station{display:inline-block;font-size:10.5px;font-weight:700;color:#1f5a52;background:#e6f2ef;
+  border-radius:5px;padding:1px 6px;margin-right:4px}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="덴탈 파인더 홈"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span class="brand-txt"><strong>덴탈 파인더</strong><em>Dental Finder</em></span></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a></nav>
+    <div class="head-actions">
+      <a class="btn btn-ghost btn-sm" href="/compare/">관심 치과 <span class="js-compare-count" data-count="0">0</span></a>
+      <a class="btn btn-primary btn-sm" href="/clinics/">치과 찾기</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu>☰</button>
+  </div>
+  <div class="mobile-menu" data-menu-panel hidden>
+    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap sec bs">
+  <p class="eyebrow">운영 화면 · 검색에 노출하지 않음</p>
+  <h1 class="page-head">검색엔진·AI 봇 접속 현황</h1>
+  <p class="bs-lead">dentalfinder.onemacs.com 에 들어온 검색엔진·AI 검색봇·사람 접속을 서버에서 기록해 집계합니다.
+  개인 IP·쿠키·전체 브라우저 정보는 저장하지 않고, <b>경로·페이지 유형·치과 ID·봇 이름·분류·국가코드·시각</b>만 남깁니다.</p>
+  <div class="bs-range" role="group" aria-label="기간 선택">
+    <button type="button" data-days="1">오늘</button>
+    <button type="button" data-days="7" class="on">7일</button>
+    <button type="button" data-days="30">30일</button>
+  </div>
+  <p class="bs-meta" id="bs-meta">불러오는 중…</p>
+  <div class="bs-sum" id="bs-sum"></div>
+
+  <h2 class="bs-h2">봇 이름별 접속</h2>
+  <div class="bs-scroll"><table class="bs-t" id="bs-bots"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
+
+  <h2 class="bs-h2">치과별 Top 20</h2>
+  <div class="bs-scroll"><table class="bs-t" id="bs-clinics"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
+
+  <h2 class="bs-h2">콘텐츠 유형별</h2>
+  <div class="bs-scroll"><table class="bs-t" id="bs-contents"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
+
+  <h2 class="bs-h2">인기 경로 Top 20</h2>
+  <div class="bs-scroll"><table class="bs-t" id="bs-paths"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
+
+  <h2 class="bs-h2">일별 추이</h2>
+  <div class="bs-days" id="bs-days">—</div>
+
+  <h2 class="bs-h2">최근 접속 50건</h2>
+  <div class="bs-scroll"><table class="bs-t bs-recent" id="bs-recent"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
+</div>
+<style>
+.bs-lead{max-width:64ch;color:var(--ink-2)}
+.bs-range{display:inline-flex;gap:6px;margin:14px 0 6px}
+.bs-range button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+.bs-range button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.bs-meta{color:var(--muted);font-size:13px;margin:6px 0 18px}
+.bs-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:0 0 26px}
+.bs-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.bs-card .k{display:block;font-size:12.5px;color:var(--muted)}
+.bs-card .v{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.bs-card.se .v{color:var(--brand)}
+.bs-card.ai .v{color:var(--accent)}
+.bs-h2{font-size:17px;margin:30px 0 10px}
+.bs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bs-t{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);font-size:14px}
+.bs-t th,.bs-t td{padding:9px 12px;border-bottom:1px solid var(--line-soft);text-align:left;white-space:nowrap}
+.bs-t th{background:var(--brand-softer);color:var(--ink-2);font-weight:700;font-size:13px}
+.bs-t tr:last-child td{border-bottom:0}
+.bs-t td.num,.bs-t th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bs-t td.path{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.bs-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.bs-tag.se{background:var(--brand-soft);color:var(--brand-2)}
+.bs-tag.ai{background:var(--accent-soft);color:var(--accent)}
+.bs-tag.hu{background:#eef2f0;color:var(--ink-2)}
+.bs-tag.ot{background:#f3f4f4;color:var(--muted)}
+.bs-days{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.bs-day{display:grid;grid-template-columns:56px 1fr 120px;gap:10px;align-items:center;padding:4px 0;font-size:13.5px}
+.bs-day .bar{height:10px;border-radius:5px;background:var(--brand-soft);overflow:hidden;display:flex}
+.bs-day .bar i{display:block;height:100%}
+.bs-day .bar i.se{background:var(--brand)}
+.bs-day .bar i.ai{background:var(--accent)}
+.bs-day .bar i.hu{background:#b9c6c1}
+.bs-day .bar i.ot{background:#dde3e1}
+.bs-day .cnt{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.bs-err{background:var(--warn-bg);border:1px solid #edd9ae;color:var(--warn);padding:14px 16px;border-radius:var(--radius)}
+@media(max-width:560px){.bs-day{grid-template-columns:46px 1fr 92px}.bs-t{font-size:13px}.bs-t th,.bs-t td{padding:8px 10px}}
+</style>
+<script>
+(function(){
+  var CLS={search_engine:['검색엔진','se'],ai_bot:['AI 검색봇','ai'],human:['사람','hu'],other:['기타','ot']};
+  var TYPE={home:'홈',clinics:'치과 목록',clinic:'치과 상세',area:'지역',condition:'조건별',station:'역세권',treatment:'진료정보',qna:'질문과 답',method:'수록 기준',about:'소개',correct:'정정 창구',guide:'가이드',system:'robots·llms·sitemap',other:'기타'};
+  var names={}, days=7;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function n(v){return (v==null?0:v).toLocaleString('ko-KR');}
+  function tag(k){var c=CLS[k]||[k||'기타','ot'];return '<span class="bs-tag '+c[1]+'">'+c[0]+'</span>';}
+  function typ(k){return TYPE[k]||k||'기타';}
+  function head(cols){return '<thead><tr>'+cols.map(function(c){return '<th'+(c[1]?' class="'+c[1]+'"':'')+'>'+c[0]+'</th>';}).join('')+'</tr></thead>';}
+  function card(k,v,cls){return '<div class="bs-card '+(cls||'')+'"><span class="k">'+k+'</span><span class="v">'+n(v)+'</span></div>';}
+  function loadNames(){ if(Object.keys(names).length) return Promise.resolve();
+    return fetch('/bot-stats/clinics.json',{cache:'force-cache'}).then(function(r){return r.json();}).then(function(m){names=m||{};}).catch(function(){names={};}); }
+  function render(d){
+    var t=d.totals||{};
+    document.getElementById('bs-sum').innerHTML=
+      card('전체 접속',t.all)+card('검색엔진',t.search_engine,'se')+card('AI 검색봇',t.ai_bot,'ai')+card('사람',t.human)+card('그 밖',t.other);
+    document.getElementById('bs-meta').textContent='기간 최근 '+d.days+'일 · 집계 '+d.generated_at+' (KST) · 접속한 치과 '+n(t.clinics)+'곳';
+
+    var b=d.bots||[];
+    document.getElementById('bs-bots').innerHTML=head([['봇 이름'],['분류'],['접속',
+      'num'],['본 페이지','num'],['마지막 접속']])+(b.length?b.map(function(x){return '<tr><td><b>'+esc(x.bot_name)+'</b></td><td>'+tag(x.bot_class)+'</td><td class="num">'+n(x.hits)+'</td><td class="num">'+n(x.pages)+'</td><td class="path">'+esc(x.last_seen)+'</td></tr>';}).join(''):'<tr><td colspan="5">아직 기록이 없습니다.</td></tr>');
+
+    var c=d.clinics||[];
+    document.getElementById('bs-clinics').innerHTML=head([['#'],['치과'],['접속','num'],['검색엔진','num'],['AI 검색봇','num'],['봇 종류','num']])+(c.length?c.map(function(x,i){var nm=names[x.clinic_id]||('치과 #'+x.clinic_id);return '<tr><td class="num">'+(i+1)+'</td><td><a href="/clinic/'+encodeURIComponent(x.clinic_id)+'/">'+esc(nm)+'</a></td><td class="num">'+n(x.hits)+'</td><td class="num">'+n(x.search_engine)+'</td><td class="num">'+n(x.ai_bot)+'</td><td class="num">'+n(x.bots)+'</td></tr>';}).join(''):'<tr><td colspan="6">아직 기록이 없습니다.</td></tr>');
+
+    var ct=d.contents||[];
+    document.getElementById('bs-contents').innerHTML=head([['콘텐츠'],['접속','num'],['검색엔진','num'],['AI 검색봇','num'],['사람','num']])+(ct.length?ct.map(function(x){return '<tr><td>'+esc(typ(x.page_type))+'</td><td class="num">'+n(x.hits)+'</td><td class="num">'+n(x.search_engine)+'</td><td class="num">'+n(x.ai_bot)+'</td><td class="num">'+n(x.human)+'</td></tr>';}).join(''):'<tr><td colspan="5">아직 기록이 없습니다.</td></tr>');
+
+    var p=d.paths||[];
+    document.getElementById('bs-paths').innerHTML=head([['경로'],['유형'],['접속','num'],['봇 종류','num']])+(p.length?p.map(function(x){return '<tr><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td><td>'+esc(typ(x.page_type))+'</td><td class="num">'+n(x.hits)+'</td><td class="num">'+n(x.bots)+'</td></tr>';}).join(''):'<tr><td colspan="4">아직 기록이 없습니다.</td></tr>');
+
+    var dy=d.by_day||[];
+    var mx=0; dy.forEach(function(x){var s=(x.search_engine||0)+(x.ai_bot||0)+(x.human||0)+(x.other||0); if(s>mx)mx=s;});
+    document.getElementById('bs-days').innerHTML=dy.length?dy.map(function(x){
+      var se=x.search_engine||0,ai=x.ai_bot||0,hu=x.human||0,ot=x.other||0,sum=se+ai+hu+ot,f=mx?100/mx:0;
+      return '<div class="bs-day"><span>'+esc(x.day)+'</span><span class="bar"><i class="se" style="width:'+(se*f)+'%"></i><i class="ai" style="width:'+(ai*f)+'%"></i><i class="hu" style="width:'+(hu*f)+'%"></i><i class="ot" style="width:'+(ot*f)+'%"></i></span><span class="cnt">'+n(sum)+'</span></div>';
+    }).join(''):'기록이 없습니다.';
+
+    var r=d.recent||[];
+    document.getElementById('bs-recent').innerHTML=head([['시각'],['분류'],['봇'],['경로'],['국가']])+(r.length?r.map(function(x){return '<tr><td class="path">'+esc(x.ts)+'</td><td>'+tag(x.bot_class)+'</td><td>'+esc(x.bot_name)+'</td><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td><td>'+esc(x.country||'')+'</td></tr>';}).join(''):'<tr><td colspan="5">아직 기록이 없습니다.</td></tr>');
+  }
+  function fail(msg){
+    document.getElementById('bs-meta').textContent='';
+    document.getElementById('bs-sum').innerHTML='<div class="bs-err">집계를 불러오지 못했습니다 · '+esc(msg)+'</div>';
+  }
+  function load(){
+    var meta=document.getElementById('bs-meta'); meta.textContent='불러오는 중…';
+    Promise.all([fetch('/api/bot-stats?days='+days,{cache:'no-store'}).then(function(r){return r.json();}),loadNames()])
+      .then(function(a){ var d=a[0]; if(!d||d.ok!==true){ fail(d&&d.error?d.error:'응답 오류'); return; } render(d); })
+      .catch(function(e){ fail(e&&e.message?e.message:'네트워크 오류'); });
+  }
+  document.querySelectorAll('.bs-range button').forEach(function(b){
+    b.addEventListener('click',function(){
+      days=parseInt(b.getAttribute('data-days'),10)||7;
+      document.querySelectorAll('.bs-range button').forEach(function(x){x.classList.toggle('on',x===b);});
+      load();
+    });
+  });
+  load();
+})();
+</script>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~04</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
+      <p class="foot-note">값마다 출처·확인일을 붙였습니다. 심평원에 없는 항목은 병원 홈페이지·네이버 플레이스·카카오맵에서 확인했습니다.</p>
+    </div>
+    <div><h3>찾기</h3>
+      <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
+      <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
+      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
+    </div>
+    <div><h3>안내</h3>
+      <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
+      <a href="/method/">수록 기준·출처</a><a href="/correct/">정보 정정</a><a href="/about/">운영 주체</a>
+    </div>
+    <div><h3>원칙</h3>
+      <p class="foot-small">병원에게서 돈을 받지 않습니다.<br>종합 순위·종합 점수를 매기지 않습니다.<br>
+      값마다 출처와 확인일을 표시합니다.</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
+    <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 13:32</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/" data-tab="home">홈</a>
+  <a href="/clinics/" data-tab="clinics">치과 찾기</a>
+  <a href="/treatments/" data-tab="treatments">진료 정보</a>
+  <a href="/qna/" data-tab="qna">Q&amp;A</a>
+  <a href="/compare/" data-tab="compare">관심 치과</a>
+</nav>
+<div class="pick-bar" data-compare-bar hidden>
+  <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
+  <a href="/compare/">관심 치과 보기</a>
+</div>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

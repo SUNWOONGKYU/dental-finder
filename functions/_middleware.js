@@ -1,0 +1,161 @@
+/**
+ * 덴탈 파인더 — 검색엔진·AI 검색봇 접속 수집 미들웨어 (Cloudflare Pages Functions)
+ *
+ * 하는 일
+ *   HTML 페이지와 robots.txt·llms.txt·sitemap.xml 요청만 골라,
+ *   User-Agent 로 봇을 분류해 Supabase(df_bot_visits)에 비동기로 한 줄 남긴다.
+ *
+ * 지키는 것
+ *   - 응답을 늦추지 않는다: context.waitUntil() 로 응답을 보낸 뒤 기록한다.
+ *   - 개인정보를 저장하지 않는다: IP·쿠키·전체 UA 를 저장하지 않고
+ *     경로·페이지 유형·치과 ID·봇 이름·분류·국가코드·시각만 남긴다.
+ *   - 기록 실패가 페이지 응답에 영향을 주지 않는다(모든 예외를 삼킨다).
+ *
+ * 환경변수(Cloudflare Pages → Settings → Environment variables)
+ *   SUPABASE_URL       (없으면 아래 기본값)
+ *   SUPABASE_ANON_KEY  (없으면 아래 기본값 — 공개 전제 키, RLS 로 INSERT 만 허용)
+ */
+
+const DEFAULT_SUPABASE_URL = "https://vmiyqfkcoqdnkxjnxijt.supabase.co";
+// WAAT Supabase 의 anon 키. 공개 클라이언트 키이며, 이 테이블에는 INSERT 권한만 준다.
+const DEFAULT_SUPABASE_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtaXlxZmtjb3Fkbmt4am54aWp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwMjgwNjYsImV4cCI6MjA4NTYwNDA2Nn0.f7CCtWxojyvvbmlG-zwujDIylqjqhBpE11uI1J8Vrj4";
+
+const TABLE = "df_bot_visits";
+
+/* ── 봇 분류 ─────────────────────────────────────────────────────────────
+   AI 목록을 먼저 본다. 그래야 Applebot-Extended 가 Applebot(검색)으로,
+   Google-Extended 가 Googlebot(검색)으로 잘못 잡히지 않는다. */
+const AI_BOTS = [
+  ["OAI-SearchBot", /OAI-SearchBot/i],
+  ["ChatGPT-User", /ChatGPT-User/i],
+  ["GPTBot", /GPTBot/i],
+  ["Claude-SearchBot", /Claude-SearchBot/i],
+  ["Claude-User", /Claude-User/i],
+  ["ClaudeBot", /ClaudeBot/i],
+  ["Perplexity-User", /Perplexity-User/i],
+  ["PerplexityBot", /PerplexityBot/i],
+  ["Google-Extended", /Google-Extended/i],
+  ["Applebot-Extended", /Applebot-Extended/i],
+  ["meta-externalagent", /meta-externalagent/i],
+  ["CCBot", /CCBot/i],
+  ["Bytespider", /Bytespider/i],
+  ["Amazonbot", /Amazonbot/i],
+  ["cohere-ai", /cohere-ai/i],
+  ["Ai2Bot", /Ai2Bot/i],
+  ["DuckAssistBot", /DuckAssistBot/i],
+  ["MistralAI-User", /MistralAI/i],
+  ["YouBot", /YouBot/i],
+];
+
+const SEARCH_BOTS = [
+  ["Googlebot", /Googlebot/i],
+  ["Yeti", /Yeti/i],          // 네이버
+  ["Bingbot", /bingbot/i],
+  ["Daum", /Daumoa|Daum\//i],
+  ["DuckDuckBot", /DuckDuckBot/i],
+  ["Applebot", /Applebot/i],
+  ["YandexBot", /YandexBot/i],
+  ["Baiduspider", /Baiduspider/i],
+  ["Slurp", /Slurp/i],
+  ["msnbot", /msnbot/i],
+  ["NaverBot", /NaverBot/i],
+  ["SeznamBot", /SeznamBot/i],
+];
+
+function classifyBot(ua) {
+  if (!ua) return { bot_name: "unknown", bot_class: "other" };
+  for (const [name, re] of AI_BOTS) if (re.test(ua)) return { bot_name: name, bot_class: "ai_bot" };
+  for (const [name, re] of SEARCH_BOTS) if (re.test(ua)) return { bot_name: name, bot_class: "search_engine" };
+  // 일반 브라우저
+  if (/Mozilla\/5\.0/i.test(ua) && /(Chrome|Safari|Firefox|Edg|Whale|SamsungBrowser|OPR)\//i.test(ua)) {
+    return { bot_name: "browser", bot_class: "human" };
+  }
+  // 그 밖의 클라이언트(모니터링·스크립트 등) — UA 를 저장하지 않고 앞 단어만 이름으로 쓴다
+  const token = ua.split(/[\s/;]/)[0].replace(/[^A-Za-z0-9._-]/g, "").slice(0, 24) || "unknown";
+  return { bot_name: token, bot_class: "other" };
+}
+
+/* ── 경로 → 페이지 유형 ──────────────────────────────────────────────────
+   page_type: home | clinics | clinic | area | condition | station |
+              treatment | qna | method | about | correct | guide |
+              system | other
+   clinic_id: /clinic/{id}/ 에서 추출 (치과별 집계용) */
+function classifyPage(path) {
+  if (path === "/" || path === "/index.html") return ["home", null];
+
+  const m = path.match(/^\/clinic\/([^/]+)\/?$/);
+  if (m) return ["clinic", decodeURIComponent(m[1]).slice(0, 40)];
+
+  const seg = path.split("/").filter(Boolean);
+  if (seg[0] === "area") {
+    if (seg.length === 1) return ["area", null];
+    if (seg.length === 2) return ["area", null];
+    return ["condition", null];
+  }
+  if (seg[0] === "station") return ["station", null];
+  if (seg[0] === "treatments") return ["treatment", null];
+  if (seg[0] === "qna") return ["qna", null];
+  if (seg[0] === "clinics") return ["clinics", null];
+  if (seg[0] === "method") return ["method", null];
+  if (seg[0] === "about") return ["about", null];
+  if (seg[0] === "correct") return ["correct", null];
+  if (seg[0] === "guide" || seg[0] === "community") return ["guide", null];
+  if (path === "/robots.txt" || path === "/llms.txt" || path === "/sitemap.xml") return ["system", null];
+  if (/\.(html|txt|xml)$/i.test(path)) return ["system", null];
+  return ["other", null];
+}
+
+// 기록하지 않는 요청: 정적 자원, 운영 화면, API
+const SKIP = [
+  /^\/assets\//,
+  /^\/bot-stats(\/|$)/,
+  /^\/api(\/|$)/,
+  /^\/favicon\.ico$/,
+  /\.(css|js|mjs|png|jpe?g|gif|svg|ico|woff2?|ttf|webp|avif|map)$/i,
+];
+
+async function save(row, env) {
+  const base = (env && env.SUPABASE_URL) || DEFAULT_SUPABASE_URL;
+  const key = (env && (env.SUPABASE_ANON_KEY || env.SUPABASE_KEY)) || DEFAULT_SUPABASE_ANON_KEY;
+  await fetch(base.replace(/\/+$/, "") + "/rest/v1/" + TABLE, {
+    method: "POST",
+    headers: {
+      apikey: key,
+      Authorization: "Bearer " + key,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify(row),
+  });
+}
+
+export const onRequest = async (context) => {
+  const { request, next, waitUntil, env } = context;
+  const response = await next();
+
+  try {
+    const method = request.method;
+    if (method === "GET" || method === "HEAD") {
+      const path = new URL(request.url).pathname;
+      if (!SKIP.some((re) => re.test(path))) {
+        const [page_type, clinic_id] = classifyPage(path);
+        const { bot_name, bot_class } = classifyBot(request.headers.get("User-Agent") || "");
+        const cf = request.cf || {};
+        const row = {
+          path: path.slice(0, 300),
+          page_type,
+          clinic_id,
+          bot_name,
+          bot_class,
+          country: cf.country || null,
+        };
+        waitUntil(save(row, env).catch(() => {}));
+      }
+    }
+  } catch (_) {
+    /* 기록 실패는 응답에 영향을 주지 않는다 */
+  }
+
+  return response;
+};
