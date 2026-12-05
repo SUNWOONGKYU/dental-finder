@@ -178,7 +178,8 @@
       return '<article class="bp-card">' +
         '<div class="bp-head"><span class="bp-entity">' + esc(b.entity_name) + "</span>" +
         '<span class="bp-dist">' + esc(b.district || "") + "</span>" +
-        '<span class="bst st-approved">팩트 심사 통과 · 확인일 ' + esc(dateText(b.verified_on)) + "</span></div>" +
+        '<span class="bst st-approved">팩트 심사 통과 · 확인일 ' + esc(dateText(b.verified_on)) + "</span>" +
+        '<span class="bp-date">게시 ' + esc(dateText(b.published_at)) + "</span></div>" +
         "<h3>" + esc(b.title) + "</h3>" +
         '<div class="bp-body">' + esc(b.body).replace(/\n/g, "<br>") + "</div>" +
         '<div class="bp-foot">' +
