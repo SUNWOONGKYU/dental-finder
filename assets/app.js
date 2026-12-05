@@ -289,7 +289,8 @@
       ["전화", function (c) { return c.phone; }],
       ["평일 진료", function (c) { return c.weekday || c.hours; }],
       ["토요일", function (c) { return dayOf(c, "토"); }],
-      ["일요일", function (c) { return dayOf(c, "일"); }],
+      ["일요일", function (c) { return c.sun || "미제공"; }],
+      ["공휴일", function (c) { return c.holi || "미제공"; }],
       ["점심시간", function (c) { return c.lunch; }],
       ["휴진일", function (c) { return c.closed; }],
       ["의사 수", function (c) { return c.doctors + "명"; }],
@@ -326,8 +327,6 @@
       }
       empty.hidden = true;
       wrap.hidden = false;
-      var hint = document.querySelector("[data-compare-hint]");
-      if (hint) hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 4;
 
       var h = '<tr><th scope="col">항목</th>';
       ids.forEach(function (id) {
@@ -342,6 +341,10 @@
           return "<td>" + escapeHtml(String(v)) + "</td>";
         }).join("") + "</tr>";
       }).join("");
+
+      // 표를 채운 뒤 넘침을 재야 한다 (2026-12-05: 비어 있을 때 재서 힌트가 늘 숨겨지던 문제)
+      var hint = document.querySelector("[data-compare-hint]");
+      if (hint) hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 4;
     }
     function escapeHtml(s) {
       return s.replace(/[&<>"']/g, function (c) {
