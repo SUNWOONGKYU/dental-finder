@@ -45,6 +45,7 @@ table.si-t{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
 .si-t td.num,.si-t th.num{text-align:right;font-variant-numeric:tabular-nums}
 .si-t tr:last-child td{border-bottom:0}
 .si-t .name{font-weight:700;color:var(--ink)}
+.si-t.wrap th,.si-t.wrap td{white-space:normal;word-break:keep-all;line-height:1.5}
 .si-badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;background:#EAF4F1;color:#0E6B5F}
 .si-badge.geo{background:#EEF1FB;color:#3B4C9A}
 .si-badge.aeo{background:#FBF1EA;color:#9A4A21}
