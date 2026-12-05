@@ -44,7 +44,11 @@ export const onRequestGet = async ({ request, env }) => {
     }
     const data = text ? JSON.parse(text) : null;
     if (!data) return json({ ok: false, error: "empty_response" }, 502);
-    return json({ ok: true, ...data });
+    const out = { ok: true, ...data };
+    if (url.searchParams.get("debug") === "1") {
+      out.debug = { ua: request.headers.get("User-Agent") || "", country: (request.cf && request.cf.country) || null };
+    }
+    return json(out);
   } catch (e) {
     return json({ ok: false, error: String((e && e.message) || e) }, 502);
   }

@@ -132,15 +132,20 @@ async function save(row, env) {
 
 export const onRequest = async (context) => {
   const { request, next, waitUntil, env } = context;
+
+  // next() 전에 요청 정보를 먼저 읽어 둔다(응답 처리 뒤 헤더가 달라지는 경우를 피한다).
+  const method = request.method;
+  const rawPath = new URL(request.url).pathname;
+  const userAgent = request.headers.get("User-Agent") || "";
+
   const response = await next();
 
   try {
-    const method = request.method;
     if (method === "GET" || method === "HEAD") {
-      const path = new URL(request.url).pathname;
+      const path = rawPath;
       if (!SKIP.some((re) => re.test(path))) {
         const [page_type, clinic_id] = classifyPage(path);
-        const { bot_name, bot_class } = classifyBot(request.headers.get("User-Agent") || "");
+        const { bot_name, bot_class } = classifyBot(userAgent);
         const cf = request.cf || {};
         const row = {
           path: path.slice(0, 300),
