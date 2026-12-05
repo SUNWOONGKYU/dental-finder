@@ -72,7 +72,7 @@
       var models = (j && j.models) || [];
       var active = models.filter(function (m) { return m.is_active; }).length;
       root.innerHTML = '<div class="who"><b>현재 활성 모델 ' + active + '개</b>' +
-        '<span class="muted">다음 회차 전체 ' + (50 * active) + '건 · 로그인하면 켜고 끌 수 있습니다</span>' +
+        '<span class="muted">다음 회차 AEO ' + (15 * active) + '건 · GEO ' + (35 * active) + '건 · 로그인하면 켜고 끌 수 있습니다</span>' +
         '<a class="btn btn-line btn-sm" href="/briefings/#apply">운영자 로그인</a></div>' + table(models, false);
     }).catch(function () {
       root.innerHTML = '<p class="muted">모델 설정을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
@@ -121,7 +121,7 @@
         var rows = j.models || [];
         var active = rows.filter(function (m) { return m.is_active; }).length;
         root.innerHTML = '<div class="who"><span class="state on">운영자</span><b>' + esc(email) + '</b>' +
-          '<span class="muted">활성 ' + active + '개 → 다음 회차 전체 ' + (50 * active) + '건</span>' +
+          '<span class="muted">활성 ' + active + '개 → 다음 회차 AEO ' + (15 * active) + '건 · GEO ' + (35 * active) + '건</span>' +
           '<button class="line" type="button" data-logout>로그아웃</button></div>' +
           table(rows, true) +
           '<h3 style="font-size:13.5px;margin:16px 0 0">모델 추가 / 수정</h3>' +

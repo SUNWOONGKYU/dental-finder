@@ -83,25 +83,75 @@
     $("[data-si-state]").hidden = true;
   }
 
-  function charts(runs, models) {
+  function charts(runs, models, clinics) {
     var chron = runs.slice().reverse();
     if (!chron.length) return "";
-    var keys = models.map(function (m) { return m.model_key; });
-    chron.forEach(function (r) {
-      Object.keys(r.model_totals || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
-    });
+
     function label(k) {
       var m = models.filter(function (x) { return x.model_key === k; })[0];
       return m ? shortModel(m) : k;
     }
-    var W = 720, H = 230, L = 46, R = 12, T = 16, B = 34, iw = W - L - R, ih = H - T - B;
+
+    function lineChart(field, denom, title, cap) {
+      var latest = chron[chron.length - 1] || {};
+      var N = latest.model_count || models.length || 2;
+      var max = denom * N;
+      var leaders = (latest[field] || []).slice(0, 5);
+      var byRun = {};
+      chron.forEach(function (r) {
+        var o = {};
+        (r[field] || []).forEach(function (x) { o[x.clinic_id] = x.count; });
+        byRun[r.run_no] = o;
+      });
+      var W = 720, H = 230, L = 46, R = 12, T = 16, B = 34, iw = W - L - R, ih = H - T - B;
+      var n = chron.length;
+      function px(i) { return L + (n > 1 ? iw * (i + 0.5) / n : iw / 2); }
+      function py(v) { return T + ih - (ih * v / max); }
+      var grid = "", lines = "", legend = "";
+      for (var k = 0; k <= 4; k++) {
+        var v = max * k / 4, y = py(v);
+        grid += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="#EDF2F0"/>';
+        grid += '<text x="' + (L - 5) + '" y="' + (y + 3).toFixed(1) + '" font-size="9" text-anchor="end" fill="#888">' + Math.round(v) + '</text>';
+      }
+      leaders.forEach(function (c, ci) {
+        var pts = [];
+        chron.forEach(function (r, i) {
+          var val = byRun[r.run_no][c.clinic_id];
+          if (typeof val === "number") pts.push([px(i), py(val)]);
+        });
+        if (!pts.length) return;
+        if (pts.length > 1) {
+          lines += '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+            '" fill="none" stroke="' + COLORS[ci % COLORS.length] + '" stroke-width="2.2"/>';
+        }
+        pts.forEach(function (p) {
+          lines += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.4" fill="' + COLORS[ci % COLORS.length] +
+            '"><title>' + esc(c.clinic_name) + ' ' + (byRun[chron[0].run_no][c.clinic_id] || 0) + '건</title></circle>';
+        });
+        legend += '<span><i style="background:' + COLORS[ci % COLORS.length] + '"></i>' + esc(c.clinic_name) + '</span>';
+      });
+      var xlab = chron.map(function (r, i) {
+        return '<text x="' + px(i).toFixed(1) + '" y="' + (H - 14) + '" font-size="10" text-anchor="middle" fill="#666">' + r.run_no + '회</text>';
+      }).join("");
+      return '<div class="si-chart"><h3>' + title + '</h3><p class="cap">' + cap + '</p>' +
+        '<div class="si-legend">' + legend + '</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + title + '">' +
+        grid + lines + xlab + '</svg></div>';
+    }
+
+    // 모델별 답변 언급 건수 — 진단용(전체 50문 중 이름이 나온 답변 수)
+    var keys = models.map(function (m) { return m.model_key; });
+    chron.forEach(function (r) {
+      Object.keys(r.model_totals || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+    });
+    var W = 720, H = 210, L = 46, R = 12, T = 16, B = 34, iw = W - L - R, ih = H - T - B;
     var n = chron.length;
     function px(i) { return L + (n > 1 ? iw * (i + 0.5) / n : iw / 2); }
-    function py(v, mx) { return T + ih - (ih * v / mx); }
+    function py(v) { return T + ih - (ih * v / 50); }
     var gw = iw / n, bw = Math.min(30, (gw * 0.72) / Math.max(1, keys.length));
     var bars = "", grid = "";
     for (var k = 0; k <= 4; k++) {
-      var v = 50 * k / 4, y = py(v, 50);
+      var v = 50 * k / 4, y = py(v);
       grid += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="#EDF2F0"/>';
       grid += '<text x="' + (L - 5) + '" y="' + (y + 3).toFixed(1) + '" font-size="9" text-anchor="end" fill="#888">' + v + '</text>';
     }
@@ -109,10 +159,10 @@
       keys.forEach(function (key, mi) {
         var c = (r.model_totals && r.model_totals[key]) || 0;
         var x = L + gw * gi + gw / 2 - (bw * keys.length) / 2 + mi * bw;
-        var y = py(c, 50);
+        var y = py(c);
         bars += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw - 2).toFixed(1) +
           '" height="' + (T + ih - y).toFixed(1) + '" rx="3" fill="' + COLORS[mi % COLORS.length] + '"><title>' +
-          esc(label(keys[mi])) + ' ' + c + '건</title></rect>';
+          esc(label(key)) + ' ' + c + '건</title></rect>';
         bars += '<text x="' + (x + (bw - 2) / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" font-size="9" text-anchor="middle" fill="#555">' + c + '</text>';
       });
     });
@@ -122,93 +172,54 @@
     var legend = keys.map(function (k, i) {
       return '<span><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(label(k)) + '</span>';
     }).join("");
-    var barChart = '<div class="si-chart"><h3>모델별 언급 건수</h3>' +
-      '<p class="cap">회차마다 각 모델 50문 중 치과 이름이 나온 답변 수(최대 50건).</p>' +
+    var modelBars = '<div class="si-chart"><h3>모델별 답변 언급 건수</h3>' +
+      '<p class="cap">회차마다 각 모델 50문 중 치과 이름이 나온 답변 수(진단용, 최대 50건).</p>' +
       '<div class="si-legend">' + legend + '</div>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="모델별 언급 건수 주간 막대 그래프">' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="모델별 답변 언급 건수">' +
       grid + bars + xlab + '</svg></div>';
 
-    // 상위 5곳 추이
-    var latest = chron[chron.length - 1];
-    var leaders = (latest.leaders || []).slice(0, 5);
-    var byRun = {};
-    chron.forEach(function (r) {
-      var o = {};
-      (r.leaders || []).forEach(function (x) { o[x.clinic_id] = x.total_count; });
-      byRun[r.run_no] = o;
-    });
-    var lmax = 10;
-    leaders.forEach(function (c) {
-      chron.forEach(function (r) {
-        var v = byRun[r.run_no][c.clinic_id];
-        if (typeof v === "number" && v > lmax) lmax = v;
-      });
-    });
-    lmax = Math.max(10, Math.ceil(lmax * 1.15));
-    var grid2 = "";
-    for (var k2 = 0; k2 <= 4; k2++) {
-      var v2 = lmax * k2 / 4, y2 = py(v2, lmax);
-      grid2 += '<line x1="' + L + '" y1="' + y2.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y2.toFixed(1) + '" stroke="#EDF2F0"/>';
-      grid2 += '<text x="' + (L - 5) + '" y="' + (y2 + 3).toFixed(1) + '" font-size="9" text-anchor="end" fill="#888">' + Math.round(v2) + '</text>';
-    }
-    var lines = "", legend2 = "";
-    leaders.forEach(function (c, ci) {
-      var pts = [];
-      chron.forEach(function (r, i) {
-        var v = byRun[r.run_no][c.clinic_id];
-        if (typeof v === "number") pts.push([px(i), py(v, lmax)]);
-      });
-      if (!pts.length) return;
-      if (pts.length > 1) {
-        lines += '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
-          '" fill="none" stroke="' + COLORS[ci % COLORS.length] + '" stroke-width="2.2"/>';
-      }
-      pts.forEach(function (p, i) {
-        lines += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.4" fill="' + COLORS[ci % COLORS.length] +
-          '"><title>' + esc(c.clinic_name) + '</title></circle>';
-      });
-      legend2 += '<span><i style="background:' + COLORS[ci % COLORS.length] + '"></i>' + esc(c.clinic_name) + '</span>';
-    });
-    var lineChart = '<div class="si-chart"><h3>상위 치과 언급 건수 추이</h3>' +
-      '<p class="cap">직전 회차 상위 5곳의 (50×N)건 중 언급 건수. 2회차부터 선으로 이어집니다.</p>' +
-      '<div class="si-legend">' + legend2 + '</div>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="상위 치과 언급 건수 주간 선 그래프">' +
-      grid2 + lines + xlab + '</svg></div>';
-    return barChart + lineChart;
+    // SEO — 1층 12건 중 확인 건수(최신 회차 상위 5곳, 총 30건 기준)
+    var top = (clinics || []).slice().sort(function (a, b) { return b.seo_checked - a.seo_checked; }).slice(0, 5);
+    var seoBars = '<div class="si-chart"><h3>SEO 1층 확인 건수</h3>' +
+      '<p class="cap">최신 회차 상위 5곳 · 1층 12건 중 확인 건수 (총 30건 기준 · 2·3층 18건 크롤러 연동 대기)</p>' +
+      top.map(function (c) {
+        var pc = Math.round(100 * c.seo_checked / 12);
+        return '<div class="si-seobar"><span>' + esc(c.clinic_name) + '</span>' +
+          '<div class="si-hbar"><i style="width:' + pc + '%"></i></div>' +
+          '<b>' + c.seo_checked + '/12건</b></div>';
+      }).join("") + '</div>';
+
+    return lineChart("geo_leaders", 35, "GEO 언급 건수 추이",
+             "추천형 35문 × 모델 N건 중 이름이 나온 건수. 상위 5곳.") +
+           lineChart("aeo_leaders", 15, "AEO 언급 건수 추이",
+             "질문형 15문 × 모델 N건 중 이름이 나온 건수. 상위 5곳.") +
+           seoBars + modelBars;
   }
 
   function renderTable(data) {
     var models = data.models || [];
-    var keys = models.map(function (m) { return m.model_key; });
-    (data.runs || []).forEach(function (r) {
-      Object.keys(r.model_totals || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
-    });
-    function label(k) {
-      var m = models.filter(function (x) { return x.model_key === k; })[0];
-      return m ? shortModel(m) : k;
-    }
     var clinics = data.clinics || [];
-    var head = "<tr><th class=\"num\">순위</th><th>치과</th><th class=\"num\">통합</th>" +
-      keys.map(function (k) { return '<th class="num">' + esc(label(k)) + '<br><small>/50건</small></th>'; }).join("") +
-      '<th class="num">GEO<br><small>/' + (35 * (data.latest ? data.latest.model_count : 2)) + '건</small></th>' +
-      '<th class="num">AEO<br><small>/' + (15 * (data.latest ? data.latest.model_count : 2)) + '건</small></th>' +
-      '<th class="num">SEO<br><small>/20개</small></th><th class="num">전주 대비</th></tr>';
+    var N = (data.latest && data.latest.model_count) || models.length || 2;
+    var head = "<tr><th class=\"num\">순위</th><th>치과</th>" +
+      "<th class=\"num\">SEO<br><small>30건 중</small></th>" +
+      "<th class=\"num\">AEO<br><small>" + (15 * N) + "건 중</small></th>" +
+      "<th class=\"num\">GEO<br><small>" + (35 * N) + "건 중</small></th>" +
+      "<th class=\"num\">AEO 전주</th><th class=\"num\">GEO 전주</th></tr>";
     $("[data-si-head]").innerHTML = head;
     $("[data-si-rows]").innerHTML = clinics.map(function (c, i) {
-      var d = c.delta_count;
-      var dcls = (d == null || d === 0) ? "flat" : (d > 0 ? "up" : "dn");
-      var dtxt = d == null ? "—" : (d > 0 ? "+" + d + "건" : d + "건");
-      var per = keys.map(function (k) {
-        return '<td class="num">' + ((c.by_model && c.by_model[k]) || 0) + '</td>';
-      }).join("");
+      function delta(v) {
+        if (v == null) return '<span class="si-delta flat">—</span>';
+        if (v === 0) return '<span class="si-delta flat">0건</span>';
+        return '<span class="si-delta ' + (v > 0 ? "up" : "dn") + '">' + (v > 0 ? "+" : "") + v + '건</span>';
+      }
       return '<tr data-name="' + esc(c.clinic_name) + '"><td class="num">' + (i + 1) + '</td>' +
         '<td class="name">' + esc(c.clinic_name) + '<br><small style="color:var(--muted)">' + esc(c.district || "") + '</small></td>' +
-        '<td class="num"><b>' + c.total_count + '/' + c.total_possible + '건</b></td>' + per +
-        '<td class="num">' + c.geo_count + '/' + c.geo_possible + '건</td>' +
+        '<td class="num">' + c.seo_checked + '/' + (c.seo_total || 30) + '건<br><small style="color:var(--muted)">1층 ' + c.seo_checked + '/12</small></td>' +
         '<td class="num">' + c.aeo_count + '/' + c.aeo_possible + '건</td>' +
-        '<td class="num">' + c.seo_checked + '/' + c.seo_total + '개</td>' +
-        '<td class="num"><span class="si-delta ' + dcls + '">' + dtxt + '</span></td></tr>';
-    }).join("") || '<tr><td colspan="' + (6 + keys.length) + '" style="text-align:center;color:var(--muted);padding:24px">아직 언급된 치과가 없습니다.</td></tr>';
+        '<td class="num">' + c.geo_count + '/' + c.geo_possible + '건</td>' +
+        '<td class="num">' + delta(c.aeo_delta) + '</td>' +
+        '<td class="num">' + delta(c.geo_delta) + '</td></tr>';
+    }).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">아직 언급된 치과가 없습니다.</td></tr>';
     var q = $("#si-rank-q");
     if (q) q.oninput = function () {
       var v = q.value.trim();
@@ -217,7 +228,7 @@
         tr.style.display = (!v || n.indexOf(v) >= 0) ? "" : "none";
       });
     };
-    $("[data-si-count]").textContent = "이름이 나온 치과 " + clinics.length + "곳";
+    $("[data-si-count]").textContent = "GEO 건수 순 · 이름이 나온 치과 " + clinics.length + "곳";
   }
 
   function renderAnswers(rows, data) {
@@ -296,21 +307,19 @@
     state.hidden = false;
     state.className = "si-state";
     state.innerHTML = "<b>제" + l.run_no + "회 측정 완료</b> · " + esc(String(l.measured_at || "").slice(0, 10)) +
-      " · 질문 " + l.question_count + " × 모델 " + N + " = " + (l.question_count * N) + "건 기준";
+      " · AEO " + (15 * N) + "건 · GEO " + (35 * N) + "건 기준";
     sum.hidden = false;
-    var top = (data.clinics && data.clinics[0]) || null;
     sum.innerHTML =
       '<div class="si-card"><b>' + l.question_count + '</b><span>질문</span><small>문구 비공개</small></div>' +
       '<div class="si-card"><b>' + N + '</b><span>측정 모델</span><small>' + esc((data.models || []).map(shortModel).join(" · ")) + '</small></div>' +
-      '<div class="si-card"><b>' + (l.question_count * N) + '</b><span>전체 건수</span><small>50 × 모델 ' + N + '</small></div>' +
-      '<div class="si-card"><b>' + (top ? top.total_count : 0) + '</b><span>최다 언급 건수</span><small>' +
-      (top ? esc(top.clinic_name) + ' · ' + (l.question_count * N) + '건 중' : '언급된 치과 없음') + '</small></div>';
+      '<div class="si-card"><b>' + (15 * N) + '</b><span>AEO 기준</span><small>15문 × 모델 ' + N + '</small></div>' +
+      '<div class="si-card"><b>' + (35 * N) + '</b><span>GEO 기준</span><small>35문 × 모델 ' + N + '</small></div>';
     $("[data-si-latest]").innerHTML = "제" + l.run_no + "회 · " + esc(String(l.measured_at || "").slice(0, 10)) +
-      " · " + (l.question_count * N) + "건 기준으로 셉니다.";
+      " · AEO " + (15 * N) + "건 · GEO " + (35 * N) + "건으로 각각 셉니다.";
     $("[data-si-models]").innerHTML = (data.models || []).filter(function (m) { return m.is_active; }).map(function (m) {
       return '<span>' + esc(shortModel(m)) + ' <b>' + esc(m.model_id) + '</b> · 웹 검색 ' + (m.use_web_search ? "켬" : "끔") + '</span>';
     }).join("");
-    $("[data-si-trend]").innerHTML = charts(data.runs || [], data.models || []);
+    $("[data-si-trend]").innerHTML = charts(data.runs || [], data.models || [], data.clinics || []);
     renderTable(data);
     rpc("portal_search_index_answers", { p_portal_key: PORTAL, p_run_no: l.run_no, p_group: null },
         readSession() ? readSession().access_token : null)

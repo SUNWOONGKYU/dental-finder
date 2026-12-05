@@ -257,62 +257,52 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 
 <div class="wrap si-sec" data-si-member-only hidden>
   <h2>무엇을 세는가</h2>
-  <p class="sub">네 가지 모두 서열이 아니라 <b>건수</b>와 <b>확인 항목 수</b>입니다.
+  <p class="sub">SEO·AEO·GEO는 서로 다른 것을 재므로 <b>하나로 합치지 않고 각각 따로</b> 표시합니다.
   분모의 <b>N</b>은 그 회차에 켜 둔 측정 모델 수이고, 현재 기본값은 N=2(ChatGPT·Gemini)입니다.
   모델을 켜고 끄면 다음 회차부터 분모가 바뀝니다.</p>
-  <div class="si-grid">
+  <div class="si-grid si-grid3">
     <div class="si-box">
-      <h3>① 통합 언급 건수 <span class="si-badge">50×N건 중</span></h3>
-      <p>같은 공개 질문 50개를 활성 모델 N개에게 묻고, 답변에 그 치과 이름이 나온 <b>건수</b>를 그대로 셉니다.</p>
-      <div class="si-formula">통합 언급 건수 = <b>M건</b> / (50 × N)건
-
-기본(N=2): M건 / 100건
-예) ChatGPT 12건 + Gemini 15건 = <b>100건 중 27건</b></div>
-      <div class="si-example">한 문항에서 두 모델이 모두 그 치과를 말하면 2건으로 셉니다. 한 번도 이름이 나오지 않으면 0건입니다.
-      통합 건수는 GEO·AEO 건수를 문항 수로 합친 것과 같습니다 — (35×N 중 GEO + 15×N 중 AEO) ÷ 50.</div>
-    </div>
-
-    <div class="si-box">
-      <h3>② SEO — 공개 정보 구조화 <span class="si-badge">확인 항목 20개 중</span></h3>
-      <p>AI 답변과 무관하게, 공개자료에서 확인되는 <b>항목 수</b>만 셉니다. 누구나 원자료로 같은 개수를 확인할 수 있습니다.</p>
-      <div class="si-formula">SEO 확인 항목 = <b>N개</b> / 20개
-기본 정보 6 · 진료시간 6 · 전문성·이용 3 · JSON-LD 5</div>
+      <h3>SEO — 공개 정보 구조화 <span class="si-badge">30건 중</span></h3>
+      <p>AI 답변과 무관하게, <b>1층 12건</b>은 포탈 빌드 시 1,202개 치과의 공개 정보를 시스템이 자동 점검합니다.
+      <b>2·3층 18건</b>은 외부 크롤링·플레이스 점검 전까지 <b>미측정(대기)</b>으로 사실대로 표시합니다.</p>
+      <div class="si-formula">SEO = <b>30건 중 N건</b>
+현재: 1층 12건 중 N건 확인 · 2·3층 18건 크롤러 연동 대기</div>
       <div class="si-table-wrap" style="margin-top:8px"><table class="si-t" style="min-width:0">
-        <thead><tr><th>묶음</th><th class="num">항목 수</th><th>확인하는 것</th></tr></thead>
+        <thead><tr><th>층</th><th class="num">건수</th><th>내용</th></tr></thead>
         <tbody>
-        <tr><td>기본 정보</td><td class="num">6</td><td>홈페이지·주소·위도·경도·지도 링크·전화</td></tr>
-        <tr><td>진료시간</td><td class="num">6</td><td>월~토요일 진료시간</td></tr>
-        <tr><td>전문성·이용</td><td class="num">3</td><td>전문의 과목·의료장비·휴진일</td></tr>
-        <tr><td>JSON-LD 구조화</td><td class="num">5</td><td>주소·전화·진료시간·전문분야·좌표</td></tr>
+        <tr><td>1층</td><td class="num">12</td><td>포탈 공개 정보 완비도 — 빌드 시 자동 산출</td></tr>
+        <tr><td>2층</td><td class="num">6</td><td>네이버·구글·카카오 지도/플레이스 — 크롤러 연동 대기</td></tr>
+        <tr><td>3층</td><td class="num">12</td><td>자체 홈페이지 기술·봇 접근성 — 크롤러 연동 대기</td></tr>
         </tbody></table></div>
-      <div class="si-example">예) 20개 중 17개가 확인되면 <b>20개 중 17개</b>로 표기합니다.</div>
+      <details class="si-check"><summary>SEO 30건 체크리스트 전체 보기</summary><h4>1층 · 포탈 공개 정보 완비도 <small>12건 · 포탈 빌드 자동 산출</small></h4><ol start="1"><li><b>1</b> 공식 상호/주소</li><li><b>2</b> 유효 홈페이지 URL</li><li><b>3</b> 지도/좌표</li><li><b>4</b> 기계가독형 진료시간(평일·주말·점심·휴진 중 3개 이상)</li><li><b>5</b> 전화번호</li><li><b>6</b> 심평원 전문의</li><li><b>7</b> 실제 제공 진료과목·특화 정보</li><li><b>8</b> 특화 조건(야간·일요일·응급·수면)</li><li><b>9</b> 주차·대중교통</li><li><b>10</b> 비급여 고지·의료장비</li><li><b>11</b> 확인일/출처</li><li><b>12</b> 포탈 JSON-LD &amp; HTML 본문</li></ol><h4>2층 · 네이버·구글·카카오 지도/플레이스 <small>6건 · 크롤러 연동 대기</small></h4><ol start="13"><li><b>13</b> 네이버 플레이스 등록·NAP 일치</li><li><b>14</b> 네이버 플레이스 진료서비스·예약 공개</li><li><b>15</b> 네이버 플레이스 업종·대표키워드(관리자)</li><li><b>16</b> 구글 비즈니스 프로필 등록·일치</li><li><b>17</b> 카카오맵 등록·일치</li><li><b>18</b> 홈페이지↔플레이스/SNS(sameAs) 연결</li></ol><h4>3층 · 자체 홈페이지 기술·봇 접근성 <small>12건 · 크롤러 연동 대기</small></h4><ol start="19"><li><b>19</b> HTTPS 리다이렉트(혼합콘텐츠 없음)</li><li><b>20</b> 모바일 반응형</li><li><b>21</b> 모바일 tel:·상담 링크</li><li><b>22</b> robots.txt(Googlebot·Yeti·AI봇 허용)</li><li><b>23</b> sitemap.xml 유효성</li><li><b>24</b> WAF/HTTP 403 차단 없음</li><li><b>25</b> noindex·소유확인 메타태그</li><li><b>26</b> 고유 title/description</li><li><b>27</b> 본문 텍스트 추출(이미지 통짜 탈피)·alt</li><li><b>28</b> H1~H3 계층</li><li><b>29</b> Canonical</li><li><b>30</b> 모바일 로딩 속도</li></ol></details>
+      <div class="si-example">예) 1층 12건 중 9건이 확인되면 <b>총 30건 기준 · 1층 12건 중 9건 확인 · 2·3층 18건 대기</b>로 표기합니다.</div>
     </div>
 
     <div class="si-box">
-      <h3>③ AEO — 조건·질문형 문항 <span class="si-badge aeo">15×N건 중</span></h3>
+      <h3>AEO — 조건·질문형 문항 <span class="si-badge aeo">(15×N)건 중</span></h3>
       <p>50문 중 <b>시간·상황 10문 + 비용·안전·응급 5문 = 15문</b>은 “조건에 맞는 곳이 어디냐”를 묻는 질문형입니다.
       이 15문의 답변에서 이름이 나온 건수를 셉니다.</p>
-      <div class="si-formula">AEO 언급 건수 = <b>M건</b> / (15 × N)건
+      <div class="si-formula">AEO = <b>(15 × N)건 중 M건</b>
 
-기본(N=2): M건 / 30건
+기본(N=2): <b>30건 중 M건</b>
 예) 6건 → <b>30건 중 6건</b></div>
       <div class="si-example">AEO 문항 묶음: 시간·상황 10문, 비용·안전·응급 5문. 각 문항의 문구는 비공개입니다.</div>
     </div>
 
     <div class="si-box">
-      <h3>④ GEO — 지역·진료·전문의 추천형 문항 <span class="si-badge geo">35×N건 중</span></h3>
+      <h3>GEO — 지역·진료·전문의 추천형 문항 <span class="si-badge geo">(35×N)건 중</span></h3>
       <p>50문 중 <b>지역·역세권 12문 + 진료별 15문 + 전문의·신뢰 8문 = 35문</b>은 “어디가 좋냐”를 묻는 추천형입니다.
       이 35문의 답변에서 이름이 나온 건수를 셉니다.</p>
-      <div class="si-formula">GEO 언급 건수 = <b>M건</b> / (35 × N)건
+      <div class="si-formula">GEO = <b>(35 × N)건 중 M건</b>
 
-기본(N=2): M건 / 70건
+기본(N=2): <b>70건 중 M건</b>
 예) 14건 → <b>70건 중 14건</b></div>
       <div class="si-example">GEO 문항 묶음: 지역·역세권 12문, 핵심 진료 15문, 전문의·신뢰 8문. 각 문항의 문구는 비공개입니다.</div>
     </div>
   </div>
   <p class="si-note">건수는 <b>그 주에 그 모델들이 실제로 낸 답변</b>을 센 값입니다. 검색 결과·모델 버전·질문 표현에 따라
   회차마다 달라질 수 있고, 치과의 진료 품질이나 실력을 평가한 것이 아닙니다. 수록료·광고비를 받고 건수를 늘리는 구조가 아니며,
-  어떤 행위로 건수가 오른다고 안내하지도 않습니다.</p>
+  어떤 행위로 건수가 오른다고 안내하지도 않습니다. 세 지표를 더하거나 평균 내는 표기는 하지 않습니다.</p>
 </div>
 
 <div class="wrap si-sec" data-si-member-only hidden style="padding-bottom:40px">
@@ -355,7 +345,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:16</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -369,6 +359,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051716" defer></script>
+<script src="/assets/app.js?v=202612051723" defer></script>
 </body>
 </html>
