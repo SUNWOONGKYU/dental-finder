@@ -312,6 +312,8 @@
       var day = parsed.weekend ? "weekend" : (parsed.day || (dayEl ? dayEl.value : ""));
       if (nowInfo) day = nowInfo.wd === 0 ? "sun" : (nowInfo.wd === 6 ? "sat" : "week");
       var selClose = (closeEl && !closeEl.disabled && closeEl.value) ? (parseInt(closeEl.value, 10) || 0) * 60 : 0;
+      /* 검색어가 정했던 마감값이 콤보에 남아 있으면, 그 검색어가 없는 질의에는 쓰지 않는다. */
+      if (qClose && selClose === qClose && !parsed.mins) selClose = 0;
       var close = parsed.mins || selClose;
       if (parsed.day || parsed.mins) { qDay = day; qClose = close; }
 
@@ -488,7 +490,7 @@
     }
 
     form.addEventListener("change", function (e) {
-      if (e.target === dayEl && closeEl && !closeEl.value) { /* 요일만 바뀜 */ }
+      if (e.target === dayEl || e.target === closeEl) { qDay = ""; qClose = 0; }   // 사용자가 직접 고른 값
       apply();
     });
     form.addEventListener("input", function (e) {
