@@ -25,9 +25,9 @@
 .si-sec h2{font-size:clamp(20px,2.3vw,26px);letter-spacing:-.035em;margin:0 0 6px}
 .si-sec h3{font-size:16px;letter-spacing:-.02em;margin:22px 0 8px}
 .si-sec .sub{color:var(--muted);font-size:13.5px;line-height:1.65;max-width:76ch}
-.si-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-@media(max-width:820px){.si-grid{grid-template-columns:1fr}}
-.si-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px}
+.si-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.si-grid{grid-template-columns:minmax(0,1fr)}}
+.si-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px;min-width:0}
 .si-box h3{margin:0 0 6px;font-size:16px}
 .si-box p{font-size:13.5px;color:var(--ink-2);line-height:1.65;margin:5px 0}
 .si-formula{background:var(--si-soft);border:1px solid #D7E7E1;border-radius:10px;padding:10px 12px;
