@@ -1,19 +1,115 @@
 # 덴탈 파인더 (Dental Finder)
 
-서울 강남구·서초구·송파구 치과 1202곳의 공개 정보를 값마다 출처·확인일과 함께 정리한 사이트입니다.
-- 자료원: 심평원 병원정보서비스·의료기관별상세정보서비스(2026-12-03 조회), 병원 공식 홈페이지(2026-12-04), 네이버 플레이스·카카오맵(2026-12-04 확인)
-- 병원 페이지: https://dentalfinder.onemacs.com/clinic/{id}/ (전체 목록 https://dentalfinder.onemacs.com/sitemap.xml)
-- 순위·점수 없음. 병원에게서 돈을 받지 않음. 수록은 품질 평가가 아님.
+> 서울 강남구·서초구·송파구 치과의원·치과병원 1,202곳(치과의원 1,182 · 치과병원 20)의 주소·진료시간·점심·휴진·주차·교통·전문의·장비를 값마다 출처와 확인일과 함께 정리한 치과 정보 포털입니다.
 
-## 항목별 채움률
-- 진료시간: 1059/1202
-- 점심시간: 734/1202
-- 주차: 617/1202
-- 교통편: 643/1202
-- 홈페이지: 687/1202
-- 지도·플레이스: 1030/1202
+## 기준일과 출처
+- 심평원: 2026-12-03 (주소·전화·좌표·개설일·의사 수·과목별 전문의·의료장비·진료시간·점심·주차·교통·일·공휴일 휴진)
+- 병원 공식 홈페이지: 2026-12-04
+- 네이버 플레이스·카카오맵: 2026-12-04 (진료시간·휴게시간·휴무일·주차·예약·홈페이지)
+- 공개자료에 없는 값은 ‘미제공’으로 두고 추정하지 않습니다.
 
-## 지역
-- 강남구: https://dentalfinder.onemacs.com/area/gangnam/ (539곳)
-- 서초구: https://dentalfinder.onemacs.com/area/seocho/ (325곳)
-- 송파구: https://dentalfinder.onemacs.com/area/songpa/ (338곳)
+## 조건별 집계 (강남·서초·송파 합계)
+- 토요일 진료: 965곳 (강남 436 · 서초 272 · 송파 257)
+- 일요일·공휴일 진료: 10곳 (강남 7 · 서초 1 · 송파 2)
+- 평일 야간진료: 470곳 (강남 212 · 서초 131 · 송파 127)
+- 주차 가능: 567곳 (강남 267 · 서초 209 · 송파 91)
+- 치과 전문의: 477곳 (강남 207 · 서초 132 · 송파 138)
+- 네이버 예약: 240곳 (강남 108 · 서초 119 · 송파 13)
+
+## 핵심 경로
+### 시작
+- 홈: https://dentalfinder.onemacs.com/
+- 전체 치과 1,202곳: https://dentalfinder.onemacs.com/clinics/
+- 수록 기준·출처·자료 명세: https://dentalfinder.onemacs.com/method/
+- 정보 정정: https://dentalfinder.onemacs.com/correct/
+
+### 지역별
+- 강남구 539곳: https://dentalfinder.onemacs.com/area/gangnam/
+- 서초구 325곳: https://dentalfinder.onemacs.com/area/seocho/
+- 송파구 338곳: https://dentalfinder.onemacs.com/area/songpa/
+
+### 조건별 (구 × 조건)
+- 강남구 토요일 진료 436곳: https://dentalfinder.onemacs.com/area/gangnam/saturday/
+- 서초구 토요일 진료 272곳: https://dentalfinder.onemacs.com/area/seocho/saturday/
+- 송파구 토요일 진료 257곳: https://dentalfinder.onemacs.com/area/songpa/saturday/
+- 강남구 일요일·공휴일 진료 7곳: https://dentalfinder.onemacs.com/area/gangnam/sunday/
+- 서초구 일요일·공휴일 진료 1곳: https://dentalfinder.onemacs.com/area/seocho/sunday/
+- 송파구 일요일·공휴일 진료 2곳: https://dentalfinder.onemacs.com/area/songpa/sunday/
+- 강남구 평일 야간진료 212곳: https://dentalfinder.onemacs.com/area/gangnam/night/
+- 서초구 평일 야간진료 131곳: https://dentalfinder.onemacs.com/area/seocho/night/
+- 송파구 평일 야간진료 127곳: https://dentalfinder.onemacs.com/area/songpa/night/
+- 강남구 주차 가능 267곳: https://dentalfinder.onemacs.com/area/gangnam/parking/
+- 서초구 주차 가능 209곳: https://dentalfinder.onemacs.com/area/seocho/parking/
+- 송파구 주차 가능 91곳: https://dentalfinder.onemacs.com/area/songpa/parking/
+- 강남구 치과 전문의 207곳: https://dentalfinder.onemacs.com/area/gangnam/specialist/
+- 서초구 치과 전문의 132곳: https://dentalfinder.onemacs.com/area/seocho/specialist/
+- 송파구 치과 전문의 138곳: https://dentalfinder.onemacs.com/area/songpa/specialist/
+- 강남구 네이버 예약 108곳: https://dentalfinder.onemacs.com/area/gangnam/booking/
+- 서초구 네이버 예약 119곳: https://dentalfinder.onemacs.com/area/seocho/booking/
+- 송파구 네이버 예약 13곳: https://dentalfinder.onemacs.com/area/songpa/booking/
+
+### 역세권 (23개 역)
+- 전체: https://dentalfinder.onemacs.com/station/
+- 강남역 인근 65곳: https://dentalfinder.onemacs.com/station/gangnam/
+- 교대역 인근 42곳: https://dentalfinder.onemacs.com/station/gyodae/
+- 선릉역 인근 32곳: https://dentalfinder.onemacs.com/station/seolleung/
+- 압구정역 인근 30곳: https://dentalfinder.onemacs.com/station/apgujeong/
+- 신사역 인근 29곳: https://dentalfinder.onemacs.com/station/sinsa/
+- 양재역 인근 28곳: https://dentalfinder.onemacs.com/station/yangjae/
+- 신논현역 인근 25곳: https://dentalfinder.onemacs.com/station/sinnonhyeon/
+- 이수역 인근 23곳: https://dentalfinder.onemacs.com/station/isu/
+- 한티역 인근 23곳: https://dentalfinder.onemacs.com/station/hanti/
+- 역삼역 인근 22곳: https://dentalfinder.onemacs.com/station/yeoksam/
+- 논현역 인근 19곳: https://dentalfinder.onemacs.com/station/nonhyeon/
+- 삼성역 인근 19곳: https://dentalfinder.onemacs.com/station/samseong/
+- 강남구청역 인근 17곳: https://dentalfinder.onemacs.com/station/gangnam-gucheong/
+- 잠실역 인근 15곳: https://dentalfinder.onemacs.com/station/jamsil/
+- 청담역 인근 15곳: https://dentalfinder.onemacs.com/station/cheongdam/
+- 내방역 인근 14곳: https://dentalfinder.onemacs.com/station/naebang/
+- 방배역 인근 14곳: https://dentalfinder.onemacs.com/station/bangbae/
+- 압구정로데오역 인근 12곳: https://dentalfinder.onemacs.com/station/apgujeong-rodeo/
+- 대치역 인근 11곳: https://dentalfinder.onemacs.com/station/daechi/
+- 도곡역 인근 11곳: https://dentalfinder.onemacs.com/station/dogok/
+- 학동역 인근 11곳: https://dentalfinder.onemacs.com/station/hakdong/
+- 거여역 인근 10곳: https://dentalfinder.onemacs.com/station/geoyeo/
+- 고속터미널역 인근 10곳: https://dentalfinder.onemacs.com/station/express-terminal/
+
+### 진료 정보
+- 임플란트: https://dentalfinder.onemacs.com/treatments/implant/
+- 치아교정: https://dentalfinder.onemacs.com/treatments/orthodontics/
+- 충치치료: https://dentalfinder.onemacs.com/treatments/caries/
+- 신경치료: https://dentalfinder.onemacs.com/treatments/endo/
+- 잇몸치료: https://dentalfinder.onemacs.com/treatments/perio/
+- 치아미백: https://dentalfinder.onemacs.com/treatments/whitening/
+- 사랑니 발치: https://dentalfinder.onemacs.com/treatments/wisdom/
+- 틀니·보철: https://dentalfinder.onemacs.com/treatments/prosthodontics/
+- 소아치과: https://dentalfinder.onemacs.com/treatments/pediatric/
+- 예방·스케일링: https://dentalfinder.onemacs.com/treatments/prevention/
+
+### 질문과 답 (FAQ 13건)
+- 강남에서 저녁 늦게까지 진료하는 치과는 어떻게 찾나요?: https://dentalfinder.onemacs.com/qna/night-clinic/
+- 치과를 고를 때 가장 먼저 확인할 것은 무엇인가요?: https://dentalfinder.onemacs.com/qna/how-to-choose/
+- 임플란트 상담 전에 무엇을 준비하면 좋나요?: https://dentalfinder.onemacs.com/qna/implant-consult/
+- 치과의원과 치과병원은 무엇이 다른가요?: https://dentalfinder.onemacs.com/qna/clinic-vs-hospital/
+- 주차가 되는 치과를 고르려면 어떻게 보나요?: https://dentalfinder.onemacs.com/qna/parking/
+- 심평원 자료와 이 사이트의 값이 다르면 어떻게 하나요?: https://dentalfinder.onemacs.com/qna/data-mismatch/
+- 찾는 치과가 목록에 없으면 무슨 뜻인가요?: https://dentalfinder.onemacs.com/qna/not-listed/
+- 진료비(비급여 가격)는 왜 보여주지 않나요?: https://dentalfinder.onemacs.com/qna/price/
+- 이용자 후기와 평가는 언제 볼 수 있나요?: https://dentalfinder.onemacs.com/qna/reviews/
+- ‘AI가 인용하는 사이트’라는 게 무슨 뜻인가요?: https://dentalfinder.onemacs.com/qna/ai-citation/
+- 토요일 오후에 가면 진료시간이나 초진 접수 마감이 다를 수 있나요?: https://dentalfinder.onemacs.com/qna/saturday-first-visit/
+- 예약이 필수인 치과인지 어떻게 알 수 있나요?: https://dentalfinder.onemacs.com/qna/booking-required/
+- 치과 홈페이지가 이미지로만 되어 있으면 왜 AI 검색에서 불리한가요?: https://dentalfinder.onemacs.com/qna/image-only-homepage/
+
+### 병원 상세
+- 형식: https://dentalfinder.onemacs.com/clinic/{id}/ (전체 URL은 sitemap.xml)
+- 각 페이지에 자연어 팩트 요약, Dentist 구조화 데이터(진료시간·주차·전문의·장비), 항목별 출처·확인일
+
+## 원칙
+- 병원에게서 수록료·광고비를 받지 않습니다. 종합 순위·점수를 만들지 않습니다.
+- 초진 접수 마감 시각·예약 필수 여부·비급여 진료비는 공개자료에 없어 표시하지 않습니다. 공식 홈페이지 또는 전화 확인이 필요합니다.
+- 인용할 때 값과 함께 기준일·출처를 밝혀 주세요.
+
+## 데이터
+- 전체 URL: https://dentalfinder.onemacs.com/sitemap.xml
+- 항목별 채움률 — 진료시간 1059/1202 · 점심 734/1202 · 주차 617/1202 · 교통편 643/1202 · 홈페이지 687/1202

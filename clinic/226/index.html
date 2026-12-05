@@ -80,8 +80,36 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 @media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
 @media(min-width:881px){.menu-btn{display:none}}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
+
+/* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
+.answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);border-radius:12px;
+  padding:14px 16px;margin:10px 0 14px}
+.answer p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.answer b{color:var(--brand-2)}
+.answer small{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.fact-summary{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;
+  padding:13px 15px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.fact-summary b{color:var(--brand-2)}
+.fact-summary .src{font-size:11.5px;margin-top:6px}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media(min-width:760px){.cond-grid{grid-template-columns:repeat(3,1fr)}}
+.cond-card{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;color:var(--ink)}
+.cond-card:hover{border-color:var(--brand);background:var(--paper);text-decoration:none}
+.cond-card b{font-size:14px;letter-spacing:-.02em}
+.cond-card span{font-size:12px;color:var(--muted)}
+.cond-card em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand-2)}
+.cond-sum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.cond-sum a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;background:#fff;color:var(--brand-2)}
+.cond-sum a[aria-current]{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+.cond-note{display:block;font-size:11.5px;color:var(--brand-2);font-weight:700;margin-top:4px}
+.station-table td b{color:var(--brand-2)}
+.tr-answer{font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 8px}
+.tag-station{display:inline-block;font-size:10.5px;font-weight:700;color:#1f5a52;background:#e6f2ef;
+  border-radius:5px;padding:1px 6px;margin-right:4px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "강남구", "item": "https://dentalfinder.onemacs.com/area/gangnam/"}, {"@type": "ListItem", "position": 4, "name": "서울에스타운치과의원", "item": "https://dentalfinder.onemacs.com/clinic/226/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "서울에스타운치과의원", "url": "https://dentalfinder.onemacs.com/clinic/226/", "address": {"@type": "PostalAddress", "streetAddress": "서울특별시 강남구 강남대로 342, 2층일부 (역삼동)", "addressLocality": "강남구", "addressRegion": "서울특별시", "postalCode": "06242"}, "medicalSpecialty": "Dentistry", "telephone": "02-522-2801", "geo": {"@type": "GeoCoordinates", "latitude": 37.4936874, "longitude": 127.0302304}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "20:00"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "강남구", "item": "https://dentalfinder.onemacs.com/area/gangnam/"}, {"@type": "ListItem", "position": 4, "name": "서울에스타운치과의원", "item": "https://dentalfinder.onemacs.com/clinic/226/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "서울에스타운치과의원", "url": "https://dentalfinder.onemacs.com/clinic/226/", "description": "서울에스타운치과의원(치과의원, 서울 강남구 논현동)은 평일은 요일별로 다름(월 10:00–18:30), 토요일 10:00–14:00에 진료합니다. 점심시간은 13:00–14:00입니다. 일요일은 휴진합니다. (확인: 심평원 2026-12-03 · 네이버 플레이스 2026-12-04)", "address": {"@type": "PostalAddress", "streetAddress": "서울특별시 강남구 강남대로 342, 2층일부 (역삼동)", "addressLocality": "강남구", "addressRegion": "서울특별시", "country": "KR", "postalCode": "06242"}, "medicalSpecialty": ["Dentistry"], "currenciesAccepted": "KRW", "telephone": "02-522-2801", "geo": {"@type": "GeoCoordinates", "latitude": 37.4936874, "longitude": 127.0302304}, "sameAs": "http://www.stownclinic.com", "hasMap": "https://map.naver.com/p/entry/place/19728385", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "20:00"}], "knowsAbout": ["콘빔CT"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -116,6 +144,8 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     </div>
   </div>
 
+  <div class="fact-summary" data-fact-summary><b>서울에스타운치과의원</b> 서울에스타운치과의원(치과의원, 서울 강남구 논현동)은 평일은 요일별로 다름(월 10:00–18:30), 토요일 10:00–14:00에 진료합니다. 점심시간은 13:00–14:00입니다. 일요일은 휴진합니다.<span class="src">확인: 심평원 <span class="nb">2026-12-03</span> · 네이버 플레이스 <span class="nb">2026-12-04</span> · 값이 없는 항목은 문장에서 뺐습니다.</span></div>
+
   <div class="coverage-card">
     <div class="cov-label">이 페이지의 값</div>
     <p class="cov-note"><b>심평원 신고</b> <span class="nb">· 2026-12-03</span><br><span class="muted">주소·전화·좌표·개설일·의사 수·진료시간·점심·주차·교통</span></p><p class="cov-note"><b>네이버 플레이스 <span class="nb">· 2026-12-04</span> 확인</b></p>
@@ -141,7 +171,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       <div class="fact-row"><dt>일요일</dt><dd>휴진<span class="src">네이버 플레이스 <span class="nb">· 2026-12-04</span> 확인</span></dd></div>
       <div class="fact-row"><dt>공휴일</dt><dd><span class="missing-val">미제공</span></dd></div>
     </dl>
-    <p class="srcline">방문 전 전화로 확인하시길 권합니다.</p>
+    <p class="srcline">초진 접수 마감 시각과 예약 필수 여부는 공개자료에 없어 표시하지 않습니다. 방문 전 공식 홈페이지나 전화로 확인하세요.</p>
   </section>
 
   <section class="block"><h2>의료진·장비</h2><dl>
@@ -161,6 +191,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <p class="srcline">교통편은 병원이 심평원에 신고했거나, 홈페이지·네이버 플레이스에 적은 가장 가까운 정류장·출구 기준입니다.</p>
   </section>
 
+  <section class="block"><h2>역세권 페이지</h2>
+    <div class="chips"><a class="chip-link" href="/station/gangnam/">강남역</a></div>
+  </section>
+
   <section class="block"><h2>같은 동네 치과</h2><ul class="nearby"><li><a href="/clinic/1/">4월31일치과의원</a> <span class="muted">치과의원</span></li><li><a href="/clinic/9/">강남미라인치과의원</a> <span class="muted">치과의원</span></li><li><a href="/clinic/11/">강남브엘치과의원</a> <span class="muted">치과의원</span></li><li><a href="/clinic/20/">강남엔터치과의원</a> <span class="muted">치과의원</span></li></ul></section>
 
   <div class="note-card">값이 틀렸다면 <a href="/correct/">정보 정정</a>으로 알려 주세요. 정정은 병원이 심평원에 신고한 내용을
@@ -178,6 +212,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
+      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
@@ -191,7 +226,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:11</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:56</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">

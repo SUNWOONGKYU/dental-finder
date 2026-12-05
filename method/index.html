@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>수록 기준·출처 — 심평원·홈페이지·네이버 플레이스·카카오맵 | 덴탈 파인더</title>
-<meta name="description" content="값마다 출처와 확인일을 밝힙니다. 항목별 채움률과 값을 채우는 순서, 하지 않는 것을 정리했습니다.">
+<meta name="description" content="값마다 출처와 확인일을 밝힙니다. 조사 범위·기준일·출처·수집 방법과 항목별 채움률, 하지 않는 것을 정리했습니다.">
 <meta name="theme-color" content="#0E6B5F">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="750b2a41af0f623bef474b6cbd80ee212fde97ef">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="덴탈 파인더">
 <meta property="og:title" content="수록 기준·출처 — 심평원·홈페이지·네이버 플레이스·카카오맵 | 덴탈 파인더">
-<meta property="og:description" content="값마다 출처와 확인일을 밝힙니다. 항목별 채움률과 값을 채우는 순서, 하지 않는 것을 정리했습니다.">
+<meta property="og:description" content="값마다 출처와 확인일을 밝힙니다. 조사 범위·기준일·출처·수집 방법과 항목별 채움률, 하지 않는 것을 정리했습니다.">
 <meta property="og:url" content="https://dentalfinder.onemacs.com/method/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -80,8 +80,36 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 @media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
 @media(min-width:881px){.menu-btn{display:none}}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
-</style>
 
+/* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
+.answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);border-radius:12px;
+  padding:14px 16px;margin:10px 0 14px}
+.answer p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.answer b{color:var(--brand-2)}
+.answer small{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.fact-summary{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;
+  padding:13px 15px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.fact-summary b{color:var(--brand-2)}
+.fact-summary .src{font-size:11.5px;margin-top:6px}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media(min-width:760px){.cond-grid{grid-template-columns:repeat(3,1fr)}}
+.cond-card{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;color:var(--ink)}
+.cond-card:hover{border-color:var(--brand);background:var(--paper);text-decoration:none}
+.cond-card b{font-size:14px;letter-spacing:-.02em}
+.cond-card span{font-size:12px;color:var(--muted)}
+.cond-card em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand-2)}
+.cond-sum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.cond-sum a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;background:#fff;color:var(--brand-2)}
+.cond-sum a[aria-current]{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+.cond-note{display:block;font-size:11.5px;color:var(--brand-2);font-weight:700;margin-top:4px}
+.station-table td b{color:var(--brand-2)}
+.tr-answer{font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 8px}
+.tag-station{display:inline-block;font-size:10.5px;font-weight:700;color:#1f5a52;background:#e6f2ef;
+  border-radius:5px;padding:1px 6px;margin-right:4px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "수록 기준", "item": "https://dentalfinder.onemacs.com/method/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "덴탈 파인더 자료 명세", "description": "서울 강남·서초·송파 치과 1202곳의 공개정보 데이터셋. 조사 범위·기준일·출처·수집 방법·갱신·중립 원칙. 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/method/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-04", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "조사 범위"}, {"@type": "PropertyValue", "name": "기준일"}, {"@type": "PropertyValue", "name": "출처"}, {"@type": "PropertyValue", "name": "수집 방법"}, {"@type": "PropertyValue", "name": "갱신"}, {"@type": "PropertyValue", "name": "비영리·무순위 원칙"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "자료원 4종", "url": "https://dentalfinder.onemacs.com/method/", "numberOfItems": 4, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "건강보험심사평가원 병원정보서비스"}, {"@type": "ListItem", "position": 2, "name": "병원 공식 홈페이지"}, {"@type": "ListItem", "position": 3, "name": "네이버 플레이스"}, {"@type": "ListItem", "position": 4, "name": "카카오맵"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -108,6 +136,23 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="page-head">값마다 어디서 왔는지 밝힙니다</h1>
   <p class="clinic-sum">덴탈 파인더는 공개된 자료만 씁니다. 심평원 공개자료에 있는 값은 그대로 옮기고,
   없는 항목만 병원 공식 홈페이지, 네이버 플레이스, 카카오맵에서 확인해 채웁니다. 채운 값에는 그 출처와 확인일을 붙입니다.</p>
+
+  <section class="block"><h2>자료 명세</h2>
+  <dl>
+    <div class="fact-row src-row"><dt>조사 범위</dt><dd>서울특별시 강남구·서초구·송파구 치과의원·치과병원 1202곳
+      <span class="src">치과의원 1182곳 · 치과병원 20곳 (심평원 등재 기준)</span></dd></div>
+    <div class="fact-row src-row"><dt>기준일</dt><dd>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span>
+      <span class="src">값마다 다른 기준일은 병원 페이지의 항목별 출처에 표시합니다.</span></dd></div>
+    <div class="fact-row src-row"><dt>출처</dt><dd>건강보험심사평가원, 병원 공식 홈페이지, 네이버 플레이스, 카카오맵
+      <span class="src">외부 자료를 그대로 옮기며, 없는 값은 추정하지 않고 ‘미제공’으로 둡니다.</span></dd></div>
+    <div class="fact-row src-row"><dt>항목</dt><dd>주소·전화·좌표·개설일·의사 수·과목별 전문의·의료장비·진료시간·점심·일·공휴일 휴진·주차·교통편·홈페이지·지도·예약</dd></div>
+    <div class="fact-row src-row"><dt>확인되지 않은 항목</dt><dd>초진 접수 마감 시각, 예약 필수 여부, 비급여 진료비
+      <span class="src">공개자료에 없어 표시하지 않습니다. 공식 홈페이지 또는 전화로 확인해야 합니다.</span></dd></div>
+    <div class="fact-row src-row"><dt>갱신</dt><dd>심평원 공개자료와 병원 홈페이지가 바뀌면 다시 확인해 반영하고, 확인일을 갱신합니다.</dd></div>
+    <div class="fact-row src-row"><dt>이용 조건</dt><dd>출처(덴탈 파인더)와 확인일을 밝히면 인용·링크할 수 있습니다.
+      <span class="src">값 자체는 각 원자료 제공자의 이용 조건을 따릅니다.</span></dd></div>
+    <div class="fact-row src-row"><dt>중립 원칙</dt><dd>비영리·무순위 — 병원에게서 수록료·광고비를 받지 않고, 종합 순위·종합 점수를 만들지 않습니다.</dd></div>
+  </dl></section>
 
   <section class="block"><h2>자료원 4종</h2>
   <dl>
@@ -163,6 +208,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
+      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
@@ -176,7 +222,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:11</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:56</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">

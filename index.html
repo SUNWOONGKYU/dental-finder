@@ -80,8 +80,36 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 @media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
 @media(min-width:881px){.menu-btn{display:none}}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
+
+/* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
+.answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);border-radius:12px;
+  padding:14px 16px;margin:10px 0 14px}
+.answer p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.answer b{color:var(--brand-2)}
+.answer small{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.fact-summary{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;
+  padding:13px 15px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.fact-summary b{color:var(--brand-2)}
+.fact-summary .src{font-size:11.5px;margin-top:6px}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media(min-width:760px){.cond-grid{grid-template-columns:repeat(3,1fr)}}
+.cond-card{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;color:var(--ink)}
+.cond-card:hover{border-color:var(--brand);background:var(--paper);text-decoration:none}
+.cond-card b{font-size:14px;letter-spacing:-.02em}
+.cond-card span{font-size:12px;color:var(--muted)}
+.cond-card em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand-2)}
+.cond-sum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.cond-sum a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;background:#fff;color:var(--brand-2)}
+.cond-sum a[aria-current]{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+.cond-note{display:block;font-size:11.5px;color:var(--brand-2);font-weight:700;margin-top:4px}
+.station-table td b{color:var(--brand-2)}
+.tr-answer{font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 8px}
+.tag-station{display:inline-block;font-size:10.5px;font-weight:700;color:#1f5a52;background:#e6f2ef;
+  border-radius:5px;padding:1px 6px;margin-right:4px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "inLanguage": "ko-KR", "potentialAction": {"@type": "SearchAction", "target": "https://dentalfinder.onemacs.com/clinics/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com", "description": "강남 3구 치과의 공개 정보를 값마다 출처·확인일과 함께 정리한 치과 정보 포털"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "inLanguage": "ko-KR", "potentialAction": {"@type": "SearchAction", "target": "https://dentalfinder.onemacs.com/clinics/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com", "description": "강남 3구 치과의 공개 정보를 값마다 출처·확인일과 함께 정리한 치과 정보 포털"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "강남·서초·송파 치과 공개정보 데이터셋", "description": "서울 강남구·서초구·송파구 치과의원·치과병원 1202곳의 진료시간·점심·휴진·주차·교통·전문의·장비를 심평원(2026-12-03)과 병원 공식 홈페이지·네이버 플레이스·카카오맵(2026-12-04)에서 확인해 값마다 출처와 확인일을 붙였습니다. 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않습니다. 병원에게서 돈을 받지 않고 종합 순위·점수를 만들지 않는 비영리·무순위 자료입니다.", "url": "https://dentalfinder.onemacs.com/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-04", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "진료시간"}, {"@type": "PropertyValue", "name": "점심시간"}, {"@type": "PropertyValue", "name": "일·공휴일 휴진"}, {"@type": "PropertyValue", "name": "주차"}, {"@type": "PropertyValue", "name": "교통편"}, {"@type": "PropertyValue", "name": "치과 전문의"}, {"@type": "PropertyValue", "name": "의료장비"}, {"@type": "PropertyValue", "name": "치과의원·치과병원 구분"}, {"@type": "PropertyValue", "name": "출처와 확인일"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "지역·조건별 치과 목록", "url": "https://dentalfinder.onemacs.com/", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "강남구", "url": "https://dentalfinder.onemacs.com/area/gangnam/"}, {"@type": "ListItem", "position": 2, "name": "서초구", "url": "https://dentalfinder.onemacs.com/area/seocho/"}, {"@type": "ListItem", "position": 3, "name": "송파구", "url": "https://dentalfinder.onemacs.com/area/songpa/"}, {"@type": "ListItem", "position": 4, "name": "토요일 진료", "url": "https://dentalfinder.onemacs.com/area/gangnam/saturday/"}, {"@type": "ListItem", "position": 5, "name": "일요일·공휴일 진료", "url": "https://dentalfinder.onemacs.com/area/gangnam/sunday/"}, {"@type": "ListItem", "position": 6, "name": "평일 야간진료", "url": "https://dentalfinder.onemacs.com/area/gangnam/night/"}, {"@type": "ListItem", "position": 7, "name": "주차 가능", "url": "https://dentalfinder.onemacs.com/area/gangnam/parking/"}, {"@type": "ListItem", "position": 8, "name": "치과 전문의", "url": "https://dentalfinder.onemacs.com/area/gangnam/specialist/"}, {"@type": "ListItem", "position": 9, "name": "네이버 예약", "url": "https://dentalfinder.onemacs.com/area/gangnam/booking/"}, {"@type": "ListItem", "position": 10, "name": "역세권 전체", "url": "https://dentalfinder.onemacs.com/station/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -119,11 +147,36 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 </div></section>
 
 <div class="wrap sec">
+  <div class="answer"><p>서울 강남·서초·송파 치과 1,202곳(치과의원 1,182 · 치과병원 20) 중 토요일 진료 965곳, 평일 19시 이후 진료 470곳, 주차 안내 확인 567곳, 일요일·공휴일 진료 10곳입니다.</p>
+  <small>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> 확인 기준. 순위·점수 없이 공개자료에 적힌 항목만 셉니다.</small></div>
+  <div class="coverage-grid">
+    <div><b>1202</b><span>강남·서초·송파 치과</span></div>
+    <div><b>965</b><span>토요일 진료 확인</span></div>
+    <div><b>470</b><span>평일 19시 이후 진료</span></div>
+    <div><b>567</b><span>주차 안내 확인</span></div>
+  </div>
+</div>
+
+<div class="wrap sec">
   <div class="sec-head"><h2>지역으로 찾기</h2><a class="link-arrow" href="/clinics/">전체 목록</a></div>
   <div class="area-grid"><a class="area-card" href="/area/gangnam/"><span class="area-name">강남구</span>
         <span class="area-count">539곳</span></a><a class="area-card" href="/area/seocho/"><span class="area-name">서초구</span>
         <span class="area-count">325곳</span></a><a class="area-card" href="/area/songpa/"><span class="area-name">송파구</span>
         <span class="area-count">338곳</span></a></div>
+</div>
+
+<div class="wrap sec">
+  <div class="sec-head"><h2>조건별로 찾기</h2><a class="link-arrow" href="/clinics/">전체 목록</a></div>
+  <p class="clinic-sum">토요일·야간·주차·전문의·예약처럼 실제로 찾는 조건으로 구별 목록을 따로 만들었습니다.
+  각 칸을 누르면 그 구의 해당 치과만 모아 볼 수 있습니다.</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>조건</th><th>강남구</th><th>서초구</th><th>송파구</th><th>합계</th></tr></thead>
+    <tbody><tr><th scope="row"><a href="/area/gangnam/saturday/">토요일 진료</a></th><td><a href="/area/gangnam/saturday/"><b>436</b></a></td><td><a href="/area/seocho/saturday/"><b>272</b></a></td><td><a href="/area/songpa/saturday/"><b>257</b></a></td><td><b>965</b></td></tr><tr><th scope="row"><a href="/area/gangnam/sunday/">일요일·공휴일 진료</a></th><td><a href="/area/gangnam/sunday/"><b>7</b></a></td><td><a href="/area/seocho/sunday/"><b>1</b></a></td><td><a href="/area/songpa/sunday/"><b>2</b></a></td><td><b>10</b></td></tr><tr><th scope="row"><a href="/area/gangnam/night/">평일 야간진료</a></th><td><a href="/area/gangnam/night/"><b>212</b></a></td><td><a href="/area/seocho/night/"><b>131</b></a></td><td><a href="/area/songpa/night/"><b>127</b></a></td><td><b>470</b></td></tr><tr><th scope="row"><a href="/area/gangnam/parking/">주차 가능</a></th><td><a href="/area/gangnam/parking/"><b>267</b></a></td><td><a href="/area/seocho/parking/"><b>209</b></a></td><td><a href="/area/songpa/parking/"><b>91</b></a></td><td><b>567</b></td></tr><tr><th scope="row"><a href="/area/gangnam/specialist/">치과 전문의</a></th><td><a href="/area/gangnam/specialist/"><b>207</b></a></td><td><a href="/area/seocho/specialist/"><b>132</b></a></td><td><a href="/area/songpa/specialist/"><b>138</b></a></td><td><b>477</b></td></tr><tr><th scope="row"><a href="/area/gangnam/booking/">네이버 예약</a></th><td><a href="/area/gangnam/booking/"><b>108</b></a></td><td><a href="/area/seocho/booking/"><b>119</b></a></td><td><a href="/area/songpa/booking/"><b>13</b></a></td><td><b>240</b></td></tr></tbody></table></div>
+</div>
+
+<div class="wrap sec">
+  <div class="sec-head"><h2>역세권으로 찾기</h2><a class="link-arrow" href="/station/">전체 23개 역</a></div>
+  <div class="chips"><a class="chip-link" href="/station/gangnam/">강남역 <b>65</b></a><a class="chip-link" href="/station/gyodae/">교대역 <b>42</b></a><a class="chip-link" href="/station/seolleung/">선릉역 <b>32</b></a><a class="chip-link" href="/station/apgujeong/">압구정역 <b>30</b></a><a class="chip-link" href="/station/sinsa/">신사역 <b>29</b></a><a class="chip-link" href="/station/yangjae/">양재역 <b>28</b></a><a class="chip-link" href="/station/sinnonhyeon/">신논현역 <b>25</b></a><a class="chip-link" href="/station/isu/">이수역 <b>23</b></a><a class="chip-link" href="/station/hanti/">한티역 <b>23</b></a><a class="chip-link" href="/station/yeoksam/">역삼역 <b>22</b></a></div>
 </div>
 
 <div class="band"><div class="wrap sec">
@@ -160,6 +213,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
+      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
@@ -173,7 +227,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:11</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:56</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">

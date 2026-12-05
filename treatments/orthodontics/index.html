@@ -80,6 +80,34 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 @media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
 @media(min-width:881px){.menu-btn{display:none}}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
+
+/* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
+.answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);border-radius:12px;
+  padding:14px 16px;margin:10px 0 14px}
+.answer p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.answer b{color:var(--brand-2)}
+.answer small{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.fact-summary{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;
+  padding:13px 15px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.fact-summary b{color:var(--brand-2)}
+.fact-summary .src{font-size:11.5px;margin-top:6px}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media(min-width:760px){.cond-grid{grid-template-columns:repeat(3,1fr)}}
+.cond-card{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;color:var(--ink)}
+.cond-card:hover{border-color:var(--brand);background:var(--paper);text-decoration:none}
+.cond-card b{font-size:14px;letter-spacing:-.02em}
+.cond-card span{font-size:12px;color:var(--muted)}
+.cond-card em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand-2)}
+.cond-sum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.cond-sum a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;background:#fff;color:var(--brand-2)}
+.cond-sum a[aria-current]{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+.cond-note{display:block;font-size:11.5px;color:var(--brand-2);font-weight:700;margin-top:4px}
+.station-table td b{color:var(--brand-2)}
+.tr-answer{font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 8px}
+.tag-station{display:inline-block;font-size:10.5px;font-weight:700;color:#1f5a52;background:#e6f2ef;
+  border-radius:5px;padding:1px 6px;margin-right:4px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "진료 정보", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "치아교정", "item": "https://dentalfinder.onemacs.com/treatments/orthodontics/"}]}</script>
 </head>
@@ -110,8 +138,395 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <section class="block"><h2>상담 전에 확인할 것</h2><ul class="plain-list"><li>사용하는 장치의 종류와 각각의 장단점을 설명하는지</li><li>발치·비발치 판단 근거를 어떤 자료로 보여주는지</li><li>총 치료 기간과 내원 주기, 중간 점검 비용</li><li>치료 후 유지장치 기간과 비용을 처음에 안내하는지</li></ul></section>
   <section class="block"><h2>공공기관에서 확인하는 사실</h2><p>같은 치아 배열이라도 성장기와 성인에서 치료 계획이 달라질 수 있습니다. 상담에서 구강 사진·방사선 촬영을 바탕으로 한 진단을 제시하는지 확인하는 것이 좋습니다.</p>
     <p class="srcline">출처 · 대한치과교정학회 — 교정 치료 안내</p></section>
-  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 이 치료를 하는 치과 목록은 붙이지 않습니다.
-  과목별 전문의는 <a href="/clinics/">병원 페이지</a>에서 확인하세요.</div>
+  <section class="block"><h2>이 분야 전문의를 신고한 치과 109곳</h2>
+    <p class="clinic-sum">치과교정과 전문의를 1명 이상 심평원에 신고한 치과입니다(강남구 56곳 · 서초구 30곳 · 송파구 23곳).
+    전문의 보유는 이 치료를 한다는 뜻이 아니므로, 실제 시술 가능 여부·장비·비용은 병원에 확인해야 합니다.</p>
+    <div class="clinic-grid">
+<article class="clinic-card" data-name="123치과교정과치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 300, 4층 (신천동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2016-07-01" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/864/">123치과교정과치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 송파구 신천동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>토 10:30–16:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>주차 가능</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/864/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="864" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="81도치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 286, 2층 202호 (서초동, 서초프라자)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2017-05-10" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/539/">81도치과교정과치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 서초동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–16:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/539/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="539" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="공치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로24길 18, 4층 (서초동, 현대빌딩)"
+  data-parking="1" data-parking-n="50"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과 통합치의학과"
+  data-spec="2" data-ct="1"
+  data-info="8" data-opened="2007-12-10" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/556/">공치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 서초동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>50대 · 무료 · 병원 건물 주차장 및 병원 옆 사보텐 발렛파킹이용</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 50대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/556/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="556" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="닥터프라임치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 101, 이즈타워1302호 일부 (역삼동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2002-02-08" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/88/">닥터프라임치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 역삼동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:30–18:00 · 토 10:00–15:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 기계식 주차(대형승용차, suv는 불가) 가능 suv는 건물 주변 4대 주차가능하며 만차시 타주차장 이용 부탁드립니다, 감사합니다</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/88/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="88" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="대치라인업교정치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로 418, 4층 (대치동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2026-04-24" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/90/">대치라인업교정치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 대치동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 14:00–20:30 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>· 주차 : 치과건물 앞 지상주차장 이용 가능, 출발 전 전화 요망</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/90/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="90" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="더뉴치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 567, 1, 2층 (잠원동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2020-02-06" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/586/">더뉴치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 잠원동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 09:30–14:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 2명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>무료 · *단독사옥 건물 앞 야외 주차장* FREE PARKING - 진료 시간 내 무료지원 (진료 외 또는 이후 10분당 3,000원 부과)</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/586/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="586" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="더스타치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 도산대로 108, (논현동, 렉스타워 11층)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2015-06-19" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/96/">더스타치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 논현동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–16:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 2명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 발렛파킹</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/96/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="96" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="리엔장치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 403, 13층 (서초동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="구강악안면외과 치과교정과"
+  data-spec="2" data-ct="1"
+  data-info="8" data-opened="2024-04-23" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/600/">리엔장치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 서초동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 10:00–16:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 4명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>■주차안내 : 경동주차장 (1시간무료,외부주차) - 서울특별시 서초구 서초대로 73길 26 ■치과 대표번호 : 02-6258-2875</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
+  <div class="card-foot"><a href="/clinic/600/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="600" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="바른이만들기치과교정과치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로64길 9, 4층 (대치동, 대성빌딩)"
+  data-parking="1" data-parking-n="15"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="0"
+  data-info="8" data-opened="2014-12-01" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/161/">바른이만들기치과교정과치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 대치동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 09:30–15:00</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>15대 · 유료 · 발렛주차</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 15대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/161/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="161" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="보아치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 107, 메디타워 4층 (역삼동)"
+  data-parking="1" data-parking-n="20"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과 치주과 치과보존과"
+  data-spec="3" data-ct="1"
+  data-info="8" data-opened="2010-06-14" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/175/">보아치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 역삼동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>토 09:00–13:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 3명 · 전문의 3명</dd></div>
+    <div><dt>주차</dt><dd>20대 · 무료 · 진료 시 진료에 따라 30분~2시간 무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 20대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/175/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="175" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="상아치과교정과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 227, 영춘빌딩 (방배동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="0"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2023-12-22" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/650/">상아치과교정과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 방배동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:00–18:00 · 토 09:00–13:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 건물 우측으로 주차장 진입 후 상아치과 전용 주차구역 사용 가능</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
+  <div class="card-foot"><a href="/clinic/650/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="650" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="새이치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로21길 3, IWHA(이화빌딩) 5층 (서초동)"
+  data-parking="1" data-parking-n="5"
+  data-saturday="1" data-evening="0"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="1994-05-09" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/651/">새이치과교정과치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 서초동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>5대 · 무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 5대</span><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span></div>
+  <div class="card-foot"><a href="/clinic/651/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="651" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="서울리마치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 396, 강남빌딩 8층 (서초동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="구강악안면외과 치과보철과 치과교정과 치과보존과 통합치의학과"
+  data-spec="6" data-ct="1"
+  data-info="8" data-opened="2011-06-08" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/663/">서울리마치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 서초동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 2명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–18:00 · 토 10:00–13:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 6명 · 전문의 6명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 강남빌딩 뒤쪽 지하 주차장을 이용해주시길 바랍니다. (옆 건물 그레이츠강남 주차장 혼동하는 경우가 많으니, 반드시 강남빌딩 주차장을 이용해 주세요.)</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 6명</span></div>
+  <div class="card-foot"><a href="/clinic/663/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="663" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="서울바른치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 학동로 342, 에스케이 허브블루 201,201-1호 (논현동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="0"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2001-11-08" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/213/">서울바른치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 논현동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:30–14:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">전문의 1명</span><span class="tag">콘빔CT</span></div>
+  <div class="card-foot"><a href="/clinic/213/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="213" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="서울클리어치과교정과치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 논현로 837, 원방빌딩 6층 (신사동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과 통합치의학과"
+  data-spec="2" data-ct="1"
+  data-info="8" data-opened="2023-05-11" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/241/">서울클리어치과교정과치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 신사동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–18:00 · 토 09:30–14:30 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 2명</dd></div>
+    <div><dt>주차</dt><dd>무료 · 발렛파킹</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
+  <div class="card-foot"><a href="/clinic/241/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="241" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="스노우치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 557, 성한빌딩 5층 (잠원동)"
+  data-parking="1" data-parking-n="10"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2014-12-30" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/714/">스노우치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 서초구 잠원동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 3명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>10대 · 무료 · 발렛파킹, 주차비 치과부담</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 10대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/714/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="714" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="스마일라인치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 논현로 604, 태성빌딩 4층 (논현동)"
+  data-parking="1" data-parking-n="6"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과"
+  data-spec="1" data-ct="1"
+  data-info="8" data-opened="2007-04-06" data-booking="0">
+  <div class="card-top">
+    <div><h3><a href="/clinic/282/">스마일라인치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 논현동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
+    <div><dt>주차</dt><dd>6대 · 무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">주차 6대</span><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span></div>
+  <div class="card-foot"><a href="/clinic/282/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="282" data-label="관심">관심</button></div>
+</article>
+<article class="clinic-card" data-name="스마일스튜디오치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 학동로3길 2, 에버엠 B1층, 6층 (논현동)"
+  data-parking="0" data-parking-n="-1"
+  data-saturday="1" data-evening="1"
+  data-sunday="1" data-treat="치과교정과 통합치의학과"
+  data-spec="3" data-ct="1"
+  data-info="8" data-opened="2024-09-02" data-booking="1">
+  <div class="card-top">
+    <div><h3><a href="/clinic/285/">스마일스튜디오치과의원</a></h3>
+      <p class="card-sub"><span class="pill-type">치과의원</span> 강남구 논현동</p></div>
+    <span class="info-score" title="공개자료로 확인된 항목 수(전체 8개)">확인 정보 8/8</span>
+  </div>
+  
+  <span class="cond-note">치과교정과 1명</span>
+  <dl class="card-facts">
+    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–16:00 · 일 휴진</dd></div>
+    <div><dt>의료진</dt><dd>의사 3명 · 전문의 3명</dd></div>
+    <div><dt>주차</dt><dd>무료</dd></div>
+  </dl>
+  <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 3명</span></div>
+  <div class="card-foot"><a href="/clinic/285/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="285" data-label="관심">관심</button></div>
+</article></div>
+    <p class="listmore"><a class="btn btn-line" href="/clinics/">전체 109곳 중 나머지는 치과 찾기에서 전문의 필터로</a></p>
+    <div class="chips"><a class="chip-link" href="/area/gangnam/specialist/">강남구 전문의 보유 <b>207</b></a>
+      <a class="chip-link" href="/area/seocho/specialist/">서초구 <b>132</b></a>
+      <a class="chip-link" href="/area/songpa/specialist/">송파구 <b>138</b></a></div>
+  </section>
+  <div class="note-card">심평원 공개자료에는 병원별 시술 항목이 없어 ‘이 치료를 하는 치과’를 직접 표시하지는 않습니다.
+  대신 과목별 전문의 신고값으로 후보를 좁혔습니다. 초진 접수 마감·예약 필수 여부는 공식 홈페이지 또는 전화로 확인해야 합니다.</div>
 </div>
 </main>
 
@@ -125,6 +540,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
+      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
@@ -138,7 +554,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:11</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 12:56</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
