@@ -214,9 +214,9 @@
       }
       return '<tr data-name="' + esc(c.clinic_name) + '"><td class="num">' + (i + 1) + '</td>' +
         '<td class="name">' + esc(c.clinic_name) + '<br><small style="color:var(--muted)">' + esc(c.district || "") + '</small></td>' +
-        '<td class="num">' + c.seo_checked + '/' + (c.seo_total || 30) + '건<br><small style="color:var(--muted)">1층 ' + c.seo_checked + '/12</small></td>' +
-        '<td class="num">' + c.aeo_count + '/' + c.aeo_possible + '건</td>' +
-        '<td class="num">' + c.geo_count + '/' + c.geo_possible + '건</td>' +
+        '<td class="num">' + (c.seo_total || 30) + '건 중 <b>' + c.seo_checked + '</b>건<br><small style="color:var(--muted)">1층 ' + c.seo_checked + '/12</small></td>' +
+        '<td class="num">' + c.aeo_possible + '건 중 <b>' + c.aeo_count + '</b>건</td>' +
+        '<td class="num">' + c.geo_possible + '건 중 <b>' + c.geo_count + '</b>건</td>' +
         '<td class="num">' + delta(c.aeo_delta) + '</td>' +
         '<td class="num">' + delta(c.geo_delta) + '</td></tr>';
     }).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">아직 언급된 치과가 없습니다.</td></tr>';
