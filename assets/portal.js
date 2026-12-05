@@ -316,7 +316,7 @@
       };
       if (!profile.entity_id || !profile.contact_name) { msg.textContent = "치과와 담당자 실명을 넣어 주세요."; return; }
       msg.textContent = "가입하는 중…";
-      fetch(SUPABASE_URL + "/auth/v1/signup", {
+      fetch(SUPABASE_URL + "/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + "/briefings/"), {
         method: "POST", headers: authHeaders(), body: JSON.stringify({ email: profile.email, password: f.password.value })
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (j.error || j.code) { throw new Error(authError(j)); }
