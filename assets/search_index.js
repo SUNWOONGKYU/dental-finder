@@ -130,12 +130,26 @@
       (r.leaders || []).forEach(function (x) { o[x.clinic_id] = x.total_count; });
       byRun[r.run_no] = o;
     });
+    var lmax = 10;
+    leaders.forEach(function (c) {
+      chron.forEach(function (r) {
+        var v = byRun[r.run_no][c.clinic_id];
+        if (typeof v === "number" && v > lmax) lmax = v;
+      });
+    });
+    lmax = Math.max(10, Math.ceil(lmax * 1.15));
+    var grid2 = "";
+    for (var k2 = 0; k2 <= 4; k2++) {
+      var v2 = lmax * k2 / 4, y2 = py(v2, lmax);
+      grid2 += '<line x1="' + L + '" y1="' + y2.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y2.toFixed(1) + '" stroke="#EDF2F0"/>';
+      grid2 += '<text x="' + (L - 5) + '" y="' + (y2 + 3).toFixed(1) + '" font-size="9" text-anchor="end" fill="#888">' + Math.round(v2) + '</text>';
+    }
     var lines = "", legend2 = "";
     leaders.forEach(function (c, ci) {
       var pts = [];
       chron.forEach(function (r, i) {
         var v = byRun[r.run_no][c.clinic_id];
-        if (typeof v === "number") pts.push([px(i), py(v, 50)]);
+        if (typeof v === "number") pts.push([px(i), py(v, lmax)]);
       });
       if (!pts.length) return;
       if (pts.length > 1) {
@@ -152,7 +166,7 @@
       '<p class="cap">직전 회차 상위 5곳의 (50×N)건 중 언급 건수. 2회차부터 선으로 이어집니다.</p>' +
       '<div class="si-legend">' + legend2 + '</div>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="상위 치과 언급 건수 주간 선 그래프">' +
-      grid + lines + xlab + '</svg></div>';
+      grid2 + lines + xlab + '</svg></div>';
     return barChart + lineChart;
   }
 
@@ -201,7 +215,7 @@
     var counts = {};
     rows.forEach(function (r) { counts[r.question_group] = (counts[r.question_group] || 0) + 1; });
     var nums = Object.keys(byNo).sort(function (a, b) { return (+a) - (+b); });
-    $("[data-si-qfilter]").innerHTML = '<button type="button" class="on" data-g="">전체 ' + nums.length + '문항</button>' +
+    $("#si-qfilter").innerHTML = '<button type="button" class="on" data-g="">전체 ' + nums.length + '문항</button>' +
       groups.filter(function (g) { return counts[g]; }).map(function (g) {
         return '<button type="button" data-g="' + g + '">' + esc(GROUPS[g]) + ' ' + (counts[g] || 0) + '</button>';
       }).join("") +
@@ -235,9 +249,9 @@
         el.hidden = !(okg && okv);
       });
     }
-    $all("[data-si-qfilter] button").forEach(function (b) {
+    $all("#si-qfilter button").forEach(function (b) {
       b.onclick = function () {
-        $all("[data-si-qfilter] button").forEach(function (x) { x.classList.remove("on"); });
+        $all("#si-qfilter button").forEach(function (x) { x.classList.remove("on"); });
         b.classList.add("on"); g = b.getAttribute("data-g") || ""; apply();
       };
     });
@@ -259,7 +273,7 @@
       $("[data-si-trend]").innerHTML = '<div class="si-empty"><b>주간 추이는 1회차 측정 뒤 시작됩니다</b><p>측정이 쌓이면 모델별 건수와 상위 치과 추이를 이 자리에 그립니다.</p></div>';
       renderTable({ models: data.models || [], clinics: [], latest: null });
       $("[data-si-qlist]").innerHTML = '<div class="si-empty"><b>문항별 답변은 측정 뒤 공개됩니다</b><p>문항 #1~#50의 답변과 언급된 치과가 이 자리에 표시됩니다.</p></div>';
-      $("[data-si-qfilter]").innerHTML = "";
+      $("#si-qfilter").innerHTML = "";
       $("[data-si-answers-note]").textContent = "";
       return;
     }
@@ -277,7 +291,7 @@
       '<div class="si-card"><b>' + (top ? top.total_count : 0) + '</b><span>최다 언급 건수</span><small>' +
       (top ? esc(top.clinic_name) + ' · ' + (l.question_count * N) + '건 중' : '언급된 치과 없음') + '</small></div>';
     $("[data-si-latest]").innerHTML = "제" + l.run_no + "회 · " + esc(String(l.measured_at || "").slice(0, 10)) +
-      " · " + (l.question_count * N) + "건 중 몇 건이 나왔는지 셉니다.";
+      " · " + (l.question_count * N) + "건 기준으로 셉니다.";
     $("[data-si-models]").innerHTML = (data.models || []).filter(function (m) { return m.is_active; }).map(function (m) {
       return '<span>' + esc(shortModel(m)) + ' <b>' + esc(m.model_id) + '</b> · 웹 검색 ' + (m.use_web_search ? "켬" : "끔") + '</span>';
     }).join("");
