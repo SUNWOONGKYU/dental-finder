@@ -140,6 +140,7 @@
     var DAY_LABEL = { week: "평일(월~금)", sat: "토요일", sun: "일요일", weekend: "주말(토·일)" };
     var WD = ["일", "월", "화", "수", "목", "금", "토"];
     var amMode = false;          // ‘3시’를 오전으로 볼지 (칩에서 전환)
+    var qDay = "", qClose = 0;   // 검색어가 정한 요일·마감(검색어를 지우면 되돌린다)
 
     function hhmm(m) { return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
     function kst() {                          // 기기 시간대와 무관하게 한국 시간으로 계산
@@ -220,7 +221,9 @@
       closeEl.innerHTML = html;
       closeEl.disabled = !table;
       if (!table) {
-        closeEl.innerHTML = '<option value="">일요일 시간은 공개자료에 없음</option>';
+        closeEl.innerHTML = day === "sun"
+          ? '<option value="">일요일 시간은 공개자료에 없음</option>'
+          : '<option value="">요일을 먼저 고르세요</option>';
       } else if (keep && /^\d+$/.test(keep)) {
         closeEl.value = keep;
       }
@@ -300,10 +303,17 @@
         var d = kst(), wd = d.getDay(), mins = d.getHours() * 60 + d.getMinutes();
         nowInfo = { wd: wd, mins: mins };
       }
+      /* 검색어가 정한 요일·마감은 검색어를 지우면 같이 풀린다(사용자가 직접 고른 값은 유지). */
+      if (!parsed.day && !parsed.mins && !parsed.now && !parsed.weekend) {
+        if (dayEl && qDay && dayEl.value === qDay) dayEl.value = "";
+        if (closeEl && qClose && closeEl.value === String(qClose / 60)) closeEl.value = "";
+        qDay = ""; qClose = 0;
+      }
       var day = parsed.weekend ? "weekend" : (parsed.day || (dayEl ? dayEl.value : ""));
       if (nowInfo) day = nowInfo.wd === 0 ? "sun" : (nowInfo.wd === 6 ? "sat" : "week");
       var selClose = (closeEl && !closeEl.disabled && closeEl.value) ? (parseInt(closeEl.value, 10) || 0) * 60 : 0;
       var close = parsed.mins || selClose;
+      if (parsed.day || parsed.mins) { qDay = day; qClose = close; }
 
       if (dayEl && day && day !== "weekend" && dayEl.value !== day && (parsed.day || parsed.now)) dayEl.value = day;
       if (closeEl) {
@@ -314,7 +324,7 @@
       var need = ["parking", "evening", "saturday", "sunday", "spec", "ct"].filter(function (n) {
         return form.elements[n] && form.elements[n].checked;
       });
-      var shownTotal = 0;
+      var shownTotal = 0, sundayOnly = false;
       cards.forEach(function (card) {
         var ok = true, r = null;
         if (gu && card.dataset.gu !== gu) ok = false;
@@ -344,6 +354,7 @@
         if (ok && nowInfo) {
           if (nowInfo.wd === 0) {
             ok = card._sun;                       // 일요일은 진료 여부만 (시간 없음)
+            sundayOnly = true;
           } else {
             r = card._d[nowInfo.wd - 1];
             ok = !!r && r.o <= nowInfo.mins && nowInfo.mins < r.c &&
@@ -399,7 +410,11 @@
       /* 결과 요약 한 줄 — 조건과 전체 건수를 함께 (미확인 제외를 밝힌다) */
       if (summaryEl) {
         var txt = "";
-        if (nowInfo) {
+        if (nowInfo && sundayOnly) {
+          var kd0 = kst();
+          txt = "지금(" + WD[kd0.getDay()] + " " + hhmm(kd0.getHours() * 60 + kd0.getMinutes()) + ") · 일요일 진료가 확인된 치과 "
+              + shownTotal + "곳 (일요일 시간은 공개자료에 없어 영업 여부는 알 수 없습니다)";
+        } else if (nowInfo) {
           var kd = kst();
           txt = "지금(" + WD[kd.getDay()] + " " + hhmm(kd.getHours() * 60 + kd.getMinutes()) + ") 영업 중 " + shownTotal + "곳";
           if (shownTotal) txt += " · 60분 안에 마감하는 곳은 카드에 표시";
