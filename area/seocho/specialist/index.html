@@ -71,14 +71,12 @@ padding:5px 11px;background:#fff;color:var(--brand-2)}
 border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
 .badge-src{font-size:10.5px;font-weight:700;color:#7a5a18;background:#fbf1d8;border:1px solid #eddfb8;
 border-radius:5px;padding:2px 7px}
-.listmore{display:flex;justify-content:center;margin:16px 0 4px}
+.listmore{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
-@media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
-@media(min-width:881px){.menu-btn{display:none}}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
 
 /* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
@@ -117,15 +115,11 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap head-in">
     <a class="brand" href="/" aria-label="덴탈 파인더 홈"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
       <span class="brand-txt"><strong>덴탈 파인더</strong><em>Dental Finder</em></span></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a></nav>
-    <div class="head-actions">
-      <a class="btn btn-ghost btn-sm" href="/compare/">관심 치과 <span class="js-compare-count" data-count="0">0</span></a>
-      <a class="btn btn-primary btn-sm" href="/clinics/">치과 찾기</a>
-    </div>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과<span class="js-compare-count">0</span></a><a href="/method/">수록 기준</a></nav>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu>☰</button>
   </div>
   <div class="mobile-menu" data-menu-panel hidden>
-    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a>
+    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a>
   </div>
 </header>
 <main id="main">
@@ -155,7 +149,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="81도치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 286, 2층 202호 (서초동, 서초프라자)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-05-10" data-booking="0">
   <div class="card-top">
@@ -176,7 +170,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가야치과병원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 177, 4~6층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과 치주과"
+  data-sunday="0" data-treat="치과보철과,치주과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-02" data-booking="0">
   <div class="card-top">
@@ -197,7 +191,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남레옹치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 415, 대동빌딩 4층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과 치과보철과 치주과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2014-05-22" data-booking="1">
   <div class="card-top">
@@ -218,7 +212,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남루덴치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로77길 24, 7층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2006-04-12" data-booking="1">
   <div class="card-top">
@@ -239,7 +233,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남모아치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 543, 4층 (반포동, 국전빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2000-04-28" data-booking="1">
   <div class="card-top">
@@ -260,7 +254,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남삼성치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 287, 석정빌딩 3층 (서초동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과 치주과"
+  data-sunday="0" data-treat="치과보철과,치주과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-09" data-booking="0">
   <div class="card-top">
@@ -281,7 +275,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="고운치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 132, 지하1,1층일부,2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-02-28" data-booking="0">
   <div class="card-top">
@@ -302,7 +296,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="공치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로24길 18, 4층 (서초동, 현대빌딩)"
   data-parking="1" data-parking-n="50"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2007-12-10" data-booking="0">
   <div class="card-top">
@@ -323,7 +317,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="내곡웰치과의원" data-gu="seocho" data-addr="서울특별시 서초구 헌릉로8길 9-8, 402호 (내곡동, 내곡플라자)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2015-03-02" data-booking="1">
   <div class="card-top">
@@ -344,7 +338,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="내인생치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로30길 82, 2층 (서초동, 우서빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-07-26" data-booking="1">
   <div class="card-top">
@@ -365,7 +359,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="더뉴치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 567, 1, 2층 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2020-02-06" data-booking="1">
   <div class="card-top">
@@ -386,7 +380,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="더바른치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 238, 삼호가든쇼핑센타 3층 312호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-05-26" data-booking="1">
   <div class="card-top">
@@ -407,7 +401,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="덴탑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사임당로 178, 이즈타워 3층 302호 (서초동)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2007-06-28" data-booking="1">
   <div class="card-top">
@@ -428,7 +422,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="덴토피아치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로24길 17, 베아따빌딩본관 2층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2000-03-22" data-booking="0">
   <div class="card-top">
@@ -449,7 +443,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="라임프로치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 3-4, 301,309호 (방배동, 방배디오슈페리움1)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-01-21" data-booking="1">
   <div class="card-top">
@@ -470,7 +464,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="랭스치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 589, 3층 301호 302호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과 치주과"
+  data-sunday="0" data-treat="구강악안면외과,치주과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2022-11-07" data-booking="1">
   <div class="card-top">
@@ -491,7 +485,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="르블랑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 519, 도충빌딩 2층 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2023-11-20" data-booking="1">
   <div class="card-top">
@@ -512,7 +506,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="리엔장치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 403, 13층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과 치과교정과"
+  data-sunday="0" data-treat="구강악안면외과,치과교정과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2024-04-23" data-booking="1">
   <div class="card-top">
@@ -533,7 +527,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="맥스구강악안면외과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 407, 5층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2023-06-26" data-booking="1">
   <div class="card-top">
@@ -554,7 +548,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="문치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 13, 방배 마에스트로 지하 101호, 102호호 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강내과"
+  data-sunday="0" data-treat="구강내과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1991-04-26" data-booking="1">
   <div class="card-top">
@@ -575,7 +569,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="미소라움치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 375, 3층 302~307호 (서초동, 서초현대타워아파트)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2010-06-18" data-booking="1">
   <div class="card-top">
@@ -596,7 +590,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="미유치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 439, 유화빌딩 12층(서초동) (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과 치과보철과 치과보존과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2016-03-25" data-booking="1">
   <div class="card-top">
@@ -617,7 +611,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="반포이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 고무래로 32, 반포트라이엄프메딕스빌딩 302호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 치주과"
+  data-sunday="0" data-treat="치과보철과,치주과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="1982-11-23" data-booking="1">
   <div class="card-top">
@@ -638,7 +632,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="방배본치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 114, (재)원불교 유문빌딩 8층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2005-11-07" data-booking="1">
   <div class="card-top">
@@ -659,7 +653,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="방배이튼치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 174, 3층 (방배동, 태창빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-06-30" data-booking="0">
   <div class="card-top">
@@ -680,7 +674,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="봄치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 177, 3동 3층 (잠원동, 반포쇼핑타운)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1981-01-09" data-booking="1">
   <div class="card-top">
@@ -701,7 +695,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="사람사랑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 435, 13층 (서초동, 주류성빌딩)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-09-18" data-booking="1">
   <div class="card-top">
@@ -722,7 +716,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="상아치과교정과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 227, 영춘빌딩 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2023-12-22" data-booking="1">
   <div class="card-top">
@@ -743,7 +737,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="새이치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로21길 3, IWHA(이화빌딩) 5층 (서초동)"
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1994-05-09" data-booking="1">
   <div class="card-top">
@@ -764,7 +758,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서리풀치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 162, 2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-06-17" data-booking="1">
   <div class="card-top">
@@ -785,7 +779,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울로뎀치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 272, 4층 (서초동, 한국아이비에스빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-04-11" data-booking="1">
   <div class="card-top">
@@ -806,7 +800,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울리마치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 396, 강남빌딩 8층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과 치과보철과 치과교정과 치과보존과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과교정과,치과보존과,통합치의학과"
   data-spec="6" data-ct="1"
   data-info="8" data-opened="2011-06-08" data-booking="1">
   <div class="card-top">
@@ -827,7 +821,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울미소그린치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 597, 진미선빌딩 2층 (잠원동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-07-15" data-booking="0">
   <div class="card-top">
@@ -848,7 +842,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울서이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사임당로 158, 리더스원 상가 507,508호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-06-25" data-booking="0">
   <div class="card-top">
@@ -869,7 +863,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울심도치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로8길 25, 507~510호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2026-02-20" data-booking="1">
   <div class="card-top">
@@ -890,7 +884,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울심미치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 465, 교보타워 A동 3층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2004-07-05" data-booking="1">
   <div class="card-top">
@@ -911,7 +905,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울엘치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 165, 2동 2층 (잠원동, 반포쇼핑)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2014-06-02" data-booking="1">
   <div class="card-top">
@@ -932,7 +926,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울연세조이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 12, 102호 (방배동, 현대힐스)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2012-04-13" data-booking="1">
   <div class="card-top">
@@ -953,7 +947,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이수플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 도구로 95, 지하1층~지상4층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-10-05" data-booking="1">
   <div class="card-top">
@@ -974,7 +968,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이엔이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 302, 교대역인앤인오피스 4층 401호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,통합치의학과"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2022-09-16" data-booking="1">
   <div class="card-top">
@@ -995,7 +989,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이웰치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 134, 7층 (방배동, 가나안빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2008-09-19" data-booking="1">
   <div class="card-top">
@@ -1016,7 +1010,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이좋은치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 317, 4층 (서초동, 건원빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강내과 통합치의학과"
+  data-sunday="0" data-treat="구강내과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2010-10-13" data-booking="1">
   <div class="card-top">
@@ -1037,7 +1031,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울탑치과병원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 261-1, 4,5,6,7층 (서초동)"
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과 통합치의학과"
+  data-sunday="0" data-treat="치과보존과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2008-11-04" data-booking="1">
   <div class="card-top">
@@ -1058,7 +1052,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울턱치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로85길 5, 대유빌딩 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2010-04-08" data-booking="0">
   <div class="card-top">
@@ -1079,7 +1073,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서초엘치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 141, 텔콤빌딩 내방 2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2024-03-18" data-booking="1">
   <div class="card-top">
@@ -1100,7 +1094,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서초주니어치과의원" data-gu="seocho" data-addr="서울특별시 서초구 청계산로9길 70, 내곡 SH 플라자 2층 208호 (내곡동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-10-04" data-booking="1">
   <div class="card-top">
@@ -1121,7 +1115,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서초하나로치과의원" data-gu="seocho" data-addr="서울특별시 서초구 양재대로2길 116-19, 2층 204호 (우면동)"
   data-parking="1" data-parking-n="240"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-02-28" data-booking="0">
   <div class="card-top">
@@ -1142,7 +1136,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="센트럴연세치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사평대로 205, 1층 (반포동, 파미에스테이션)"
   data-parking="0" data-parking-n="0"
   data-saturday="0" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2014-11-26" data-booking="0">
   <div class="card-top">
@@ -1163,7 +1157,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="스노우치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 557, 성한빌딩 5층 (잠원동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2014-12-30" data-booking="0">
   <div class="card-top">
@@ -1184,7 +1178,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="신상완치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 68, 2층 (방배동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-11-09" data-booking="0">
   <div class="card-top">
@@ -1205,7 +1199,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아나플치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 130, 4층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-04-22" data-booking="1">
   <div class="card-top">
@@ -1226,7 +1220,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아너스치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로3길 40, 3층 (잠원동, 태남빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2001-12-19" data-booking="0">
   <div class="card-top">
@@ -1247,7 +1241,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아빠의치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 225, 6층 (반포동, 남도빌딩)"
   data-parking="1" data-parking-n="8"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2013-11-04" data-booking="0">
   <div class="card-top">
@@ -1268,7 +1262,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아트부부치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로 38, 3층 (서초동, 와라빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-09-22" data-booking="0">
   <div class="card-top">
@@ -1289,7 +1283,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="양지바른치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 118, 5,6층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2008-04-29" data-booking="1">
   <div class="card-top">
@@ -1310,7 +1304,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="에스앤피치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로56길 22, 성운빌딩 402호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-10-03" data-booking="0">
   <div class="card-top">
@@ -1331,7 +1325,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세더편한치과의원" data-gu="seocho" data-addr="서울특별시 서초구 태봉로 68, 402호 (우면동, 우면프라자)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2013-06-13" data-booking="1">
   <div class="card-top">
@@ -1352,7 +1346,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세보스톤치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로4길 50, 2동 4층 406~408호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-08-12" data-booking="1">
   <div class="card-top">
@@ -1373,7 +1367,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세에이플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 463, 4층 (서초동)"
   data-parking="1" data-parking-n="18"
   data-saturday="0" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2008-09-02" data-booking="1">
   <div class="card-top">
@@ -1394,7 +1388,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세원치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로4길 33-2, 잠원동 스타빌딩 4층 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2019-11-07" data-booking="0">
   <div class="card-top">
@@ -1415,7 +1409,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세정직한치과의원" data-gu="seocho" data-addr="서울특별시 서초구 과천대로 946, 201,202호 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과 통합치의학과"
+  data-sunday="0" data-treat="치과보존과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="1996-08-29" data-booking="1">
   <div class="card-top">
@@ -1436,7 +1430,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세좋은치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배천로 5-3, 4층 (방배동, 도양빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="영상치의학과"
+  data-sunday="0" data-treat="영상치의학과"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2002-01-28" data-booking="0">
   <div class="card-top">
@@ -1457,7 +1451,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세차인호치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로 403, 5층 517,518호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-03-05" data-booking="1">
   <div class="card-top">
@@ -1478,7 +1472,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세키즈앤틴즈치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 227, 5층 (반포동, 진일빌딩)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-05-11" data-booking="1">
   <div class="card-top">
@@ -1499,7 +1493,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세투핸즈치과교정과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로4길 50, 메이플 자이 근린생활시설 1동 3층 301~303호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2025-09-02" data-booking="1">
   <div class="card-top">
@@ -1520,7 +1514,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="예미솔치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 26, 205호 (서초동, 래미안서초유니빌)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과 치과교정과"
+  data-sunday="0" data-treat="치과보철과,치과교정과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2003-11-07" data-booking="1">
   <div class="card-top">
@@ -1541,7 +1535,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="오르세치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로77길 62, 강남역 IPARK 304~306호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2019-12-30" data-booking="0">
   <div class="card-top">
@@ -1562,7 +1556,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="오케이플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 마방로2길 94, 3층 (양재동)"
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-06-02" data-booking="0">
   <div class="card-top">
@@ -1583,7 +1577,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="옥수수치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 483, 3층 (반포동, 청호빌딩)"
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2008-08-04" data-booking="1">
   <div class="card-top">
@@ -1604,7 +1598,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="온마음치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로28길 10, 5층 (서초동, 명신빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2014-08-29" data-booking="1">
   <div class="card-top">
@@ -1625,7 +1619,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="워싱턴치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로77길 15, 대경빌딩 2층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2009-10-26" data-booking="0">
   <div class="card-top">
@@ -1646,7 +1640,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="의료법인명경의료재단꽃마을치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 110, 401호 (서초동, 롯데케슬메디치)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2012-05-01" data-booking="0">
   <div class="card-top">
@@ -1667,7 +1661,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이가편한방배치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 81, 유경빌딩 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="1" data-treat="치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2005-01-05" data-booking="1">
   <div class="card-top">
@@ -1688,7 +1682,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이수연세바로치과교정과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 118, 방배동예다인프라자빌딩 401,402,403호 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-09-14" data-booking="1">
   <div class="card-top">
@@ -1709,7 +1703,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이수치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 6, 미송타워 5층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-09-29" data-booking="1">
   <div class="card-top">
@@ -1730,7 +1724,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이을치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서래로 49, 4층 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="소아치과 치주과"
+  data-sunday="0" data-treat="소아치과,치주과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2019-01-24" data-booking="1">
   <div class="card-top">
@@ -1751,7 +1745,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="일리노이치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 나루터로4길 61, 305호 (잠원동, 뉴타운빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2002-04-25" data-booking="0">
   <div class="card-top">
@@ -1772,7 +1766,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="정으로가는치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 316, 402호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2013-08-22" data-booking="0">
   <div class="card-top">
@@ -1793,7 +1787,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="제트구강악안면외과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로78길 26, 5층 (서초동, 강남선인빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-05-15" data-booking="0">
   <div class="card-top">
@@ -1814,7 +1808,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="크림치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 411, 지하1층 B1,2호 (서초동, GT TOWER)"
   data-parking="1" data-parking-n="30"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 치주과"
+  data-sunday="0" data-treat="치과보철과,치주과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2017-03-02" data-booking="1">
   <div class="card-top">
@@ -1835,7 +1829,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="페리오치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로4길 50, 메이플 자이 근린생활시설 1동 5층 503~504호 (잠원동)"
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2014-08-14" data-booking="1">
   <div class="card-top">
@@ -1856,7 +1850,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="하늘사랑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사임당로 171, 3층 (서초동, EWR빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강내과"
+  data-sunday="0" data-treat="구강내과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2012-06-13" data-booking="1">
   <div class="card-top">
@@ -1877,7 +1871,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="화이트드림치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로77길 17, BLOCK77 5층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과 치주과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,치주과,통합치의학과"
   data-spec="5" data-ct="1"
   data-info="8" data-opened="2014-08-28" data-booking="1">
   <div class="card-top">
@@ -1898,7 +1892,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="황순정구강악안면외과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 349, 우남빌딩 2, 3층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2019-05-15" data-booking="1">
   <div class="card-top">
@@ -1919,7 +1913,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강남애프터치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 441, 서산빌딩 11층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,통합치의학과"
   data-spec="6" data-ct="1"
   data-info="7" data-opened="2019-10-30" data-booking="1">
   <div class="card-top">
@@ -1940,7 +1934,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김훈바른이치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 310, 소망빌딩 2층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="1999-10-05" data-booking="1">
   <div class="card-top">
@@ -1961,7 +1955,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="남부치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동산로 60, 화성빌딩 1호 (양재동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="1992-04-16" data-booking="1">
   <div class="card-top">
@@ -1982,7 +1976,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="마이스터치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로36길 9, 에코빌 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과 치주과"
+  data-sunday="0" data-treat="치과보철과,치주과"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="1991-06-06" data-booking="1">
   <div class="card-top">
@@ -2003,7 +1997,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="바른이앤유치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 3-4, 305호 (방배동, 방배디오슈페리움Ⅰ)"
   data-parking="1" data-parking-n="30"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2026-03-03" data-booking="0">
   <div class="card-top">
@@ -2045,7 +2039,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울더키즈치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 211, sm빌딩 2층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2020-03-10" data-booking="0">
   <div class="card-top">
@@ -2066,7 +2060,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울본치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로3길 40, 302호 (잠원동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2007-04-05" data-booking="0">
   <div class="card-top">
@@ -2108,7 +2102,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울하이엔드치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로 24, 반포자이플라자 5층 512호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2020-11-05" data-booking="1">
   <div class="card-top">
@@ -2129,7 +2123,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="어울림치과의원" data-gu="seocho" data-addr="서울특별시 서초구 효령로74길 4, 5층 (서초동, 우담빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보존과"
+  data-sunday="0" data-treat="치과보존과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="1998-06-09" data-booking="1">
   <div class="card-top">
@@ -2150,7 +2144,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세푸르다치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 44, 402호 (방배동, 은혜빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2011-03-07" data-booking="1">
   <div class="card-top">
@@ -2192,7 +2186,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="젊어지는치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 405, 통영빌딩 5, 9, 12층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과 치과보철과 치과보존과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과,통합치의학과"
   data-spec="10" data-ct="1"
   data-info="7" data-opened="2011-12-30" data-booking="1">
   <div class="card-top">
@@ -2213,7 +2207,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="최앤최치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 69, 407,408호 (서초동, 르네상스오피스텔)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="1991-10-12" data-booking="1">
   <div class="card-top">
@@ -2234,7 +2228,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="포니치과의원" data-gu="seocho" data-addr="서울특별시 서초구 헌릉로 12, 현대기아자동차빌딩 B1층 (양재동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2026-02-25" data-booking="0">
   <div class="card-top">
@@ -2255,7 +2249,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="광덕안정치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 130, 3층 (방배동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="2" data-ct="1"
   data-info="6" data-opened="2021-01-14" data-booking="0">
   <div class="card-top">
@@ -2297,7 +2291,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김앤박치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로 24, 516호 (반포동, 반포자이프라자상가)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2002-10-24" data-booking="0">
   <div class="card-top">
@@ -2318,7 +2312,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김지연소아치과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로 24, 반포자이플라자 5층 507호 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과"
   data-spec="1" data-ct="0"
   data-info="6" data-opened="2019-03-28" data-booking="1">
   <div class="card-top">
@@ -2360,7 +2354,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울고운이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 고무래로 22, 쌍동빌딩 서관, 3층 일부 (반포동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보존과 통합치의학과"
+  data-sunday="0" data-treat="치과보존과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="6" data-opened="2020-02-24" data-booking="0">
   <div class="card-top">
@@ -2402,7 +2396,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="센트럴치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사평대로56길 7, 2층 (서초동, 서초한일유앤아이주상복합)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2004-04-07" data-booking="0">
   <div class="card-top">
@@ -2423,7 +2417,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아이들치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 245, 강남빌딩 2층 (반포동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과"
   data-spec="2" data-ct="0"
   data-info="6" data-opened="2001-06-14" data-booking="0">
   <div class="card-top">
@@ -2465,7 +2459,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="유디치과병원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 309, 코리아비지니스센타 3층 (서초동)"
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2021-08-31" data-booking="0">
   <div class="card-top">
@@ -2486,7 +2480,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="윤동주치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로10길 21, (양재동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="0"
   data-info="6" data-opened="1998-02-24" data-booking="0">
   <div class="card-top">
@@ -2507,7 +2501,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이롬치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로 125, 로이어즈타워 5층 501, 502, 503, 509호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2007-02-12" data-booking="0">
   <div class="card-top">
@@ -2528,7 +2522,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="체리스마일치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 421, 4층 (서초동, 삼영빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2016-01-02" data-booking="1">
   <div class="card-top">
@@ -2549,7 +2543,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="하루플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 411, 7~10층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과"
   data-spec="8" data-ct="1"
   data-info="6" data-opened="2023-04-27" data-booking="0">
   <div class="card-top">
@@ -2570,7 +2564,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울큰사랑치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로38길 12, 4층 (서초동, 마제스타시티,힐스테이트서리풀)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="1"
   data-info="5" data-opened="2017-09-20" data-booking="0">
   <div class="card-top">
@@ -2591,7 +2585,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="고르다치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로69길 10, 8,9층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="1" data-treat="구강악안면외과 치과보철과 치주과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과"
   data-spec="4" data-ct="1"
   data-info="4" data-opened="2016-07-06" data-booking="0">
   <div class="card-top">
@@ -2612,7 +2606,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="뉴엔치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 405, 통영빌딩 3층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과 치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,치과교정과,통합치의학과"
   data-spec="5" data-ct="1"
   data-info="4" data-opened="2023-03-23" data-booking="0">
   <div class="card-top">
@@ -2654,7 +2648,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="루센트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 사평대로 368, 중앙화촌빌딩 3, 4층일부층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과 치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,치과교정과,통합치의학과"
   data-spec="7" data-ct="1"
   data-info="4" data-opened="2002-12-24" data-booking="0">
   <div class="card-top">
@@ -2717,7 +2711,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아인스치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 399, 3층 (서초동, 몬테소리빌딩)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,통합치의학과"
   data-spec="3" data-ct="1"
   data-info="4" data-opened="2008-02-26" data-booking="0">
   <div class="card-top">
@@ -2759,7 +2753,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="좋은얼굴삼풍치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초중앙로24길 27, G5센트럴프라자 223,224,225호 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="4" data-opened="1990-01-10" data-booking="0">
   <div class="card-top">
@@ -2780,7 +2774,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세굿데이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 206, 5,6층일부호 (양재동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="치과보철과 치과교정과 치주과 치과보존과"
+  data-sunday="0" data-treat="치과보철과,치과교정과,치주과,치과보존과"
   data-spec="7" data-ct="1"
   data-info="3" data-opened="2009-04-01" data-booking="0">
   <div class="card-top">
@@ -2885,7 +2879,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아테(ATE)치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 363, 363강남타워 2층 (서초동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
-  data-sunday="0" data-treat="치과보철과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="1" data-opened="2026-11-05" data-booking="0">
   <div class="card-top">
@@ -2942,7 +2936,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
-      <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
+      <a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a>
       <a href="/method/">수록 기준·출처</a><a href="/correct/">정보 정정</a><a href="/about/">운영 주체</a>
     </div>
     <div><h3>원칙</h3>
@@ -2953,13 +2947,13 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 13:32</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 14:23</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
   <a href="/" data-tab="home">홈</a>
   <a href="/clinics/" data-tab="clinics">치과 찾기</a>
-  <a href="/treatments/" data-tab="treatments">진료 정보</a>
+  <a href="/treatments/" data-tab="treatments">진료 가이드</a>
   <a href="/qna/" data-tab="qna">Q&amp;A</a>
   <a href="/compare/" data-tab="compare">관심 치과</a>
 </nav>

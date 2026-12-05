@@ -74,7 +74,7 @@
 - 거여역 인근 10곳: https://dentalfinder.onemacs.com/station/geoyeo/
 - 고속터미널역 인근 10곳: https://dentalfinder.onemacs.com/station/express-terminal/
 
-### 진료 정보
+### 진료 가이드
 - 임플란트: https://dentalfinder.onemacs.com/treatments/implant/
 - 치아교정: https://dentalfinder.onemacs.com/treatments/orthodontics/
 - 충치치료: https://dentalfinder.onemacs.com/treatments/caries/

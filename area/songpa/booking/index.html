@@ -71,14 +71,12 @@ padding:5px 11px;background:#fff;color:var(--brand-2)}
 border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
 .badge-src{font-size:10.5px;font-weight:700;color:#7a5a18;background:#fbf1d8;border:1px solid #eddfb8;
 border-radius:5px;padding:2px 7px}
-.listmore{display:flex;justify-content:center;margin:16px 0 4px}
+.listmore{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
-@media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
-@media(min-width:881px){.menu-btn{display:none}}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
 
 /* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
@@ -117,15 +115,11 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap head-in">
     <a class="brand" href="/" aria-label="덴탈 파인더 홈"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
       <span class="brand-txt"><strong>덴탈 파인더</strong><em>Dental Finder</em></span></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a></nav>
-    <div class="head-actions">
-      <a class="btn btn-ghost btn-sm" href="/compare/">관심 치과 <span class="js-compare-count" data-count="0">0</span></a>
-      <a class="btn btn-primary btn-sm" href="/clinics/">치과 찾기</a>
-    </div>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과<span class="js-compare-count">0</span></a><a href="/method/">수록 기준</a></nav>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu>☰</button>
   </div>
   <div class="mobile-menu" data-menu-panel hidden>
-    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a>
+    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a>
   </div>
 </header>
 <main id="main">
@@ -155,7 +149,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="288치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 288, 일신 2층 (가락동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-08-25" data-booking="1">
   <div class="card-top">
@@ -197,7 +191,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="굿플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시]"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 치주과"
+  data-sunday="0" data-treat="치과보철과,치주과"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2018-11-21" data-booking="1">
   <div class="card-top">
@@ -218,7 +212,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가락연세치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 278, 2층 (가락동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2000-06-02" data-booking="1">
   <div class="card-top">
@@ -239,7 +233,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가락우리치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로27길 28, 동원빌딩 (문정동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2022-10-05" data-booking="1">
   <div class="card-top">
@@ -260,7 +254,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가브리엘치과의원" data-gu="songpa" data-addr="서울특별시 송파구 양재대로 1158, 3층 (오금동, 에스아이팰리스 송파 올림픽공원)"
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="1992-12-11" data-booking="1">
   <div class="card-top">
@@ -281,7 +275,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가인치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 240, (잠실동, 롯데월드)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2016-03-17" data-booking="1">
   <div class="card-top">
@@ -302,7 +296,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="그린치과의원" data-gu="songpa" data-addr="서울특별시 송파구 마천로 39, 5층 (방이동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2005-06-27" data-booking="1">
   <div class="card-top">
@@ -323,7 +317,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가락서울치과의원" data-gu="songpa" data-addr="서울특별시 송파구 중대로9길 35, 3층 (가락동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2023-03-07" data-booking="1">
   <div class="card-top">
@@ -344,7 +338,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가인월드타워치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 300, 롯데월드타워앤드롯데월드몰 11층 (신천동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2020-05-12" data-booking="1">
   <div class="card-top">
@@ -386,7 +380,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="거여연세치과의원" data-gu="songpa" data-addr="서울특별시 송파구 오금로 506, 4층 (거여동, 일동빌딩)"
   data-parking="1" data-parking-n="2"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1997-06-09" data-booking="1">
   <div class="card-top">
@@ -407,7 +401,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="고려치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 106, 8층 (잠실동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1992-10-07" data-booking="1">
   <div class="card-top">
@@ -443,7 +437,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
-      <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
+      <a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a>
       <a href="/method/">수록 기준·출처</a><a href="/correct/">정보 정정</a><a href="/about/">운영 주체</a>
     </div>
     <div><h3>원칙</h3>
@@ -454,13 +448,13 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 13:32</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 14:23</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
   <a href="/" data-tab="home">홈</a>
   <a href="/clinics/" data-tab="clinics">치과 찾기</a>
-  <a href="/treatments/" data-tab="treatments">진료 정보</a>
+  <a href="/treatments/" data-tab="treatments">진료 가이드</a>
   <a href="/qna/" data-tab="qna">Q&amp;A</a>
   <a href="/compare/" data-tab="compare">관심 치과</a>
 </nav>

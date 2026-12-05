@@ -71,14 +71,12 @@ padding:5px 11px;background:#fff;color:var(--brand-2)}
 border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
 .badge-src{font-size:10.5px;font-weight:700;color:#7a5a18;background:#fbf1d8;border:1px solid #eddfb8;
 border-radius:5px;padding:2px 7px}
-.listmore{display:flex;justify-content:center;margin:16px 0 4px}
+.listmore{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
-@media(max-width:880px){.site-head .nav{display:none}.head-actions .btn-ghost{display:none}}
-@media(min-width:881px){.menu-btn{display:none}}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
 
 /* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
@@ -117,15 +115,11 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap head-in">
     <a class="brand" href="/" aria-label="덴탈 파인더 홈"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
       <span class="brand-txt"><strong>덴탈 파인더</strong><em>Dental Finder</em></span></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a></nav>
-    <div class="head-actions">
-      <a class="btn btn-ghost btn-sm" href="/compare/">관심 치과 <span class="js-compare-count" data-count="0">0</span></a>
-      <a class="btn btn-primary btn-sm" href="/clinics/">치과 찾기</a>
-    </div>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과<span class="js-compare-count">0</span></a><a href="/method/">수록 기준</a></nav>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu>☰</button>
   </div>
   <div class="mobile-menu" data-menu-panel hidden>
-    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a>
+    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/method/">수록 기준</a>
   </div>
 </header>
 <main id="main">
@@ -155,7 +149,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="123치과교정과치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 300, 4층 (신천동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-07-01" data-booking="0">
   <div class="card-top">
@@ -176,7 +170,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="288치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 288, 일신 2층 (가락동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-08-25" data-booking="1">
   <div class="card-top">
@@ -218,7 +212,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="굿플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시]"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 치주과"
+  data-sunday="0" data-treat="치과보철과,치주과"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2018-11-21" data-booking="1">
   <div class="card-top">
@@ -239,7 +233,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="단단치과의원" data-gu="songpa" data-addr="서울특별시 송파구 양산로 40, 드림빌딩 3층 (거여동)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2020-07-08" data-booking="0">
   <div class="card-top">
@@ -260,7 +254,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="미래로치과의원" data-gu="songpa" data-addr="서울특별시 송파구 위례서로 248, 세계로병원 2층 202~203호 (거여동)"
   data-parking="1" data-parking-n="40"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-05-21" data-booking="0">
   <div class="card-top">
@@ -281,7 +275,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울0.1치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 488, 호련빌딩 2~6층 (방이동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 치과보존과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,치과보존과,통합치의학과"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2023-10-04" data-booking="0">
   <div class="card-top">
@@ -302,7 +296,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울메디치치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 240, (잠실동, 롯데호텔 6층)"
   data-parking="1" data-parking-n="30"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2007-12-10" data-booking="0">
   <div class="card-top">
@@ -323,7 +317,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울수치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 342, 9층 (방이동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2007-04-27" data-booking="0">
   <div class="card-top">
@@ -344,7 +338,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울용한치과의원" data-gu="songpa" data-addr="서울특별시 송파구 오금로 543, (거여동)"
   data-parking="1" data-parking-n="31"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2022-05-26" data-booking="0">
   <div class="card-top">
@@ -365,7 +359,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="석촌호수치과의원" data-gu="songpa" data-addr="서울특별시 송파구 삼학사로 100, 그랜드 빌딩 5층 501호 (석촌동)"
   data-parking="1" data-parking-n="16"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2025-01-21" data-booking="0">
   <div class="card-top">
@@ -386,7 +380,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세플라워치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로20길 4, 203호 (문정동)"
   data-parking="0" data-parking-n="0"
   data-saturday="0" data-evening="1"
-  data-sunday="1" data-treat="치과교정과"
+  data-sunday="0" data-treat="치과교정과"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2007-07-10" data-booking="0">
   <div class="card-top">
@@ -407,7 +401,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="2080치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 365, 지하1층 105호 (석촌동, 태문빌딩)"
   data-parking="1" data-parking-n="8"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2000-04-22" data-booking="0">
   <div class="card-top">
@@ -428,7 +422,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가락연세치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 278, 2층 (가락동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2000-06-02" data-booking="1">
   <div class="card-top">
@@ -449,7 +443,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="가인치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 240, (잠실동, 롯데월드)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2016-03-17" data-booking="1">
   <div class="card-top">
@@ -470,7 +464,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="강.임.강.정서울치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 119, 5층 523, 524호 (잠실동, 파인애플상가)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2002-06-17" data-booking="0">
   <div class="card-top">
@@ -491,7 +485,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="닥터설치과의원" data-gu="songpa" data-addr="서울특별시 송파구 석촌호수로 160, 수연빌딩 6층 (삼전동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2024-05-17" data-booking="0">
   <div class="card-top">
@@ -512,7 +506,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울S(에스)치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 119, 잠실파인애플상가 4층 23~24호 (잠실동)"
   data-parking="1" data-parking-n="230"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과교정과 소아치과"
+  data-sunday="0" data-treat="치과교정과,소아치과"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="2019-05-28" data-booking="0">
   <div class="card-top">
@@ -533,7 +527,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울삼성치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로35다길 42, 201호 (신천동, 한국루터회관)"
   data-parking="1" data-parking-n="100"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과"
+  data-sunday="0" data-treat="치과보철과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2010-09-13" data-booking="0">
   <div class="card-top">
@@ -554,7 +548,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="스마일독일치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 437, 덕일빌딩 6층 (석촌동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2007-03-26" data-booking="0">
   <div class="card-top">
@@ -575,7 +569,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 119, 3층 06,07호 (잠실동, 파인애플상가)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치주과"
+  data-sunday="0" data-treat="치주과"
   data-spec="1" data-ct="0"
   data-info="7" data-opened="2009-01-16" data-booking="0">
   <div class="card-top">
@@ -596,7 +590,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이튼치과의원" data-gu="songpa" data-addr="서울특별시 송파구 가락로 120, (석촌동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2001-06-30" data-booking="0">
   <div class="card-top">
@@ -659,7 +653,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="거여서울치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 55, 2층 (거여동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="치과보철과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="6" data-opened="1996-05-23" data-booking="0">
   <div class="card-top">
@@ -680,7 +674,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="거여연세치과의원" data-gu="songpa" data-addr="서울특별시 송파구 오금로 506, 4층 (거여동, 일동빌딩)"
   data-parking="1" data-parking-n="2"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1997-06-09" data-booking="1">
   <div class="card-top">
@@ -701,7 +695,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="대장장이하마새치과의원" data-gu="songpa" data-addr="서울특별시 송파구 동남로 209, 3층 (가락동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2015-05-06" data-booking="0">
   <div class="card-top">
@@ -722,7 +716,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="더튼튼플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 마천로41길 1, 3층 (마천동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="통합치의학과"
+  data-sunday="0" data-treat="통합치의학과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2022-03-03" data-booking="0">
   <div class="card-top">
@@ -743,7 +737,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="사람사랑치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 98, 8층 (잠실동, 성진빌딩)"
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="구강악안면외과"
+  data-sunday="0" data-treat="구강악안면외과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2015-07-08" data-booking="0">
   <div class="card-top">
@@ -764,7 +758,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="사랑플러스치과의원" data-gu="songpa" data-addr="서울특별시 송파구 마천로 240, (마천동, 5층)"
   data-parking="1" data-parking-n="2"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1989-04-27" data-booking="0">
   <div class="card-top">
@@ -785,7 +779,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울송파쥬니어치과의원" data-gu="songpa" data-addr="서울특별시 송파구 가락로12길 4, (석촌동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat="소아치과"
+  data-sunday="0" data-treat="소아치과"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2010-05-10" data-booking="0">
   <div class="card-top">
@@ -806,7 +800,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울이오스치과교정과치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로35다길 42, 2층 (신천동, 한국루터회관)"
   data-parking="1" data-parking-n="100"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2015-09-11" data-booking="0">
   <div class="card-top">
@@ -827,7 +821,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="신세계치과의원" data-gu="songpa" data-addr="서울특별시 송파구 새말로8길 27, 봉의빌딩 4층 (문정동)"
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2018-12-26" data-booking="0">
   <div class="card-top">
@@ -869,7 +863,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="유영선치과의원" data-gu="songpa" data-addr="서울특별시 송파구 동남로 189-189, 410호 (가락동, 쌍용프라자상가)"
   data-parking="1" data-parking-n="45"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="0"
   data-info="6" data-opened="1997-11-07" data-booking="0">
   <div class="card-top">
@@ -890,7 +884,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="유펜바른치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 119, 잠실파인애플상가 3층 A-11,12호 (잠실동)"
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2020-09-15" data-booking="0">
   <div class="card-top">
@@ -911,7 +905,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="닥터스마일치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로28길 27, (가락동)"
   data-parking="1" data-parking-n="100"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2009-08-12" data-booking="0">
   <div class="card-top">
@@ -932,7 +926,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="바른사람치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 329, 잠실르엘근린생활시설 4층 427,428호 (신천동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2026-03-24" data-booking="0">
   <div class="card-top">
@@ -953,7 +947,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울W(더블유)치과의원" data-gu="songpa" data-addr="서울특별시 송파구 석촌호수로 118, 6층 (잠실동)"
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2008-04-01" data-booking="0">
   <div class="card-top">
@@ -974,7 +968,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울더편한치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 204, 에스엔씨빌딩 3층 (삼전동)"
   data-parking="1" data-parking-n="8"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2024-04-11" data-booking="0">
   <div class="card-top">
@@ -995,7 +989,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울하늘치과의원" data-gu="songpa" data-addr="서울특별시 송파구 삼전로 102, 2층 (삼전동)"
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2007-06-11" data-booking="0">
   <div class="card-top">
@@ -1037,7 +1031,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="아이디문정치과의원" data-gu="songpa" data-addr="서울특별시 송파구 법원로 114, A동동 2층 207, 208호 (문정동, 엠스테이트)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2017-07-19" data-booking="0">
   <div class="card-top">
@@ -1058,7 +1052,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세웰빙치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 358, 4층 (석촌동)"
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="0"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2004-02-25" data-booking="0">
   <div class="card-top">
@@ -1079,7 +1073,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="정경철치과의원" data-gu="songpa" data-addr="서울특별시 송파구 오금로 497, 2층 (거여동)"
   data-parking="1" data-parking-n="5"
   data-saturday="0" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="5" data-opened="1995-01-18" data-booking="0">
   <div class="card-top">
@@ -1100,7 +1094,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="김동열치과의원" data-gu="songpa" data-addr="서울특별시 송파구 삼학사로 80, (석촌동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="0"
   data-info="4" data-opened="1989-04-26" data-booking="0">
   <div class="card-top">
@@ -1184,7 +1178,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="라인드치과교정과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 293-19, 3층 308~309,318~320호 (신천동, 현대타워아파트)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="4" data-opened="2025-09-04" data-booking="0">
   <div class="card-top">
@@ -1268,7 +1262,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울권치과의원" data-gu="songpa" data-addr="서울특별시 송파구 오금로 420, 유니팜코리아 3층 (가락동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과 치과보존과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,치과보존과,통합치의학과"
   data-spec="3" data-ct="1"
   data-info="4" data-opened="2019-03-05" data-booking="0">
   <div class="card-top">
@@ -1310,7 +1304,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울바른경치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 373, 2층 201호 (석촌동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과보철과 통합치의학과"
+  data-sunday="0" data-treat="치과보철과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="4" data-opened="2024-08-06" data-booking="0">
   <div class="card-top">
@@ -1331,7 +1325,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울봄플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 마천로 61, 덕산빌딩 2층 (오금동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치주과 통합치의학과"
+  data-sunday="0" data-treat="치주과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="4" data-opened="2022-05-24" data-booking="0">
   <div class="card-top">
@@ -1436,7 +1430,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울오브치과병원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 196, 4층~5층 (삼전동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과 치과보철과 치과보존과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과,통합치의학과"
   data-spec="11" data-ct="1"
   data-info="4" data-opened="2024-09-30" data-booking="0">
   <div class="card-top">
@@ -1478,7 +1472,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울천사치과의원" data-gu="songpa" data-addr="서울특별시 송파구 마천로41길 15, 2층 (마천동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="1" data-treat=""
+  data-sunday="0" data-treat=""
   data-spec="0" data-ct="1"
   data-info="4" data-opened="2020-02-14" data-booking="0">
   <div class="card-top">
@@ -1541,7 +1535,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="서울테이구강악안면외과 치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 336, 대우유토피아오피스텔 302,303,304호 (방이동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="4" data-opened="2025-10-13" data-booking="0">
   <div class="card-top">
@@ -1625,7 +1619,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="연세건호치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 102, 서일빌딩 4,5층 (잠실동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과 치과보철과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,치과보철과,통합치의학과"
   data-spec="3" data-ct="1"
   data-info="4" data-opened="2025-09-29" data-booking="0">
   <div class="card-top">
@@ -1772,7 +1766,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="이아소치과의원" data-gu="songpa" data-addr="서울특별시 송파구 위례서로 234, 2층 213~216호 (거여동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="치과교정과 통합치의학과"
+  data-sunday="0" data-treat="치과교정과,통합치의학과"
   data-spec="3" data-ct="1"
   data-info="4" data-opened="2023-12-04" data-booking="0">
   <div class="card-top">
@@ -1877,7 +1871,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="치과, 더 젠틀 치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 167, A동 2층 208, 209, 210호 (문정동, 문정역테라타워)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과 구강내과"
+  data-sunday="0" data-treat="구강악안면외과,구강내과"
   data-spec="2" data-ct="1"
   data-info="4" data-opened="2017-03-23" data-booking="0">
   <div class="card-top">
@@ -1940,7 +1934,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="한걸음더치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 198, 2층 201호 (삼전동)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="4" data-opened="2022-02-25" data-booking="0">
   <div class="card-top">
@@ -2213,7 +2207,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <article class="clinic-card" data-name="스타티스치과의원" data-gu="songpa" data-addr="서울특별시 송파구 올림픽로 119, 5층 27호 (잠실동, 파인애플상가)"
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
-  data-sunday="0" data-treat="구강악안면외과 통합치의학과"
+  data-sunday="0" data-treat="구강악안면외과,통합치의학과"
   data-spec="2" data-ct="1"
   data-info="3" data-opened="2010-06-11" data-booking="0">
   <div class="card-top">
@@ -2837,7 +2831,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
-      <a href="/treatments/">진료 정보</a><a href="/qna/">질문과 답</a>
+      <a href="/treatments/">진료 가이드</a><a href="/qna/">질문과 답</a>
       <a href="/method/">수록 기준·출처</a><a href="/correct/">정보 정정</a><a href="/about/">운영 주체</a>
     </div>
     <div><h3>원칙</h3>
@@ -2848,13 +2842,13 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 13:32</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~04</span> · 빌드 <span class="nb">2026-12-05</span> 14:23</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
   <a href="/" data-tab="home">홈</a>
   <a href="/clinics/" data-tab="clinics">치과 찾기</a>
-  <a href="/treatments/" data-tab="treatments">진료 정보</a>
+  <a href="/treatments/" data-tab="treatments">진료 가이드</a>
   <a href="/qna/" data-tab="qna">Q&amp;A</a>
   <a href="/compare/" data-tab="compare">관심 치과</a>
 </nav>

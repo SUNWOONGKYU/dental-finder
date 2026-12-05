@@ -38,6 +38,8 @@
 }
 
 * { box-sizing: border-box; }
+/* hidden 속성은 어떤 display 규칙보다 우선한다(목록 필터·더 보기·메뉴 접기 공통). 2026-12-05 */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg);
@@ -125,18 +127,18 @@ code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9em; 
   font-style: normal; font-size: 10px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--muted); margin-top: 2px;
 }
-.nav { display: flex; gap: 4px; margin-left: 8px; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a {
   color: var(--ink-2); font-size: 14.5px; font-weight: 600; padding: 8px 11px;
   border-radius: 8px;
 }
 .nav a:hover { background: var(--brand-softer); text-decoration: none; }
 .nav a[aria-current="page"] { color: var(--brand); background: var(--brand-soft); }
-.head-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
-.head-actions .js-compare-count {
+.nav .js-compare-count {
   display: inline-grid; place-items: center; min-width: 18px; height: 18px;
-  padding: 0 5px; margin-left: 2px; border-radius: 9px;
+  padding: 0 5px; margin-left: 5px; border-radius: 9px;
   background: var(--brand); color: #fff; font-size: 11px; font-weight: 700;
+  vertical-align: 2px;
 }
 .menu-btn {
   display: none; margin-left: auto; width: 42px; height: 42px; border-radius: 10px;
@@ -565,7 +567,6 @@ a.comm-card:hover { text-decoration: none; border-color: var(--brand); box-shado
 }
 @media (max-width: 860px) {
   .nav { display: none; }
-  .head-actions { display: none; }
   .menu-btn { display: block; }
   .head-in { height: 60px; gap: 12px; }
   .treat-grid, .treat-grid.wide { grid-template-columns: repeat(2, 1fr); }

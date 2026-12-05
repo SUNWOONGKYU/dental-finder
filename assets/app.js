@@ -139,8 +139,7 @@
         shownEl++;
       });
       if (moreBtn) {
-        var rest = 0;
-        cards.forEach(function (card) { if (card.hidden) rest++; });
+        var rest = Math.max(0, shownTotal - limit);
         moreBtn.hidden = rest === 0;
         moreBtn.textContent = rest ? "더 보기 (" + rest + "곳 남음)" : "더 보기";
       }
