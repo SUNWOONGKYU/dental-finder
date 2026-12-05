@@ -172,7 +172,7 @@ const SKIP = [
   /^\/briefings\/admin(\/|$)/,
   /^\/api(\/|$)/,
   /^\/favicon\.ico$/,
-  /\.(css|js|mjs|png|jpe?g|gif|svg|ico|woff2?|ttf|webp|avif|map)$/i,
+  /\.(css|js|mjs|json|png|jpe?g|gif|svg|ico|woff2?|ttf|webp|avif|map)$/i,
 ];
 
 async function save(row, env) {
