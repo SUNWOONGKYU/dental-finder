@@ -239,13 +239,14 @@
 
   function appShell(root) {
     root.innerHTML =
+      '<div data-bp-intro>' +
       '<a class="btn bp-google" href="' + SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' +
         encodeURIComponent(location.origin + "/briefings/") + '">Google 계정으로 로그인</a>' +
       '<p class="bp-srcline">치과에서 쓰는 구글 계정이면 비밀번호 없이 바로 들어옵니다.</p>' +
       '<div class="bp-tabs" role="tablist">' +
       '<button type="button" class="bp-tab on" data-bp-tab="login">치과 회원 로그인</button>' +
       '<button type="button" class="bp-tab" data-bp-tab="join">회원 가입</button>' +
-      "</div>" +
+      "</div></div>" +
       '<div data-bp-panel="login">' +
       '<form class="bp-form" data-bp-login>' +
       '<label class="field"><span>이메일</span><input type="email" name="email" autocomplete="username" required placeholder="치과에서 쓰는 이메일"></label>' +
@@ -353,12 +354,13 @@
     if (!root) return;
     var s = readSession();
     var panel = $('[data-bp-panel="member"]', root);
-    var tabs = $("[data-bp-tabs]", root) || $(".bp-tabs", root);
+    var intro = $("[data-bp-intro]", root);
     if (!s) {
       if (panel) panel.hidden = true;
+      if (intro) intro.hidden = false;
       return;
     }
-    if (tabs) tabs.hidden = true;
+    if (intro) intro.hidden = true;
     $all('[data-bp-panel="login"], [data-bp-panel="join"]', root).forEach(function (p) { p.hidden = true; });
     if (panel) panel.hidden = false;
     panel.innerHTML = '<p class="bp-msg">확인 중…</p>';
