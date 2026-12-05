@@ -113,6 +113,7 @@ const SCANNER_PATHS = [
   /phpinfo/i,
   /(key|credential|service-account|gcp)[-_a-z0-9]*\.json$/i,
   /^\/storage\//i,
+  /^\/%[0-9a-f]{2}/i,          // %2e·%2f 로 숨긴 경로
   /^\/api\/v\d+/i,
 ];
 
@@ -204,7 +205,9 @@ export const onRequest = async (context) => {
       const path = rawPath;
       if (!SKIP.some((re) => re.test(path))) {
         const [page_type, clinic_id] = classifyPage(path);
-        const bot = isScannerPath(path)
+        // 이 사이트에 없는 경로(목록에 없는 주소)도 스캐너로 본다 —
+        // 정적 사이트라 실제 페이지는 정해져 있고, 나머지는 취약점 탐색이다.
+        const bot = isScannerPath(path) || page_type === "other"
           ? { bot_name: "scanner", bot_class: "scanner" }
           : classifyBot(userAgent);
         const cf = request.cf || {};

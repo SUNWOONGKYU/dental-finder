@@ -220,6 +220,41 @@
     apply();
   }
 
+  /* ---------------------------------------------------------------- 치과 상세 · 공식 브리핑 섹션
+     승인된 브리핑이 있는 치과에서만 섹션이 나타난다(없으면 조용히 숨김). */
+  var bpSlot = document.querySelector("[data-briefing-slot]");
+  if (bpSlot) {
+    (function () {
+      var cid = bpSlot.getAttribute("data-clinic-id");
+      var cname = bpSlot.getAttribute("data-clinic-name") || "이 치과";
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      fetch("/api/briefings?clinic_id=" + encodeURIComponent(cid) + "&limit=20")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var rows = (d && d.rows) || [];
+          if (!rows.length) return;
+          bpSlot.innerHTML = "<h2>공식 브리핑</h2>" +
+            '<p class="srcline">' + esc(cname) + "이 직접 올리고 운영자가 팩트 심사를 통과한 글입니다. 근거 출처와 확인일을 함께 표시합니다.</p>" +
+            rows.map(function (b) {
+              return '<article class="bp-card bp-in-clinic">' +
+                '<div class="bp-head"><span class="bst st-approved">팩트 심사 통과 · 확인일 ' + esc(String(b.verified_on || "").slice(0, 10)) + "</span>" +
+                '<span class="bp-dist">' + esc(b.author_name || "") + (b.author_title ? " · " + esc(b.author_title) : "") + "</span></div>" +
+                "<h3>" + esc(b.title) + "</h3>" +
+                '<div class="bp-body">' + esc(b.body).replace(/\n/g, "<br>") + "</div>" +
+                '<div class="bp-foot"><span class="bp-src">출처 <a href="' + esc(b.source_url || "#") + '" target="_blank" rel="noopener nofollow">' +
+                esc(String(b.source_url || "").replace(/^https?:\/\//, "").slice(0, 48)) + "</a></span>" +
+                '<a class="bp-clinic" href="/briefings/">공식 브리핑 전체 보기 →</a></div></article>';
+            }).join("");
+          bpSlot.hidden = false;
+        })
+        .catch(function () {});
+    })();
+  }
+
   /* ---------------------------------------------------------------- 비교 페이지 */
   var dataEl = document.getElementById("df-data");
   if (dataEl) {

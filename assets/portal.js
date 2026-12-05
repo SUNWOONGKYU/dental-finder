@@ -201,34 +201,6 @@
     }).catch(function () { wrap.innerHTML = '<div class="bp-empty">목록을 불러오지 못했습니다.</div>'; });
   }
 
-  /* ---------------------------------------------------------------- 치과 상세 안 섹션 */
-  function loadClinicSlot() {
-    var slot = $("[data-briefing-slot]");
-    if (!slot) return;
-    var id = slot.getAttribute("data-clinic-id");
-    var name = slot.getAttribute("data-clinic-name") || "이 치과";
-    fetch("/api/briefings?clinic_id=" + encodeURIComponent(id) + "&limit=20")
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var rows = (d && d.rows) || [];
-        if (!rows.length) return; // 승인된 브리핑이 없으면 섹션 자체를 그리지 않는다
-        slot.innerHTML = "<h2>공식 브리핑</h2>" +
-          '<p class="srcline">' + esc(name) + "이 직접 올리고 운영자가 팩트 심사를 통과한 글입니다. " +
-          "근거 출처와 확인일을 함께 표시합니다.</p>" +
-          rows.map(function (b) {
-            return '<article class="bp-card bp-in-clinic">' +
-              '<div class="bp-head"><span class="bst st-approved">팩트 심사 통과 · 확인일 ' + esc(dateText(b.verified_on)) + "</span>" +
-              '<span class="bp-dist">' + esc(b.author_name || "") + (b.author_title ? " · " + esc(b.author_title) : "") + "</span></div>" +
-              "<h3>" + esc(b.title) + "</h3>" +
-              '<div class="bp-body">' + esc(b.body).replace(/\n/g, "<br>") + "</div>" +
-              '<div class="bp-foot"><span class="bp-src">출처 <a href="' + esc(b.source_url || "#") + '" target="_blank" rel="noopener nofollow">' +
-              esc((b.source_url || "").replace(/^https?:\/\//, "").slice(0, 48)) + "</a></span>" +
-              '<a class="bp-clinic" href="/briefings/">공식 브리핑 전체 보기 →</a></div></article>';
-          }).join("");
-        slot.hidden = false;
-      }).catch(function () {});
-  }
-
   /* ---------------------------------------------------------------- 회원 앱 */
   function loadClinics() {
     return fetch("/briefings/clinics.json", { cache: "force-cache" })
@@ -607,7 +579,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     captureHashSession().then(function () {
       loadPublicList();
-      loadClinicSlot();
       loadBriefingApp();
       loadAdmin();
     });
