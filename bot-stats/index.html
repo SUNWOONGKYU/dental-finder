@@ -199,6 +199,25 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
 .conflict-policy b{margin-right:6px;color:#8a5a12}
 .q-src{margin-top:10px}
+/* 시간·조건 검색 (2026-12-05 P1+P2) */
+.clinic-card{content-visibility:auto;contain-intrinsic-size:0 260px}
+.time-row .field{flex:1 1 150px}
+.result-summary{margin:4px 0 10px;font-size:13px;font-weight:700;color:var(--brand-2);background:var(--brand-softer);
+  border:1px solid var(--line-soft);border-radius:9px;padding:8px 12px;line-height:1.55}
+.result-summary:empty{display:none}
+.query-chips[hidden]{display:none}
+.query-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1f5a52;
+  background:#e6f2ef;border:1px solid #cfe8df;border-radius:999px;padding:4px 10px}
+.query-chip button{border:0;background:#fff;color:#1f5a52;font:inherit;font-size:11.5px;
+  border-radius:999px;padding:2px 7px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fact-block .fact-table caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 6px}
+.fact-names{font-size:13px;line-height:1.75;margin:0 0 6px;color:var(--ink-2)}
+.fact-names b{color:var(--brand-2)}
+.faq-block{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.faq-block h3{margin:0 0 6px;font-size:15px;line-height:1.5}
+.faq-block p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.clinic-card[data-now]::after{content:attr(data-now);display:inline-block;margin:6px 0 0;font-size:11.5px;font-weight:800;
+  color:#8a5a12;background:#fbf1d8;border:1px solid #eddfb8;border-radius:6px;padding:2px 7px}
 </style>
 
 </head>
@@ -340,7 +359,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .si-adm .ok{color:#0E7A4F;font-weight:700}.si-adm .bad{color:#B42318;font-weight:700}
 .si-adm .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px}
 </style>
-<script src="/assets/search_index_admin.js?v=202612051929" defer></script>
+<script src="/assets/search_index_admin.js?v=202612052329" defer></script>
 <p class="bs-foot"><a class="btn btn-line btn-sm" href="/briefings/admin/">공식 브리핑 승인 화면 →</a></p>
   </div>
 </div>
@@ -540,6 +559,19 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
       return '<tr><td class="path">'+esc(x.ts)+'</td><td>'+esc(x.keyword||'')+'</td><td class="path">'+esc(fl)+'</td><td class="num">'+n(x.result_count)+'</td></tr>';
     }).join(''):'<tr><td colspan="4">아직 검색 기록이 없습니다.</td></tr>');
   }
+  /* 응답이 JSON 이 아니면(서버 오류 페이지 등) 오류 문구 대신 상태·앞부분을 보여 준다 (2026-12-05) */
+  function jsonOf(r){
+    return r.text().then(function(t){
+      try {
+        var j=JSON.parse(t);
+        if (j && typeof j==='object') j.__status=r.status;
+        return j;
+      } catch(e){
+        var plain=String(t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160);
+        return { ok:false, error:'HTTP '+r.status+' · '+plain, __status:r.status };
+      }
+    });
+  }
   function fail(msg){
     document.getElementById('bs-meta').textContent='';
     document.getElementById('bs-sum').innerHTML='<div class="bs-err">집계를 불러오지 못했습니다 · '+esc(msg)+'</div>';
@@ -607,14 +639,14 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     loadClinics().then(function(){
       var qs=query();
       var first=Promise.all([
-        fetch('/api/bot-stats?'+qs,{cache:'no-store',headers:ah}).then(function(r){return r.json();}),
-        fetch('/api/search-stats?days='+state.days,{cache:'no-store',headers:ah}).then(function(r){return r.json();}).catch(function(){return null;})
+        fetch('/api/bot-stats?'+qs,{cache:'no-store',headers:ah}).then(jsonOf),
+        fetch('/api/search-stats?days='+state.days,{cache:'no-store',headers:ah}).then(jsonOf).catch(function(){return null;})
       ]);
       return first;
     }).then(function(a){
       if (seq!==reqSeq) return;
       var d=a[0], s=a[1];
-      if(!d||d.ok!==true){ fail(d&&d.error?d.error:'응답 오류'); return; }
+      if(!d||d.ok!==true){ fail(d&&d.error?d.error:'응답 오류'+(d&&d.__status?' (HTTP '+d.__status+')':'')); return; }
       window.__searchStats = (s&&s.ok)?s:{total:0};
       render(d);
       if (s && s.ok) renderSearch(s); else renderSearch({});
@@ -674,7 +706,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
-      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
+      <a href="/station/">역세권</a><a href="/time/">시간으로 찾기</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a>
@@ -689,7 +721,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 19:29</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 23:29</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -703,6 +735,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051929" defer></script>
+<script src="/assets/app.js?v=202612052329" defer></script>
 </body>
 </html>

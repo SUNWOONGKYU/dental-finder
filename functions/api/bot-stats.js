@@ -53,7 +53,7 @@ async function isAdmin(base, anonKey, token) {
   }
 }
 
-export const onRequestGet = async ({ request, env }) => {
+const handleGet = async ({ request, env }) => {
   const url = new URL(request.url);
   const raw = parseInt(url.searchParams.get("days") || "7", 10);
   const days = Number.isFinite(raw) ? Math.min(Math.max(raw, 1), 400) : 7;
@@ -95,7 +95,9 @@ export const onRequestGet = async ({ request, env }) => {
     });
     const text = await res.text();
     if (!res.ok) {
-      return json({ ok: false, error: "supabase_" + res.status, detail: text.slice(0, 300) }, 502);
+      return json({ ok: false, error: "supabase_" + res.status,
+                    content_type: res.headers.get("content-type") || "",
+                    detail: text.slice(0, 300) }, 502);
     }
     const data = text ? JSON.parse(text) : null;
     if (!data) return json({ ok: false, error: "empty_response" }, 502);
@@ -111,5 +113,16 @@ export const onRequestGet = async ({ request, env }) => {
     return json(out);
   } catch (e) {
     return json({ ok: false, error: String((e && e.message) || e) }, 502);
+  }
+};
+
+/* 마지막 방어선: 어떤 예외도 HTML 오류 페이지 대신 JSON 으로 돌려준다 (2026-12-05).
+   화면(bot-stats)이 r.json() 으로 읽으므로, 플랫폼 오류 페이지가 오면 'Unexpected token <' 만 보였다. */
+export const onRequestGet = async (context) => {
+  try {
+    return await handleGet(context);
+  } catch (e) {
+    return json({ ok: false, error: "handler_crash",
+                  detail: String((e && (e.stack || e.message)) || e).slice(0, 400) }, 500);
   }
 };

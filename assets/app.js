@@ -100,43 +100,178 @@
     }
   });
 
-  /* ---------------------------------------------------------------- 목록 필터 */
+  /* ---------------------------------------------------------------- 목록 필터 · 시간 검색
+     설계(2026-12-05): 카드에 심은 data-h(요일별 시작·마감 분)로 시간 조건을 계산한다.
+     새 페이지를 만들지 않고, 해석이 갈리는 말은 칩으로 보여 주고 한 번에 바꾸게 한다. */
   var form = document.getElementById("filters");
   if (form) {
     var cards = Array.prototype.slice.call(document.querySelectorAll("#clinic-list .clinic-card"));
     var countEl = document.getElementById("result-count");
     var emptyEl = document.getElementById("empty-state");
+    var emptyMsg = document.getElementById("empty-msg");
+    var summaryEl = document.getElementById("result-summary");
+    var chipsEl = document.getElementById("query-chips");
+    var dayEl = form.elements.day, closeEl = form.elements.close;
     var params = new URLSearchParams(location.search);
+    var TIME = {}, STN = {};
+    try { TIME = JSON.parse((document.getElementById("df-time-counts") || {}).textContent || "{}") || {}; } catch (e) { TIME = {}; }
+    try { STN = JSON.parse((document.getElementById("df-stations") || {}).textContent || "{}") || {}; } catch (e) { STN = {}; }
 
-    ["gu", "treat", "q", "sort"].forEach(function (name) {
-      var el = form.elements[name];
-      if (el && params.has(name)) el.value = params.get(name);
+    function spanOf(v) {
+      if (!v) return null;
+      var a = String(v).split("-"), o = parseInt(a[0], 10), c = parseInt(a[1], 10);
+      if (isNaN(o) || isNaN(c) || (!o && !c)) return null;
+      return { o: o, c: c };
+    }
+    /* 카드의 시간 숫자를 한 번만 풀어 둔다 (매 입력마다 문자열을 다시 파싱하지 않게) */
+    cards.forEach(function (card) {
+      var parts = (card.getAttribute("data-h") || "").split(",");
+      card._d = parts.map(spanOf);
+      card._sat = card._d[5] ? card._d[5].c : null;
+      var wc = null;
+      for (var i = 0; i < 5; i++) {
+        if (card._d[i] && (wc === null || card._d[i].c > wc)) wc = card._d[i].c;
+      }
+      card._week = wc;
+      card._sun = card.getAttribute("data-sunday") === "1";
+      card._lunch = spanOf(card.getAttribute("data-ln"));
     });
-    ["parking", "evening", "saturday", "sunday", "spec", "ct"].forEach(function (name) {
-      var el = form.elements[name];
-      if (el && params.get(name) === "1") el.checked = true;
-    });
+
+    var DAY_LABEL = { week: "평일(월~금)", sat: "토요일", sun: "일요일", weekend: "주말(토·일)" };
+    var WD = ["일", "월", "화", "수", "목", "금", "토"];
+    var amMode = false;          // ‘3시’를 오전으로 볼지 (칩에서 전환)
+
+    function hhmm(m) { return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
+    function kst() {                          // 기기 시간대와 무관하게 한국 시간으로 계산
+      var d = new Date();
+      return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 9 * 3600000);
+    }
+
+    /* 질의 해석 — 요일·시각·역·주말·지금. 남은 말은 기존 부분일치 검색어로 쓴다. */
+    function parseQuery(raw) {
+      var out = { tokens: [], day: "", mins: 0, now: false, weekend: false, station: "", stationName: "",
+                  notes: [], ambig: false };
+      var s = " " + String(raw || "").toLowerCase() + " ";
+      Object.keys(STN).forEach(function (nm) {
+        if (s.indexOf(nm) >= 0) {
+          out.station = STN[nm]; out.stationName = nm;
+          s = s.split(nm).join(" ");
+          out.notes.push({ text: "‘" + nm + "’ 소속 치과(교통편 신고 기준)" });
+        }
+      });
+      if (/주말/.test(s)) { out.weekend = true; s = s.replace(/주말/g, " "); }
+      if (/토요일|토욜/.test(s)) { out.day = "sat"; s = s.replace(/토요일|토욜/g, " "); }
+      else if (/일요일/.test(s)) { out.day = "sun"; s = s.replace(/일요일/g, " "); }
+      else if (/평일/.test(s)) { out.day = "week"; s = s.replace(/평일/g, " "); }
+      if (/지금|영업\s*중|영업중|문\s*연|영업하는/.test(s)) {
+        out.now = true; s = s.replace(/지금|영업\s*중|영업중|문\s*연|영업하는/g, " ");
+      }
+
+      var mm = s.match(/(\d{1,2})\s*(?::|시)\s*(\d{2}|\d{1,2})?\s*분?/);
+      if (mm) {
+        var h = parseInt(mm[1], 10), mi = mm[2] ? parseInt(mm[2], 10) : 0;
+        var before = s.slice(Math.max(0, mm.index - 4), mm.index);
+        if (h >= 1 && h <= 11) {
+          if (/오전/.test(before) || amMode) { /* 오전 그대로 */ }
+          else { h += 12; out.ambig = true; }
+        }
+        if (h <= 23 && mi <= 59) out.mins = h * 60 + mi;
+        s = s.slice(0, mm.index) + " " + s.slice(mm.index + mm[0].length);
+        if (out.ambig) out.notes.push({ text: "‘" + mm[1] + "시’를 오후 " + (h - 12) + "시(" + h + "시)로 이해했습니다",
+                                        toggle: "am" });
+      } else if (/오후/.test(s)) {
+        out.mins = 720; s = s.replace(/오후/g, " ");
+        out.notes.push({ text: "‘오후’를 12시(정오) 이후로 이해했습니다" });
+      } else if (/저녁/.test(s)) {
+        out.mins = 1080; s = s.replace(/저녁/g, " ");
+        out.notes.push({ text: "‘저녁’을 18시 이후로 이해했습니다" });
+      } else if (/밤/.test(s)) {
+        out.mins = 1200; s = s.replace(/밤/g, " ");
+        out.notes.push({ text: "‘밤’을 20시 이후로 이해했습니다" });
+      } else if (/심야/.test(s)) {
+        out.mins = 1260; s = s.replace(/심야/g, " ");
+        out.notes.push({ text: "‘심야’를 21시 이후로 이해했습니다" });
+      } else if (/야간|늦게/.test(s)) {
+        out.mins = 1140; s = s.replace(/야간|늦게까지|늦게/g, " ");
+        out.notes.push({ text: "‘야간·늦게’를 19시 이후로 이해했습니다" });
+      }
+      if (!out.day && out.mins) out.day = "sat";     // 시각만 말하면 토요일 기준(설계 4-2)
+      if (out.weekend) {
+        out.day = "";
+        out.notes.push({ text: "‘주말’은 토요일+일요일입니다. 일요일 진료 치과는 모두 토요일도 진료합니다" });
+      }
+      out.tokens = s.split(/[\s,.·]+/).filter(function (w) {
+        return w && !/^(이후|이전|까지|전|에|는|가|이|을|를|도|곳|쯤|분|사이|어디|있나요|있나|없나|있는|여는|문|연|진료|하는|치과|병원|근처|인근|주변|에서|에도|좀|해|주세요|보기|찾기|오전)$/.test(w);
+      });
+      return out;
+    }
+
+    /* 마감 기준 선택지 라벨에 전체 건수 — 사용자가 가능한 시각을 먼저 본다 */
+    function relabelClose(day) {
+      if (!closeEl) return;
+      var table = day === "week" ? TIME.week : (day === "sat" || day === "weekend") ? TIME.sat : null;
+      var keep = closeEl.value;
+      var html = '<option value="">제한 없음</option>';
+      [[12, "12시"], [14, "14시"], [15, "15시"], [16, "16시"], [17, "17시"], [18, "18시"],
+       [19, "19시"], [20, "20시"], [21, "21시"]].forEach(function (x) {
+        var n = table ? table[String(x[0] * 60)] : null;
+        html += '<option value="' + x[0] + '">' + x[1] + ' 이후' + (n !== null && n !== undefined ? " (" + n + ")" : "") + "</option>";
+      });
+      closeEl.innerHTML = html;
+      closeEl.disabled = !table;
+      if (!table) {
+        closeEl.innerHTML = '<option value="">일요일 시간은 공개자료에 없음</option>';
+      } else if (keep && /^\d+$/.test(keep)) {
+        closeEl.value = keep;
+      }
+    }
+
+    function chipsHtml(parsed, day, close) {
+      var out = [];
+      if (parsed.now) {
+        var d = kst(), m = d.getHours() * 60 + d.getMinutes();
+        out.push('<span class="query-chip">지금(' + WD[d.getDay()] + " " + hhmm(m) + ") 영업 중</span>");
+      }
+      if (parsed.notes.length) {
+        parsed.notes.forEach(function (n) {
+          out.push('<span class="query-chip">' + n.text +
+            (n.toggle ? '<button type="button" data-ampm="1">' + (amMode ? "오후로 보기" : "오전으로 보기") + "</button>" : "") +
+            "</span>");
+        });
+      }
+      if (day && !parsed.day && !parsed.weekend && !parsed.now) {
+        out.push('<span class="query-chip">' + DAY_LABEL[day] + " 선택</span>");
+      }
+      return out.join("");
+    }
+
+    function closeKey(day) {
+      if (day === "sat") return card_sat;
+      if (day === "week") return card_week;
+      if (day === "weekend") return Math.max(card_sat, card_week);
+      return card_sat;
+    }
+    function card_sat(c) { return c._sat === null ? -1 : c._sat; }
+    function card_week(c) { return c._week === null ? -1 : c._week; }
 
     function value(name) {
       var el = form.elements[name];
       if (!el) return "";
       return (el.value || "").trim().toLowerCase();
     }
-    /* 목록이 길어 처음에는 40곳만 보이고 '더 보기'로 펼친다 */
+
     var pageSize = 40, shown = pageSize;
     var moreBtn = document.getElementById("more-btn");
-    if (moreBtn) {
-      moreBtn.addEventListener("click", function () { shown += 120; apply(); });
-    }
+    if (moreBtn) moreBtn.addEventListener("click", function () { shown += 120; apply(); });
 
-    /* 사이트 내 검색 기록 — 운영자 대시보드 전용. IP·쿠키는 보내지 않는다.
-       타이핑이 멈춘 뒤 1.2초에 한 번만, 같은 검색은 다시 보내지 않는다. */
     var logTimer = null, lastLogged = "";
-    function logSearch(total) {
+    function logSearch(total, day, close) {
       var payload = { keyword: (form.elements.q ? form.elements.q.value : "").trim(), filters: {}, result_count: total, source: "clinics" };
       var gu = value("gu"), treat = value("treat");
       if (gu) payload.filters.gu = gu;
       if (treat) payload.filters.treat = treat;
+      if (day) payload.filters.day = day;
+      if (close) payload.filters.close = String(close / 60);
       ["parking", "evening", "saturday", "sunday", "spec", "ct"].forEach(function (n) {
         if (form.elements[n] && form.elements[n].checked) payload.filters[n] = "1";
       });
@@ -146,41 +281,90 @@
       lastLogged = sig;
       try {
         fetch("/api/search-log", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          keepalive: true
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload), keepalive: true
         }).catch(function () {});
       } catch (e) {}
     }
-    function scheduleLog(total) {
+    function scheduleLog(total, day, close) {
       clearTimeout(logTimer);
-      logTimer = setTimeout(function () { logSearch(total); }, 1200);
+      logTimer = setTimeout(function () { logSearch(total, day, close); }, 1200);
     }
 
+    var lastSortSig = null;
     function apply() {
-      var gu = value("gu"), treat = value("treat"), q = value("q");
+      var gu = value("gu"), treat = value("treat"), qv = value("q");
+      var parsed = parseQuery(qv);
+      var nowInfo = null;
+      if (parsed.now) {
+        var d = kst(), wd = d.getDay(), mins = d.getHours() * 60 + d.getMinutes();
+        nowInfo = { wd: wd, mins: mins };
+      }
+      var day = parsed.weekend ? "weekend" : (parsed.day || (dayEl ? dayEl.value : ""));
+      if (nowInfo) day = nowInfo.wd === 0 ? "sun" : (nowInfo.wd === 6 ? "sat" : "week");
+      var selClose = (closeEl && !closeEl.disabled && closeEl.value) ? (parseInt(closeEl.value, 10) || 0) * 60 : 0;
+      var close = parsed.mins || selClose;
+
+      if (dayEl && day && day !== "weekend" && dayEl.value !== day && (parsed.day || parsed.now)) dayEl.value = day;
+      if (closeEl) {
+        relabelClose(day);
+        if (close && close % 60 === 0) closeEl.value = String(close / 60);
+      }
+
       var need = ["parking", "evening", "saturday", "sunday", "spec", "ct"].filter(function (n) {
         return form.elements[n] && form.elements[n].checked;
       });
       var shownTotal = 0;
       cards.forEach(function (card) {
-        var ok = true;
+        var ok = true, r = null;
         if (gu && card.dataset.gu !== gu) ok = false;
         if (ok && treat && ("," + card.dataset.treat + ",").indexOf("," + treat + ",") < 0) ok = false;
-        if (ok && q) {
-          // 카드에 보이는 글자가 아니라 그 치과에 실제로 해당하는 말만 (주차·예약·일요일·야간진료 등)
+        if (ok && parsed.station && ("," + (card.getAttribute("data-st") || "") + ",").indexOf("," + parsed.station + ",") < 0) ok = false;
+        if (ok && parsed.tokens.length) {
           var hay = (card.dataset.search || "").toLowerCase();
-          if (!q.split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; })) ok = false;
+          if (!parsed.tokens.every(function (w) { return hay.indexOf(w) >= 0; })) ok = false;
         }
         need.forEach(function (n) {
           if (!ok) return;
           if (n === "spec") { if (parseInt(card.dataset.spec, 10) < 1) ok = false; }
           else if (card.dataset[n] !== "1") ok = false;
         });
+        if (ok && day === "sat") {
+          if (card._sat === null) ok = false;
+          else if (close && card._sat < close) ok = false;
+        } else if (ok && day === "week") {
+          if (card._week === null) ok = false;
+          else if (close && card._week < close) ok = false;
+        } else if (ok && day === "sun") {
+          if (!card._sun) ok = false;
+        } else if (ok && day === "weekend") {
+          var satOk = card._sat !== null && (!close || card._sat >= close);
+          if (!satOk && !card._sun) ok = false;
+        }
+        if (ok && nowInfo) {
+          if (nowInfo.wd === 0) {
+            ok = card._sun;                       // 일요일은 진료 여부만 (시간 없음)
+          } else {
+            r = card._d[nowInfo.wd - 1];
+            ok = !!r && r.o <= nowInfo.mins && nowInfo.mins < r.c &&
+                 !(card._lunch && nowInfo.wd <= 5 && card._lunch.o <= nowInfo.mins && nowInfo.mins < card._lunch.c);
+          }
+        }
         card.hidden = !ok;
-        if (ok) shownTotal++;
+        if (ok) {
+          shownTotal++;
+          if (r) {
+            var rem = r.c - nowInfo.mins;
+            if (rem > 0 && rem <= 60) card.setAttribute("data-now", "마감 " + rem + "분 전");
+            else card.removeAttribute("data-now");
+          } else {
+            card.removeAttribute("data-now");
+          }
+        } else {
+          card.removeAttribute("data-now");
+        }
       });
+
       var limit = shown, shownEl;
       cards.forEach(function (card) {
         if (card.hidden) return;
@@ -197,28 +381,112 @@
       if (emptyEl) emptyEl.hidden = shownTotal !== 0;
 
       var sort = value("sort") || "info";
-      if (sort) {
+      var sortSig = sort + "|" + day;
+      if (sortSig !== lastSortSig) {
+        lastSortSig = sortSig;
         var parent = document.getElementById("clinic-list");
         var byName = function (a, b) { return (a.dataset.name || "").localeCompare(b.dataset.name || "", "ko"); };
-        cards.slice().sort(function (a, b) {
-          if (sort === "name") return byName(a, b);
-          if (sort === "opened") return (b.dataset.opened || "").localeCompare(a.dataset.opened || "") || byName(a, b);
-          if (sort === "opened_asc") return (a.dataset.opened || "").localeCompare(b.dataset.opened || "") || byName(a, b);
-          if (sort === "parking_n") return ((parseInt(b.dataset.parkingN, 10) || 0) - (parseInt(a.dataset.parkingN, 10) || 0)) || byName(a, b);
-          if (sort === "info") return ((parseInt(b.dataset.info, 10) || 0) - (parseInt(a.dataset.info, 10) || 0)) || byName(a, b);
-          return ((parseInt(b.dataset[sort], 10) || 0) - (parseInt(a.dataset[sort], 10) || 0)) || byName(a, b);
-        }).forEach(function (c) { parent.appendChild(c); });
+        var cmp = function (x, y) {
+          if (sort === "name") return byName(x, y);
+          if (sort === "opened") return (y.dataset.opened || "").localeCompare(x.dataset.opened || "") || byName(x, y);
+          if (sort === "parking_n") return ((parseInt(y.dataset.parkingN, 10) || 0) - (parseInt(x.dataset.parkingN, 10) || 0)) || byName(x, y);
+          if (sort === "close") return (closeKey(day)(y) - closeKey(day)(x)) || byName(x, y);
+          return ((parseInt(y.dataset.info, 10) || 0) - (parseInt(x.dataset.info, 10) || 0)) || byName(x, y);
+        };
+        cards.slice().sort(cmp).forEach(function (c) { parent.appendChild(c); });
+      }
+
+      /* 결과 요약 한 줄 — 조건과 전체 건수를 함께 (미확인 제외를 밝힌다) */
+      if (summaryEl) {
+        var txt = "";
+        if (nowInfo) {
+          var kd = kst();
+          txt = "지금(" + WD[kd.getDay()] + " " + hhmm(kd.getHours() * 60 + kd.getMinutes()) + ") 영업 중 " + shownTotal + "곳";
+          if (shownTotal) txt += " · 60분 안에 마감하는 곳은 카드에 표시";
+        } else if (day) {
+          txt = (DAY_LABEL[day] || "") + (close ? " " + (close / 60) + "시 이후까지 진료하는" : "") + " 치과 " + shownTotal + "곳";
+          var all = day === "week" ? (TIME.week || {})[String(close)] : day === "sat" ? (TIME.sat || {})[String(close)] : null;
+          if (close && all && all > shownTotal) txt += " · 조건 없는 전체 " + all + "곳";
+          if ((day === "sat" || day === "weekend") && TIME.satUnknown) txt += " · 토요일 시간 미확인 " + TIME.satUnknown + "곳은 제외";
+          if (day === "sun") txt += " · 일요일 시간은 공개자료에 없음(진료 여부만)";
+        } else if (shownTotal !== cards.length) {
+          txt = "조건에 맞는 치과 " + shownTotal + "곳";
+        }
+        summaryEl.textContent = txt;
+        summaryEl.hidden = !txt;
+      }
+      if (emptyMsg && shownTotal === 0) {
+        if (nowInfo) {
+          var kd2 = kst();
+          emptyMsg.textContent = "지금(" + WD[kd2.getDay()] + " " + hhmm(kd2.getHours() * 60 + kd2.getMinutes()) +
+            ") 문 연 치과가 조건 안에 없습니다. 요일·마감 시각을 바꾸거나 지역·역 조건을 풀어 보세요.";
+        } else {
+          var allN = day && close ? ((day === "week" ? TIME.week : TIME.sat) || {})[String(close)] : null;
+          emptyMsg.textContent = (day ? (DAY_LABEL[day] || "") + (close ? " " + (close / 60) + "시 이후까지" : "") + " 진료하는 치과는 전체 " + (allN || 0) + "곳입니다. " : "") +
+            "선택한 지역·역·검색어를 풀면 더 볼 수 있습니다.";
+        }
+      }
+
+      if (chipsEl) {
+        var ch = chipsHtml(parsed, day, close);
+        if (chipsEl._sig !== ch) { chipsEl._sig = ch; chipsEl.innerHTML = ch; }
+        chipsEl.hidden = !ch;
       }
 
       var sp = new URLSearchParams();
-      [["gu", value("gu")], ["treat", value("treat")], ["q", value("q")], ["sort", sort]].forEach(function (p) {
+      [["gu", value("gu")], ["treat", value("treat")], ["q", value("q")], ["sort", sort],
+       ["day", day], ["close", close ? String(close) : ""]].forEach(function (p) {
         if (p[1]) sp.set(p[0], p[1]);
       });
       need.forEach(function (n) { sp.set(n, "1"); });
       try {
         history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp.toString() : ""));
       } catch (e) {}
-      scheduleLog(shownTotal);
+      scheduleLog(shownTotal, day, close);
+    }
+
+    /* 입력은 120ms 디바운스 — 한 글자마다 1,202장을 훑지 않는다 */
+    var inputTimer = null;
+    function applySoon() {
+      clearTimeout(inputTimer);
+      inputTimer = setTimeout(apply, 120);
+    }
+
+    [["gu", "value"], ["treat", "value"], ["sort", "value"], ["day", "value"]].forEach(function (x) {
+      var el = form.elements[x[0]];
+      if (el && params.has(x[0])) el.value = params.get(x[0]);
+    });
+    if (closeEl && params.has("close")) {
+      var pc = parseInt(params.get("close"), 10) || 0;
+      if (pc > 24) pc = Math.floor(pc / 60);            // URL에는 분(900)으로 적힌다
+      closeEl.value = String(pc);
+    }
+    ["parking", "evening", "saturday", "sunday", "spec", "ct"].forEach(function (name) {
+      var el = form.elements[name];
+      if (el && params.get(name) === "1") el.checked = true;
+    });
+    if (closeEl && params.has("close") && closeEl.value !== params.get("close")) {
+      relabelClose(dayEl ? dayEl.value : "");
+      var pc2 = parseInt(params.get("close"), 10) || 0;
+      if (pc2 > 24) pc2 = Math.floor(pc2 / 60);
+      closeEl.value = String(pc2);
+    }
+
+    form.addEventListener("change", function (e) {
+      if (e.target === dayEl && closeEl && !closeEl.value) { /* 요일만 바뀜 */ }
+      apply();
+    });
+    form.addEventListener("input", function (e) {
+      if (e.target.name === "q") applySoon();
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); apply(); });
+    if (chipsEl) {
+      chipsEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ampm]");
+        if (!b) return;
+        amMode = !amMode;
+        apply();
+      });
     }
 
     var advBtn = document.querySelector("[data-adv]");
@@ -233,11 +501,7 @@
         advBtn.innerHTML = '상세 필터 <span aria-hidden="true">' + (open ? "▾" : "▴") + "</span>";
       });
     }
-    form.addEventListener("change", apply);
-    form.addEventListener("input", function (e) {
-      if (e.target.name === "q") apply();
-    });
-    form.addEventListener("submit", function (e) { e.preventDefault(); apply(); });
+    if (dayEl) relabelClose(dayEl.value);
     apply();
   }
 

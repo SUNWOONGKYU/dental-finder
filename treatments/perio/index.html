@@ -199,6 +199,25 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
 .conflict-policy b{margin-right:6px;color:#8a5a12}
 .q-src{margin-top:10px}
+/* 시간·조건 검색 (2026-12-05 P1+P2) */
+.clinic-card{content-visibility:auto;contain-intrinsic-size:0 260px}
+.time-row .field{flex:1 1 150px}
+.result-summary{margin:4px 0 10px;font-size:13px;font-weight:700;color:var(--brand-2);background:var(--brand-softer);
+  border:1px solid var(--line-soft);border-radius:9px;padding:8px 12px;line-height:1.55}
+.result-summary:empty{display:none}
+.query-chips[hidden]{display:none}
+.query-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1f5a52;
+  background:#e6f2ef;border:1px solid #cfe8df;border-radius:999px;padding:4px 10px}
+.query-chip button{border:0;background:#fff;color:#1f5a52;font:inherit;font-size:11.5px;
+  border-radius:999px;padding:2px 7px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fact-block .fact-table caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 6px}
+.fact-names{font-size:13px;line-height:1.75;margin:0 0 6px;color:var(--ink-2)}
+.fact-names b{color:var(--brand-2)}
+.faq-block{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.faq-block h3{margin:0 0 6px;font-size:15px;line-height:1.5}
+.faq-block p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.clinic-card[data-now]::after{content:attr(data-now);display:inline-block;margin:6px 0 0;font-size:11.5px;font-weight:800;
+  color:#8a5a12;background:#fbf1d8;border:1px solid #eddfb8;border-radius:6px;padding:2px 7px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과의료 지식", "item": "https://dentalfinder.onemacs.com/treatments/"}, {"@type": "ListItem", "position": 3, "name": "잇몸치료", "item": "https://dentalfinder.onemacs.com/treatments/perio/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "잇몸치료", "url": "https://dentalfinder.onemacs.com/treatments/perio/", "inLanguage": "ko-KR", "description": "잇몸치료(치주치료)는 잇몸 염증과 치주낭을 관리해 치아를 유지하는 치료입니다. 스케일링·치근활택술 등 단계가 있고, 생활 관리가 결과에 큰 영향을 줍니다.", "dateModified": "2026-12-05", "lastReviewed": "2026-12-05", "audience": {"@type": "Patient"}, "isPartOf": {"@type": "WebSite", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/"}, "citation": [{"@type": "CreativeWork", "name": "질병관리청 국가건강정보포털", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5716"}, {"@type": "CreativeWork", "name": "대한치주과학회 (대국민 페이지)", "url": "https://www.kperio.org/patient/disease.php"}, {"@type": "CreativeWork", "name": "대한치주과학회 (대국민 FAQ)", "url": "https://www.kperio.org/bbs/board.php?tbl=ffaq"}, {"@type": "CreativeWork", "name": "NIDCR / NIH", "url": "https://www.nidcr.nih.gov/health-info/gum-disease"}, {"@type": "CreativeWork", "name": "ADA MouthHealthy.org", "url": "https://www.mouthhealthy.org/all-topics-a-z/scaling-and-root-planing"}, {"@type": "CreativeWork", "name": "대한치주과학회 (대국민 페이지)", "url": "https://www.kperio.org/patient/General.php"}, {"@type": "CreativeWork", "name": "WHO (세계보건기구) 구강건강 데이터 포털 (Global Oral Health Status Report 2022 기반)", "url": "https://www.who.int/data/gho/data/themes/oral-health-data-portal"}, {"@type": "CreativeWork", "name": "대한치과의사협회", "url": "https://www.kda.or.kr/kda/kdaNews/kdaPress/board_read.kda?board_key=39861"}]}</script>
 </head>
@@ -254,7 +273,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
-  data-search="가야치과병원 서초구 방배동 서울특별시 서초구 방배로 177, 4~6층 (방배동) 치과병원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-search="가야치과병원 서초구 방배동 서울특별시 서초구 방배로 177, 4~6층 (방배동) 치과병원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 토요일 토요일진료 전문의 내방역 콘빔CT CT"
+  data-h="540-1080,540-1080,540-1080,540-1080,540-1080,540-840" data-hs="1" data-st="naebang"
+  data-ln="750-840" data-bk="0"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-02" data-booking="0">
   <div class="card-top">
@@ -276,7 +297,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 틀니 보철 예방 구강악안면 치주 교합"
-  data-search="강남레옹치과의원 서초구 서초동 서울특별시 서초구 강남대로 415, 대동빌딩 4층 (서초동) 치과의원 임플란트 스케일링 잇몸 사랑니 틀니 보철 예방 구강악안면 치주 교합 구강악안면외과 치과보철과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="강남레옹치과의원 서초구 서초동 서울특별시 서초구 강남대로 415, 대동빌딩 4층 (서초동) 치과의원 임플란트 스케일링 잇몸 사랑니 틀니 보철 예방 구강악안면 치주 교합 구강악안면외과 치과보철과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 강남역 신논현역 콘빔CT CT"
+  data-h="600-1260,600-1140,600-1140,600-1260,600-1140,600-900" data-hs="1" data-st="gangnam,sinnonhyeon"
+  data-ln="780-840" data-bk="1"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2014-05-22" data-booking="1">
   <div class="card-top">
@@ -287,7 +310,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 10:00–15:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 (요일별 다름) · 토 10:00–15:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 5명 · 전문의 3명</dd></div>
     <div><dt>주차</dt><dd>무료 · [주차 안내] 강남레옹치과 내원 시 주차장을 이용하시는 환자분들의 경우, 본원 건물의 뒤편 ‘기계식 주차장’과 인근에 위치한 ‘경동 민영 주차장’을 이용하시면 됩니다. (❗일요일 진료시 &lt;경동 민영 주차장&gt; 만 이용 가능합니다.) ✔️’건물 주차장’ 이용 - 무료주차 병원 건물 뒷편 기계식 주차장 ✔️’경동 민영 주차장’ 이용 - 1시간 주차권 제공 서울 서초구 서초로 73길 26 단, 본 건물 기계식 주차의 경우 🚨전기차는 주차가 불가🚨 ‘1층 야외 주차’ 혹은 ‘경동민영주차장’ 이용해주시길 바랍니다.</dd></div>
   </dl>
@@ -298,7 +321,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
-  data-search="강남모아치과의원 서초구 반포동 서울특별시 서초구 강남대로 543, 4층 (반포동, 국전빌딩) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-search="강남모아치과의원 서초구 반포동 서울특별시 서초구 강남대로 543, 4층 (반포동, 국전빌딩) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 논현역 콘빔CT CT"
+  data-h="570-1050,570-1050,570-870,570-1050,570-1050,570-750" data-hs="1" data-st="nonhyeon"
+  data-ln="750-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2000-04-28" data-booking="1">
   <div class="card-top">
@@ -309,7 +334,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–17:30 · 토 09:30–12:30 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–17:30 (요일별 다름) · 토 09:30–12:30 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>발렛파킹</dd></div>
   </dl>
@@ -320,7 +345,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
-  data-search="강남삼성치과의원 서초구 서초동 서울특별시 서초구 서초대로 287, 석정빌딩 3층 (서초동) 치과의원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-search="강남삼성치과의원 서초구 서초동 서울특별시 서초구 서초대로 287, 석정빌딩 3층 (서초동) 치과의원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 토요일 토요일진료 전문의 교대역 콘빔CT CT"
+  data-h="540-1080,540-1080,540-1080,540-1080,540-1080,540-780" data-hs="1" data-st="gyodae"
+  data-ln="780-840" data-bk="0"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2004-01-09" data-booking="0">
   <div class="card-top">
@@ -343,6 +370,8 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존"
   data-search="강남클리어치과의원 강남구 역삼동 서울특별시 강남구 강남대로 406, GLASS TOWER 8,17층 (역삼동) 치과의원 임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존 구강악안면외과 치주과 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-h="570-1230,570-1110,570-1110,570-1230,570-1110,570-990" data-hs="1" data-st=""
+  data-ln="780-840" data-bk="1"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2017-08-23" data-booking="1">
   <div class="card-top">
@@ -353,7 +382,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–20:30 · 토 09:30–16:30</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:30 (요일별 다름) · 토 09:30–16:30</dd></div>
     <div><dt>의료진</dt><dd>의사 5명 · 전문의 3명</dd></div>
     <div><dt>주차</dt><dd>3대 · 무료 · SUV 주차 불가</dd></div>
   </dl>
@@ -364,7 +393,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
-  data-search="강남현대치과의원 강남구 삼성동 서울특별시 강남구 테헤란로87길 17, 마젤란 21 아스테리움 303호 (삼성동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-search="강남현대치과의원 강남구 삼성동 서울특별시 강남구 테헤란로87길 17, 마젤란 21 아스테리움 303호 (삼성동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 토요일 토요일진료 전문의 삼성역 콘빔CT CT"
+  data-h="570-1110,570-1110,570-1110,570-1110,570-1110,570-840" data-hs="1" data-st="samseong"
+  data-ln="810-870" data-bk="0"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1998-11-06" data-booking="0">
   <div class="card-top">
@@ -386,7 +417,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="0" data-evening="0"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
-  data-search="고운얼굴치과의원 강남구 역삼동 서울특별시 강남구 테헤란로 328, 동우빌딩 701호 (역삼동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 전문의"
+  data-search="고운얼굴치과의원 강남구 역삼동 서울특별시 강남구 테헤란로 328, 동우빌딩 701호 (역삼동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 전문의 선릉역"
+  data-h="540-1080,540-1080,540-1080,540-1080,540-1080,0-0" data-hs="0" data-st="seolleung"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2013-03-27" data-booking="1">
   <div class="card-top">
@@ -408,7 +441,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
-  data-search="굿플란트치과의원 송파구 거여동 서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시] 치과의원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="굿플란트치과의원 송파구 거여동 서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시] 치과의원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 거여역 콘빔CT CT"
+  data-h="600-1260,600-1140,600-1260,600-1140,600-1140,600-840" data-hs="1" data-st="geoyeo"
+  data-ln="780-840" data-bk="1"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2018-11-21" data-booking="1">
   <div class="card-top">
@@ -419,7 +454,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 (요일별 다름) · 토 10:00–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 6명 · 전문의 4명</dd></div>
     <div><dt>주차</dt><dd>건물 주차타워 주차 가능 · SUV 가능</dd></div>
   </dl>
@@ -431,6 +466,8 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-search="내곡웰치과의원 서초구 내곡동 서울특별시 서초구 헌릉로8길 9-8, 402호 (내곡동, 내곡플라자) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-h="570-1110,570-1110,570-1110,570-780,570-1110,540-780" data-hs="1" data-st=""
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2015-03-02" data-booking="1">
   <div class="card-top">
@@ -441,7 +478,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:00–13:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–18:30 (요일별 다름) · 토 09:00–13:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 2명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>무료 · 본 건물은 기계식 셀프 주차 서초k타운은 1시간 주차 지원</dd></div>
   </dl>
@@ -452,7 +489,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="117"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
-  data-search="더이음치과의원 강남구 대치동 서울특별시 강남구 영동대로 421, 삼탄빌딩 2층 일부층 (대치동) 치과의원 임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치주과 치과보존과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="더이음치과의원 강남구 대치동 서울특별시 강남구 영동대로 421, 삼탄빌딩 2층 일부층 (대치동) 치과의원 임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치주과 치과보존과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 삼성역 콘빔CT CT"
+  data-h="570-1110,570-1260,570-1110,570-1260,570-1110,570-840" data-hs="1" data-st="samseong"
+  data-ln="780-840" data-bk="1"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2026-04-07" data-booking="1">
   <div class="card-top">
@@ -463,7 +502,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–21:00 (요일별 다름) · 토 09:30–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 2명 · 전문의 4명</dd></div>
     <div><dt>주차</dt><dd>117대 · 무료 · 진료시 무료, 주차권 지급</dd></div>
   </dl>
@@ -474,7 +513,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
-  data-search="덴탑치과의원 서초구 서초동 서울특별시 서초구 사임당로 178, 이즈타워 3층 302호 (서초동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-search="덴탑치과의원 서초구 서초동 서울특별시 서초구 사임당로 178, 이즈타워 3층 302호 (서초동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 양재역 콘빔CT CT"
+  data-h="570-1110,570-1110,570-1110,570-1110,570-1110,570-840" data-hs="1" data-st="yangjae"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2007-06-28" data-booking="1">
   <div class="card-top">
@@ -496,7 +537,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치주과" data-kw="임플란트 스케일링 잇몸 사랑니 예방 구강악안면 치주"
-  data-search="랭스치과의원 서초구 잠원동 서울특별시 서초구 강남대로 589, 3층 301호 302호 (잠원동) 치과의원 임플란트 스케일링 잇몸 사랑니 예방 구강악안면 치주 구강악안면외과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="랭스치과의원 서초구 잠원동 서울특별시 서초구 강남대로 589, 3층 301호 302호 (잠원동) 치과의원 임플란트 스케일링 잇몸 사랑니 예방 구강악안면 치주 구강악안면외과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 강남역 신사역 콘빔CT CT"
+  data-h="600-1140,600-1230,600-1140,600-1140,600-1230,600-960" data-hs="1" data-st="gangnam,sinsa"
+  data-ln="780-840" data-bk="1"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2022-11-07" data-booking="1">
   <div class="card-top">
@@ -507,7 +550,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–16:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–20:30 (요일별 다름) · 토 10:00–16:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 4명 · 전문의 2명</dd></div>
     <div><dt>주차</dt><dd>유료 · 최초 30분 3,000원 · 추가 요금 30분당 3,000원, 최대 40,000원 · 진료 시 주차권 제공해 드립니다.</dd></div>
   </dl>
@@ -518,7 +561,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
-  data-search="반포이치과의원 서초구 반포동 서울특별시 서초구 고무래로 32, 반포트라이엄프메딕스빌딩 302호 (반포동) 치과의원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="반포이치과의원 서초구 반포동 서울특별시 서초구 고무래로 32, 반포트라이엄프메딕스빌딩 302호 (반포동) 치과의원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 교대역 고속터미널역 콘빔CT CT"
+  data-h="570-1200,570-1110,570-1110,0-0,570-1110,570-840" data-hs="1" data-st="gyodae,express-terminal"
+  data-ln="780-840" data-bk="1"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="1982-11-23" data-booking="1">
   <div class="card-top">
@@ -529,7 +574,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–20:00 · 토 09:30–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:00 (요일별 다름) · 토 09:30–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
     <div><dt>주차</dt><dd>무료 · 발렛파킹</dd></div>
   </dl>
@@ -540,7 +585,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="20"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과,치주과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
-  data-search="보아치과의원 강남구 역삼동 서울특별시 강남구 테헤란로 107, 메디타워 4층 (역삼동) 치과의원 임플란트 교정 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치과교정과 치주과 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="보아치과의원 강남구 역삼동 서울특별시 강남구 테헤란로 107, 메디타워 4층 (역삼동) 치과의원 임플란트 교정 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치과교정과 치주과 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 강남역 콘빔CT CT"
+  data-h="0-0,570-1080,570-1080,570-1230,570-1080,540-810" data-hs="1" data-st="gangnam"
+  data-ln="780-840" data-bk="0"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2010-06-14" data-booking="0">
   <div class="card-top">
@@ -551,7 +598,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>토 09:00–13:30 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:30 (요일별 다름) · 토 09:00–13:30 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 3명 · 전문의 3명</dd></div>
     <div><dt>주차</dt><dd>20대 · 무료 · 진료 시 진료에 따라 30분~2시간 무료</dd></div>
   </dl>
@@ -562,7 +609,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
-  data-search="사람사랑치과의원 서초구 서초동 서울특별시 서초구 강남대로 435, 13층 (서초동, 주류성빌딩) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="사람사랑치과의원 서초구 서초동 서울특별시 서초구 강남대로 435, 13층 (서초동, 주류성빌딩) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 강남역 신논현역 콘빔CT CT"
+  data-h="600-1260,600-1140,600-1260,600-1140,600-1140,540-840" data-hs="1" data-st="gangnam,sinnonhyeon"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-09-18" data-booking="1">
   <div class="card-top">
@@ -573,7 +622,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 (요일별 다름) · 토 09:00–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 3명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>10대 · 무료</dd></div>
   </dl>
@@ -585,6 +634,8 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과,통합치의학과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-search="서울의리치과의원 송파구 신천동 서울특별시 송파구 올림픽로37길 130, 파크리오 제이동 4층 401호 (신천동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-h="600-1140,600-1140,0-0,600-1260,600-1140,600-840" data-hs="1" data-st=""
+  data-ln="780-840" data-bk="1"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2022-08-10" data-booking="1">
   <div class="card-top">
@@ -595,7 +646,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 (요일별 다름) · 토 10:00–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 2명</dd></div>
     <div><dt>주차</dt><dd>주차 가능</dd></div>
   </dl>
@@ -607,6 +658,8 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-search="서울하이안치과의원 강남구 논현동 서울특별시 강남구 학동로 335, 다른타워 5층 (논현동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-h="570-1080,570-1080,570-1230,570-1080,570-1080,570-780" data-hs="1" data-st=""
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-05-17" data-booking="1">
   <div class="card-top">
@@ -617,7 +670,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:00 · 토 09:30–13:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:30 (요일별 다름) · 토 09:30–13:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>건물 지하 주차장과 주변 공영주차장을 이용하실 수 있습니다. 처음 오시는 길이 어려우면 대표전화로 문의해 주세요.</dd></div>
   </dl>
@@ -629,6 +682,8 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과,통합치의학과" data-kw="임플란트 스케일링 잇몸 예방 치주"
   data-search="송파시카고치과의원 송파구 오금동 서울특별시 송파구 양재대로 1164, 401호, 402호 (오금동, 홍일빌딩) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-h="570-1080,570-1200,0-0,570-1080,570-1080,570-780" data-hs="1" data-st=""
+  data-ln="780-840" data-bk="1"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="1989-01-21" data-booking="1">
   <div class="card-top">
@@ -639,7 +694,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">치주과 1명</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:00 · 토 09:30–13:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:00 (요일별 다름) · 토 09:30–13:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 2명</dd></div>
     <div><dt>주차</dt><dd>무료 · 발렛파킹</dd></div>
   </dl>
@@ -667,7 +722,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
-      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
+      <a href="/station/">역세권</a><a href="/time/">시간으로 찾기</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a>
@@ -682,7 +737,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 19:29</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 23:29</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -696,6 +751,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051929" defer></script>
+<script src="/assets/app.js?v=202612052329" defer></script>
 </body>
 </html>

@@ -18,11 +18,19 @@
 - 치과 전문의: 477곳 (강남 207 · 서초 132 · 송파 138)
 - 네이버 예약: 316곳 (강남 141 · 서초 127 · 송파 48)
 
+## 진료시간 분포 (강남·서초·송파 합계, 2026-12-05)
+- 토요일 마감 시각대: 12:59까지 48곳 · 13:00–13:59 318곳 · 14:00–14:59 490곳 · 15:00–15:59 88곳 · 16:00–16:59 100곳 · 17:00–17:59 18곳 · 18:00 이후 14곳 · 시간 미확인 126곳
+- 토요일 마감 누적: 12시 이후 1071곳 · 14시 이후 710곳 · 15시 이후 220곳 · 16시 이후 132곳 · 18시 이후 14곳 · 19시 이후 6곳
+- 평일 마감 누적: 19시 이후 545곳 · 20시 이후 436곳 · 21시 이후 182곳 · 22시 이후 3곳
+- 일요일·공휴일 진료 확인 10곳 (시간은 공개자료에 없어 시간 필터를 만들지 않음)
+- 마감 시각은 진료 종료 시각이며 초진 접수 마감 시각이 아닙니다. 시간 미확인은 휴진이 아닙니다.
+
 ## 핵심 경로
 ### 시작
 - 홈: https://dentalfinder.onemacs.com/
 - 전체 치과 1,202곳: https://dentalfinder.onemacs.com/clinics/
 - 수록 기준·출처·자료 명세: https://dentalfinder.onemacs.com/method/
+- 역별 토요일 마감 분포: https://dentalfinder.onemacs.com/time/
 - 정보 정정: https://dentalfinder.onemacs.com/correct/
 
 ### 지역별
@@ -95,7 +103,7 @@
 - 당뇨·고혈압·항응고제 복용자의 치과치료: https://dentalfinder.onemacs.com/treatments/systemic-medication/
 - 구강암 — 2주 이상 낫지 않는 입안 병변은 확인: https://dentalfinder.onemacs.com/treatments/oral-cancer/
 
-### 질문과 답 (FAQ 29건)
+### 질문과 답 (FAQ 32건)
 - 강남에서 저녁 늦게까지 진료하는 치과는 어떻게 찾나요?: https://dentalfinder.onemacs.com/qna/night-clinic/
 - 치과를 고를 때 가장 먼저 확인할 것은 무엇인가요?: https://dentalfinder.onemacs.com/qna/how-to-choose/
 - 임플란트 상담 전에 무엇을 준비하면 좋나요?: https://dentalfinder.onemacs.com/qna/implant-consult/
@@ -125,6 +133,9 @@
 - 이갈이 때문에 교합 조정(치아 갈기)을 하라고 하는데 맞나요?: https://dentalfinder.onemacs.com/qna/bruxism-occlusal-adjustment/
 - 이가 완전히 빠졌을 때 어떻게 해야 하나요?: https://dentalfinder.onemacs.com/qna/tooth-avulsion/
 - 치과 검진은 꼭 6개월마다 받아야 하나요?: https://dentalfinder.onemacs.com/qna/checkup-interval-evidence/
+- 토요일은 몇 시까지 진료하나요?: https://dentalfinder.onemacs.com/qna/sat-until/
+- 평일 야간진료는 몇 시까지 하나요?: https://dentalfinder.onemacs.com/qna/night-until/
+- 일요일에도 문 여는 치과가 있나요?: https://dentalfinder.onemacs.com/qna/sunday-hours/
 
 ### 공식 브리핑 (치과 회원 제출 · 운영자 팩트 심사 승인)
 - 전체: https://dentalfinder.onemacs.com/briefings/

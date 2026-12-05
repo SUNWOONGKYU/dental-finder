@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>역으로 찾는 치과 — 강남·서초·송파 역세권 23곳 | 덴탈 파인더</title>
-<meta name="description" content="강남·서초·송파 치과의 교통편 자료에서 가장 많이 언급된 역 23곳. 역별 치과 수와 주차·토요일 진료 여부.">
+<meta name="description" content="강남·서초·송파 치과의 교통편 자료에서 가장 많이 언급된 역 23곳. 역별 치과 수와 토요일 14·15·16시 이후 진료 여부.">
 <meta name="theme-color" content="#0E6B5F">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="750b2a41af0f623bef474b6cbd80ee212fde97ef">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="덴탈 파인더">
 <meta property="og:title" content="역으로 찾는 치과 — 강남·서초·송파 역세권 23곳 | 덴탈 파인더">
-<meta property="og:description" content="강남·서초·송파 치과의 교통편 자료에서 가장 많이 언급된 역 23곳. 역별 치과 수와 주차·토요일 진료 여부.">
+<meta property="og:description" content="강남·서초·송파 치과의 교통편 자료에서 가장 많이 언급된 역 23곳. 역별 치과 수와 토요일 14·15·16시 이후 진료 여부.">
 <meta property="og:url" content="https://dentalfinder.onemacs.com/station/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -199,6 +199,25 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
 .conflict-policy b{margin-right:6px;color:#8a5a12}
 .q-src{margin-top:10px}
+/* 시간·조건 검색 (2026-12-05 P1+P2) */
+.clinic-card{content-visibility:auto;contain-intrinsic-size:0 260px}
+.time-row .field{flex:1 1 150px}
+.result-summary{margin:4px 0 10px;font-size:13px;font-weight:700;color:var(--brand-2);background:var(--brand-softer);
+  border:1px solid var(--line-soft);border-radius:9px;padding:8px 12px;line-height:1.55}
+.result-summary:empty{display:none}
+.query-chips[hidden]{display:none}
+.query-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1f5a52;
+  background:#e6f2ef;border:1px solid #cfe8df;border-radius:999px;padding:4px 10px}
+.query-chip button{border:0;background:#fff;color:#1f5a52;font:inherit;font-size:11.5px;
+  border-radius:999px;padding:2px 7px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fact-block .fact-table caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 6px}
+.fact-names{font-size:13px;line-height:1.75;margin:0 0 6px;color:var(--ink-2)}
+.fact-names b{color:var(--brand-2)}
+.faq-block{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.faq-block h3{margin:0 0 6px;font-size:15px;line-height:1.5}
+.faq-block p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.clinic-card[data-now]::after{content:attr(data-now);display:inline-block;margin:6px 0 0;font-size:11.5px;font-weight:800;
+  color:#8a5a12;background:#fbf1d8;border:1px solid #eddfb8;border-radius:6px;padding:2px 7px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "역세권", "item": "https://dentalfinder.onemacs.com/station/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "역세권별 치과 목록", "url": "https://dentalfinder.onemacs.com/station/", "numberOfItems": 23, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "강남역", "url": "https://dentalfinder.onemacs.com/station/gangnam/"}, {"@type": "ListItem", "position": 2, "name": "교대역", "url": "https://dentalfinder.onemacs.com/station/gyodae/"}, {"@type": "ListItem", "position": 3, "name": "선릉역", "url": "https://dentalfinder.onemacs.com/station/seolleung/"}, {"@type": "ListItem", "position": 4, "name": "압구정역", "url": "https://dentalfinder.onemacs.com/station/apgujeong/"}, {"@type": "ListItem", "position": 5, "name": "신사역", "url": "https://dentalfinder.onemacs.com/station/sinsa/"}, {"@type": "ListItem", "position": 6, "name": "양재역", "url": "https://dentalfinder.onemacs.com/station/yangjae/"}, {"@type": "ListItem", "position": 7, "name": "신논현역", "url": "https://dentalfinder.onemacs.com/station/sinnonhyeon/"}, {"@type": "ListItem", "position": 8, "name": "역삼역", "url": "https://dentalfinder.onemacs.com/station/yeoksam/"}, {"@type": "ListItem", "position": 9, "name": "이수역", "url": "https://dentalfinder.onemacs.com/station/isu/"}, {"@type": "ListItem", "position": 10, "name": "한티역", "url": "https://dentalfinder.onemacs.com/station/hanti/"}, {"@type": "ListItem", "position": 11, "name": "논현역", "url": "https://dentalfinder.onemacs.com/station/nonhyeon/"}, {"@type": "ListItem", "position": 12, "name": "삼성역", "url": "https://dentalfinder.onemacs.com/station/samseong/"}, {"@type": "ListItem", "position": 13, "name": "잠실역", "url": "https://dentalfinder.onemacs.com/station/jamsil/"}, {"@type": "ListItem", "position": 14, "name": "강남구청역", "url": "https://dentalfinder.onemacs.com/station/gangnam-gucheong/"}, {"@type": "ListItem", "position": 15, "name": "청담역", "url": "https://dentalfinder.onemacs.com/station/cheongdam/"}, {"@type": "ListItem", "position": 16, "name": "내방역", "url": "https://dentalfinder.onemacs.com/station/naebang/"}, {"@type": "ListItem", "position": 17, "name": "방배역", "url": "https://dentalfinder.onemacs.com/station/bangbae/"}, {"@type": "ListItem", "position": 18, "name": "대치역", "url": "https://dentalfinder.onemacs.com/station/daechi/"}, {"@type": "ListItem", "position": 19, "name": "압구정로데오역", "url": "https://dentalfinder.onemacs.com/station/apgujeong-rodeo/"}, {"@type": "ListItem", "position": 20, "name": "학동역", "url": "https://dentalfinder.onemacs.com/station/hakdong/"}, {"@type": "ListItem", "position": 21, "name": "도곡역", "url": "https://dentalfinder.onemacs.com/station/dogok/"}, {"@type": "ListItem", "position": 22, "name": "거여역", "url": "https://dentalfinder.onemacs.com/station/geoyeo/"}, {"@type": "ListItem", "position": 23, "name": "고속터미널역", "url": "https://dentalfinder.onemacs.com/station/express-terminal/"}]}</script>
 </head>
@@ -221,11 +240,14 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <div class="wrap sec">
   <p class="eyebrow">역세권</p>
   <h1 class="page-head">역으로 찾는 치과</h1>
-  <div class="answer"><p>강남·서초·송파 치과의 교통편 자료에서 가장 많이 언급된 역 23곳의 치과 목록입니다. 각 역 페이지에 인근 치과 수·주차 안내·토요일 진료 여부를 정리했습니다.</p><small>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> 확인 기준</small></div>
+  <div class="answer"><p>강남·서초·송파 치과의 교통편 자료에서 가장 많이 언급된 역 23곳입니다. 역마다 인근 치과 수와 함께 토요일 진료시간이 확인된 곳, 14·15·16시 이후까지 진료하는 곳을 같은 기준으로 셌습니다.</p><small>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> 확인 기준</small></div>
   <div class="table-wrap"><table class="data-table">
-    <thead><tr><th>역</th><th>강남구</th><th>서초구</th><th>송파구</th><th>합계</th></tr></thead>
-    <tbody><tr><th scope="row"><a href="/station/gangnam/"><b>강남역</b></a></th><td>34</td><td>37</td><td>0</td><td><b>71</b></td></tr><tr><th scope="row"><a href="/station/gyodae/"><b>교대역</b></a></th><td>0</td><td>42</td><td>0</td><td><b>42</b></td></tr><tr><th scope="row"><a href="/station/seolleung/"><b>선릉역</b></a></th><td>36</td><td>0</td><td>0</td><td><b>36</b></td></tr><tr><th scope="row"><a href="/station/apgujeong/"><b>압구정역</b></a></th><td>33</td><td>0</td><td>0</td><td><b>33</b></td></tr><tr><th scope="row"><a href="/station/sinsa/"><b>신사역</b></a></th><td>23</td><td>8</td><td>1</td><td><b>32</b></td></tr><tr><th scope="row"><a href="/station/yangjae/"><b>양재역</b></a></th><td>12</td><td>19</td><td>0</td><td><b>31</b></td></tr><tr><th scope="row"><a href="/station/sinnonhyeon/"><b>신논현역</b></a></th><td>9</td><td>17</td><td>0</td><td><b>26</b></td></tr><tr><th scope="row"><a href="/station/yeoksam/"><b>역삼역</b></a></th><td>25</td><td>1</td><td>0</td><td><b>26</b></td></tr><tr><th scope="row"><a href="/station/isu/"><b>이수역</b></a></th><td>0</td><td>24</td><td>1</td><td><b>25</b></td></tr><tr><th scope="row"><a href="/station/hanti/"><b>한티역</b></a></th><td>23</td><td>0</td><td>0</td><td><b>23</b></td></tr><tr><th scope="row"><a href="/station/nonhyeon/"><b>논현역</b></a></th><td>10</td><td>11</td><td>0</td><td><b>21</b></td></tr><tr><th scope="row"><a href="/station/samseong/"><b>삼성역</b></a></th><td>20</td><td>0</td><td>0</td><td><b>20</b></td></tr><tr><th scope="row"><a href="/station/jamsil/"><b>잠실역</b></a></th><td>0</td><td>0</td><td>19</td><td><b>19</b></td></tr><tr><th scope="row"><a href="/station/gangnam-gucheong/"><b>강남구청역</b></a></th><td>17</td><td>0</td><td>1</td><td><b>18</b></td></tr><tr><th scope="row"><a href="/station/cheongdam/"><b>청담역</b></a></th><td>15</td><td>0</td><td>0</td><td><b>15</b></td></tr><tr><th scope="row"><a href="/station/naebang/"><b>내방역</b></a></th><td>0</td><td>14</td><td>0</td><td><b>14</b></td></tr><tr><th scope="row"><a href="/station/bangbae/"><b>방배역</b></a></th><td>0</td><td>14</td><td>0</td><td><b>14</b></td></tr><tr><th scope="row"><a href="/station/daechi/"><b>대치역</b></a></th><td>12</td><td>0</td><td>0</td><td><b>12</b></td></tr><tr><th scope="row"><a href="/station/apgujeong-rodeo/"><b>압구정로데오역</b></a></th><td>11</td><td>0</td><td>1</td><td><b>12</b></td></tr><tr><th scope="row"><a href="/station/hakdong/"><b>학동역</b></a></th><td>12</td><td>0</td><td>0</td><td><b>12</b></td></tr><tr><th scope="row"><a href="/station/dogok/"><b>도곡역</b></a></th><td>11</td><td>0</td><td>0</td><td><b>11</b></td></tr><tr><th scope="row"><a href="/station/geoyeo/"><b>거여역</b></a></th><td>0</td><td>0</td><td>10</td><td><b>10</b></td></tr><tr><th scope="row"><a href="/station/express-terminal/"><b>고속터미널역</b></a></th><td>0</td><td>10</td><td>0</td><td><b>10</b></td></tr></tbody></table></div>
-  <p class="srcline">교통편에 적힌 가장 가까운 역을 기준으로 세었습니다. 같은 치과가 여러 역에 함께 나올 수 있습니다.</p>
+    <thead><tr><th>역</th><th>강남구</th><th>서초구</th><th>송파구</th><th>합계</th><th>토요일 확인</th>
+      <th>14시 이후</th><th>15시 이후</th><th>16시 이후</th><th>시간 미확인</th></tr></thead>
+    <tbody><tr><th scope="row"><a href="/station/gangnam/"><b>강남역</b></a></th><td>34</td><td>37</td><td>0</td><td>71</td><td>66</td><td>54</td><td><b>30</b></td><td>17</td><td>5</td></tr><tr><th scope="row"><a href="/station/gyodae/"><b>교대역</b></a></th><td>0</td><td>42</td><td>0</td><td>42</td><td>37</td><td>26</td><td><b>5</b></td><td>2</td><td>5</td></tr><tr><th scope="row"><a href="/station/seolleung/"><b>선릉역</b></a></th><td>36</td><td>0</td><td>0</td><td>36</td><td>29</td><td>20</td><td><b>8</b></td><td>1</td><td>7</td></tr><tr><th scope="row"><a href="/station/apgujeong/"><b>압구정역</b></a></th><td>33</td><td>0</td><td>0</td><td>33</td><td>31</td><td>25</td><td><b>17</b></td><td>12</td><td>2</td></tr><tr><th scope="row"><a href="/station/sinsa/"><b>신사역</b></a></th><td>23</td><td>8</td><td>1</td><td>32</td><td>30</td><td>23</td><td><b>16</b></td><td>12</td><td>2</td></tr><tr><th scope="row"><a href="/station/yangjae/"><b>양재역</b></a></th><td>12</td><td>19</td><td>0</td><td>31</td><td>27</td><td>14</td><td><b>2</b></td><td>1</td><td>4</td></tr><tr><th scope="row"><a href="/station/sinnonhyeon/"><b>신논현역</b></a></th><td>9</td><td>17</td><td>0</td><td>26</td><td>22</td><td>20</td><td><b>8</b></td><td>3</td><td>4</td></tr><tr><th scope="row"><a href="/station/yeoksam/"><b>역삼역</b></a></th><td>25</td><td>1</td><td>0</td><td>26</td><td>15</td><td>7</td><td><b>4</b></td><td>2</td><td>11</td></tr><tr><th scope="row"><a href="/station/isu/"><b>이수역</b></a></th><td>0</td><td>24</td><td>1</td><td>25</td><td>25</td><td>20</td><td><b>4</b></td><td>3</td><td>0</td></tr><tr><th scope="row"><a href="/station/hanti/"><b>한티역</b></a></th><td>23</td><td>0</td><td>0</td><td>23</td><td>23</td><td>20</td><td><b>7</b></td><td>1</td><td>0</td></tr><tr><th scope="row"><a href="/station/nonhyeon/"><b>논현역</b></a></th><td>10</td><td>11</td><td>0</td><td>21</td><td>21</td><td>15</td><td><b>7</b></td><td>4</td><td>0</td></tr><tr><th scope="row"><a href="/station/samseong/"><b>삼성역</b></a></th><td>20</td><td>0</td><td>0</td><td>20</td><td>17</td><td>13</td><td><b>3</b></td><td>1</td><td>3</td></tr><tr><th scope="row"><a href="/station/jamsil/"><b>잠실역</b></a></th><td>0</td><td>0</td><td>19</td><td>19</td><td>18</td><td>12</td><td><b>4</b></td><td>3</td><td>1</td></tr><tr><th scope="row"><a href="/station/gangnam-gucheong/"><b>강남구청역</b></a></th><td>17</td><td>0</td><td>1</td><td>18</td><td>17</td><td>13</td><td><b>4</b></td><td>2</td><td>1</td></tr><tr><th scope="row"><a href="/station/cheongdam/"><b>청담역</b></a></th><td>15</td><td>0</td><td>0</td><td>15</td><td>14</td><td>8</td><td><b>2</b></td><td>2</td><td>1</td></tr><tr><th scope="row"><a href="/station/naebang/"><b>내방역</b></a></th><td>0</td><td>14</td><td>0</td><td>14</td><td>13</td><td>8</td><td><b>2</b></td><td>0</td><td>1</td></tr><tr><th scope="row"><a href="/station/bangbae/"><b>방배역</b></a></th><td>0</td><td>14</td><td>0</td><td>14</td><td>13</td><td>5</td><td><b>3</b></td><td>0</td><td>1</td></tr><tr><th scope="row"><a href="/station/daechi/"><b>대치역</b></a></th><td>12</td><td>0</td><td>0</td><td>12</td><td>10</td><td>9</td><td><b>3</b></td><td>2</td><td>2</td></tr><tr><th scope="row"><a href="/station/apgujeong-rodeo/"><b>압구정로데오역</b></a></th><td>11</td><td>0</td><td>1</td><td>12</td><td>9</td><td>6</td><td><b>4</b></td><td>2</td><td>3</td></tr><tr><th scope="row"><a href="/station/hakdong/"><b>학동역</b></a></th><td>12</td><td>0</td><td>0</td><td>12</td><td>11</td><td>11</td><td><b>3</b></td><td>3</td><td>1</td></tr><tr><th scope="row"><a href="/station/dogok/"><b>도곡역</b></a></th><td>11</td><td>0</td><td>0</td><td>11</td><td>11</td><td>8</td><td><b>3</b></td><td>2</td><td>0</td></tr><tr><th scope="row"><a href="/station/geoyeo/"><b>거여역</b></a></th><td>0</td><td>0</td><td>10</td><td>10</td><td>10</td><td>5</td><td><b>0</b></td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="/station/express-terminal/"><b>고속터미널역</b></a></th><td>0</td><td>10</td><td>0</td><td>10</td><td>8</td><td>6</td><td><b>1</b></td><td>0</td><td>2</td></tr></tbody></table></div>
+  <p class="srcline">교통편에 적힌 가장 가까운 역을 기준으로 세었습니다. 같은 치과가 여러 역에 함께 나올 수 있습니다.
+  ‘시간 미확인’은 토요일 진료시간이 공개자료에 없는 곳이며 휴진이 아닙니다. 역별 마감 분포는
+  <a href="/time/">시간으로 찾기</a>에 한 장으로 정리했습니다.</p>
 </div>
 </main>
 
@@ -239,7 +261,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
-      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
+      <a href="/station/">역세권</a><a href="/time/">시간으로 찾기</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a>
@@ -254,7 +276,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 19:29</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 23:29</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -268,6 +290,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051929" defer></script>
+<script src="/assets/app.js?v=202612052329" defer></script>
 </body>
 </html>

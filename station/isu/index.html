@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>이수역 인근 치과 25곳 — 진료시간·주차·거리 | 덴탈 파인더</title>
-<meta name="description" content="교통편 자료에 ‘이수역’이 확인된 강남·서초·송파 치과는 25곳이며, 그중 주차 안내가 확인된 곳은 21곳, 토요일 진료가 확인된 곳은 25곳입니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 25곳·치과병원 0곳.">
+<title>이수역 인근 치과 25곳 — 토요일 15시 이후 4곳 | 덴탈 파인더</title>
+<meta name="description" content="이수역 인근 치과 25곳 중 토요일 진료시간이 확인된 곳은 25곳입니다. 그중 15시(오후 3시) 이후까지 진료하는 곳은 4곳, 16시 이후는 3곳, 18시 이후는 1곳입니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 25곳·치과병원 0곳.">
 <meta name="theme-color" content="#0E6B5F">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="750b2a41af0f623bef474b6cbd80ee212fde97ef">
 <link rel="canonical" href="https://dentalfinder.onemacs.com/station/isu/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="덴탈 파인더">
-<meta property="og:title" content="이수역 인근 치과 25곳 — 진료시간·주차·거리 | 덴탈 파인더">
-<meta property="og:description" content="교통편 자료에 ‘이수역’이 확인된 강남·서초·송파 치과는 25곳이며, 그중 주차 안내가 확인된 곳은 21곳, 토요일 진료가 확인된 곳은 25곳입니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 25곳·치과병원 0곳.">
+<meta property="og:title" content="이수역 인근 치과 25곳 — 토요일 15시 이후 4곳 | 덴탈 파인더">
+<meta property="og:description" content="이수역 인근 치과 25곳 중 토요일 진료시간이 확인된 곳은 25곳입니다. 그중 15시(오후 3시) 이후까지 진료하는 곳은 4곳, 16시 이후는 3곳, 18시 이후는 1곳입니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 25곳·치과병원 0곳.">
 <meta property="og:url" content="https://dentalfinder.onemacs.com/station/isu/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -199,8 +199,27 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
 .conflict-policy b{margin-right:6px;color:#8a5a12}
 .q-src{margin-top:10px}
+/* 시간·조건 검색 (2026-12-05 P1+P2) */
+.clinic-card{content-visibility:auto;contain-intrinsic-size:0 260px}
+.time-row .field{flex:1 1 150px}
+.result-summary{margin:4px 0 10px;font-size:13px;font-weight:700;color:var(--brand-2);background:var(--brand-softer);
+  border:1px solid var(--line-soft);border-radius:9px;padding:8px 12px;line-height:1.55}
+.result-summary:empty{display:none}
+.query-chips[hidden]{display:none}
+.query-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1f5a52;
+  background:#e6f2ef;border:1px solid #cfe8df;border-radius:999px;padding:4px 10px}
+.query-chip button{border:0;background:#fff;color:#1f5a52;font:inherit;font-size:11.5px;
+  border-radius:999px;padding:2px 7px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fact-block .fact-table caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 6px}
+.fact-names{font-size:13px;line-height:1.75;margin:0 0 6px;color:var(--ink-2)}
+.fact-names b{color:var(--brand-2)}
+.faq-block{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.faq-block h3{margin:0 0 6px;font-size:15px;line-height:1.5}
+.faq-block p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.clinic-card[data-now]::after{content:attr(data-now);display:inline-block;margin:6px 0 0;font-size:11.5px;font-weight:800;
+  color:#8a5a12;background:#fbf1d8;border:1px solid #eddfb8;border-radius:6px;padding:2px 7px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "역세권", "item": "https://dentalfinder.onemacs.com/station/"}, {"@type": "ListItem", "position": 4, "name": "이수역", "item": "https://dentalfinder.onemacs.com/station/isu/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "이수역 인근 치과 목록", "description": "교통편 자료에 이수역이 확인된 강남·서초·송파 치과 25곳의 목록과 항목별 출처·확인일 병원에게서 돈을 받지 않고 진료 품질 종합 순위를 만들지 않는 비영리 자료입니다.", "url": "https://dentalfinder.onemacs.com/station/isu/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-05", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "역세권"}, {"@type": "PropertyValue", "name": "진료시간"}, {"@type": "PropertyValue", "name": "주차 안내"}, {"@type": "PropertyValue", "name": "도보 거리"}, {"@type": "PropertyValue", "name": "출처와 확인일"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "이수역 인근 치과", "url": "https://dentalfinder.onemacs.com/station/isu/", "numberOfItems": 25, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dentalfinder.onemacs.com/clinic/557/", "name": "광덕안정치과의원"}, {"@type": "ListItem", "position": 2, "url": "https://dentalfinder.onemacs.com/clinic/594/", "name": "라임프로치과의원"}, {"@type": "ListItem", "position": 3, "url": "https://dentalfinder.onemacs.com/clinic/617/", "name": "바른이앤유치과교정과치과의원"}, {"@type": "ListItem", "position": 4, "url": "https://dentalfinder.onemacs.com/clinic/630/", "name": "방배본치과의원"}, {"@type": "ListItem", "position": 5, "url": "https://dentalfinder.onemacs.com/clinic/683/", "name": "서울이수플란트치과의원"}, {"@type": "ListItem", "position": 6, "url": "https://dentalfinder.onemacs.com/clinic/720/", "name": "신상완치과의원"}, {"@type": "ListItem", "position": 7, "url": "https://dentalfinder.onemacs.com/clinic/794/", "name": "이수연세바로치과교정과의원"}, {"@type": "ListItem", "position": 8, "url": "https://dentalfinder.onemacs.com/clinic/795/", "name": "이수치과의원"}, {"@type": "ListItem", "position": 9, "url": "https://dentalfinder.onemacs.com/clinic/799/", "name": "이을치과의원"}, {"@type": "ListItem", "position": 10, "url": "https://dentalfinder.onemacs.com/clinic/561/", "name": "그루터기치과의원"}, {"@type": "ListItem", "position": 11, "url": "https://dentalfinder.onemacs.com/clinic/682/", "name": "서울원픽치과의원"}, {"@type": "ListItem", "position": 12, "url": "https://dentalfinder.onemacs.com/clinic/723/", "name": "심플인플란트치과의원"}, {"@type": "ListItem", "position": 13, "url": "https://dentalfinder.onemacs.com/clinic/750/", "name": "연세브라이튼치과의원"}, {"@type": "ListItem", "position": 14, "url": "https://dentalfinder.onemacs.com/clinic/762/", "name": "연세푸르다치과의원"}, {"@type": "ListItem", "position": 15, "url": "https://dentalfinder.onemacs.com/clinic/779/", "name": "웰치과의원"}, {"@type": "ListItem", "position": 16, "url": "https://dentalfinder.onemacs.com/clinic/555/", "name": "골든시니어치과의원"}, {"@type": "ListItem", "position": 17, "url": "https://dentalfinder.onemacs.com/clinic/558/", "name": "광림치과의원"}, {"@type": "ListItem", "position": 18, "url": "https://dentalfinder.onemacs.com/clinic/634/", "name": "방배화이트플란트치과의원"}, {"@type": "ListItem", "position": 19, "url": "https://dentalfinder.onemacs.com/clinic/639/", "name": "보스톤은세치과의원"}, {"@type": "ListItem", "position": 20, "url": "https://dentalfinder.onemacs.com/clinic/776/", "name": "웃는바른이치과교정과치과의원"}, {"@type": "ListItem", "position": 21, "url": "https://dentalfinder.onemacs.com/clinic/798/", "name": "이윤희치과의원"}, {"@type": "ListItem", "position": 22, "url": "https://dentalfinder.onemacs.com/clinic/832/", "name": "최인호치과의원"}, {"@type": "ListItem", "position": 23, "url": "https://dentalfinder.onemacs.com/clinic/980/", "name": "서울S플러스치과의원"}, {"@type": "ListItem", "position": 24, "url": "https://dentalfinder.onemacs.com/clinic/718/", "name": "신기현치과의원"}, {"@type": "ListItem", "position": 25, "url": "https://dentalfinder.onemacs.com/clinic/840/", "name": "킴스치과의원"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dentalfinder.onemacs.com/"}, {"@type": "ListItem", "position": 2, "name": "치과 찾기", "item": "https://dentalfinder.onemacs.com/clinics/"}, {"@type": "ListItem", "position": 3, "name": "역세권", "item": "https://dentalfinder.onemacs.com/station/"}, {"@type": "ListItem", "position": 4, "name": "이수역", "item": "https://dentalfinder.onemacs.com/station/isu/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "이수역 인근 치과 목록", "description": "교통편 자료에 이수역이 확인된 강남·서초·송파 치과 25곳의 목록과 항목별 출처·확인일 병원에게서 돈을 받지 않고 진료 품질 종합 순위를 만들지 않는 비영리 자료입니다.", "url": "https://dentalfinder.onemacs.com/station/isu/", "usageInfo": "https://dentalfinder.onemacs.com/method/", "identifier": "https://dentalfinder.onemacs.com/#dataset", "keywords": ["치과", "치과의원", "치과병원", "진료시간", "토요일 진료", "야간진료", "주차", "교통", "강남구", "서초구", "송파구"], "license": "https://dentalfinder.onemacs.com/method/", "creator": {"@type": "Organization", "name": "덴탈 파인더", "url": "https://dentalfinder.onemacs.com/", "email": "wksun999@gmail.com"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "dateModified": "2026-12-05", "temporalCoverage": "2026-12-03/2026-12-05", "spatialCoverage": [{"@type": "Place", "name": "서울특별시 강남구"}, {"@type": "Place", "name": "서울특별시 서초구"}, {"@type": "Place", "name": "서울특별시 송파구"}], "variableMeasured": [{"@type": "PropertyValue", "name": "역세권"}, {"@type": "PropertyValue", "name": "진료시간"}, {"@type": "PropertyValue", "name": "토요일 마감 시각대별 치과 수"}, {"@type": "PropertyValue", "name": "주차 안내"}, {"@type": "PropertyValue", "name": "도보 거리"}, {"@type": "PropertyValue", "name": "출처와 확인일"}], "measurementTechnique": "건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서 확인해 값마다 출처와 확인일을 표시", "distribution": [{"@type": "DataDownload", "contentUrl": "https://dentalfinder.onemacs.com/sitemap.xml", "encodingFormat": "application/xml"}], "citation": [{"@type": "CreativeWork", "name": "건강보험심사평가원 병원정보서비스", "url": "https://www.hira.or.kr"}, {"@type": "CreativeWork", "name": "병원 공식 홈페이지"}, {"@type": "CreativeWork", "name": "네이버 플레이스", "url": "https://map.naver.com"}, {"@type": "CreativeWork", "name": "카카오맵", "url": "https://map.kakao.com"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "이수역 인근 치과", "url": "https://dentalfinder.onemacs.com/station/isu/", "numberOfItems": 25, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dentalfinder.onemacs.com/clinic/557/", "name": "광덕안정치과의원"}, {"@type": "ListItem", "position": 2, "url": "https://dentalfinder.onemacs.com/clinic/594/", "name": "라임프로치과의원"}, {"@type": "ListItem", "position": 3, "url": "https://dentalfinder.onemacs.com/clinic/617/", "name": "바른이앤유치과교정과치과의원"}, {"@type": "ListItem", "position": 4, "url": "https://dentalfinder.onemacs.com/clinic/630/", "name": "방배본치과의원"}, {"@type": "ListItem", "position": 5, "url": "https://dentalfinder.onemacs.com/clinic/683/", "name": "서울이수플란트치과의원"}, {"@type": "ListItem", "position": 6, "url": "https://dentalfinder.onemacs.com/clinic/720/", "name": "신상완치과의원"}, {"@type": "ListItem", "position": 7, "url": "https://dentalfinder.onemacs.com/clinic/794/", "name": "이수연세바로치과교정과의원"}, {"@type": "ListItem", "position": 8, "url": "https://dentalfinder.onemacs.com/clinic/795/", "name": "이수치과의원"}, {"@type": "ListItem", "position": 9, "url": "https://dentalfinder.onemacs.com/clinic/799/", "name": "이을치과의원"}, {"@type": "ListItem", "position": 10, "url": "https://dentalfinder.onemacs.com/clinic/561/", "name": "그루터기치과의원"}, {"@type": "ListItem", "position": 11, "url": "https://dentalfinder.onemacs.com/clinic/682/", "name": "서울원픽치과의원"}, {"@type": "ListItem", "position": 12, "url": "https://dentalfinder.onemacs.com/clinic/723/", "name": "심플인플란트치과의원"}, {"@type": "ListItem", "position": 13, "url": "https://dentalfinder.onemacs.com/clinic/750/", "name": "연세브라이튼치과의원"}, {"@type": "ListItem", "position": 14, "url": "https://dentalfinder.onemacs.com/clinic/762/", "name": "연세푸르다치과의원"}, {"@type": "ListItem", "position": 15, "url": "https://dentalfinder.onemacs.com/clinic/779/", "name": "웰치과의원"}, {"@type": "ListItem", "position": 16, "url": "https://dentalfinder.onemacs.com/clinic/555/", "name": "골든시니어치과의원"}, {"@type": "ListItem", "position": 17, "url": "https://dentalfinder.onemacs.com/clinic/558/", "name": "광림치과의원"}, {"@type": "ListItem", "position": 18, "url": "https://dentalfinder.onemacs.com/clinic/634/", "name": "방배화이트플란트치과의원"}, {"@type": "ListItem", "position": 19, "url": "https://dentalfinder.onemacs.com/clinic/639/", "name": "보스톤은세치과의원"}, {"@type": "ListItem", "position": 20, "url": "https://dentalfinder.onemacs.com/clinic/776/", "name": "웃는바른이치과교정과치과의원"}, {"@type": "ListItem", "position": 21, "url": "https://dentalfinder.onemacs.com/clinic/798/", "name": "이윤희치과의원"}, {"@type": "ListItem", "position": 22, "url": "https://dentalfinder.onemacs.com/clinic/832/", "name": "최인호치과의원"}, {"@type": "ListItem", "position": 23, "url": "https://dentalfinder.onemacs.com/clinic/980/", "name": "서울S플러스치과의원"}, {"@type": "ListItem", "position": 24, "url": "https://dentalfinder.onemacs.com/clinic/718/", "name": "신기현치과의원"}, {"@type": "ListItem", "position": 25, "url": "https://dentalfinder.onemacs.com/clinic/840/", "name": "킴스치과의원"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이수역 인근에 토요일 오후 3시까지 진료하는 치과가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "있습니다. 2026-12-05 공개자료 기준 4곳입니다. 가장 늦은 곳은 이윤희치과의원(토 10:00–18:00)이고, 16시 이후까지 3곳, 15시대 마감 1곳입니다. 초진 접수 마감 시각은 공개자료에 없어 방문 전 전화 확인이 필요합니다."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -220,7 +239,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <nav class="crumbs" aria-label="현재 위치"><div class="wrap"><ol><li><a href="/">홈</a></li><li><a href="/clinics/">치과 찾기</a></li><li><a href="/station/">역세권</a></li><li aria-current="page">이수역</li></ol></div></nav>
 <div class="wrap sec">
   <p class="eyebrow">역세권 · 이수역</p>
-  <h1 class="page-head">이수역 인근 치과 25곳</h1>
+  <h1 class="page-head">이수역 인근 치과 25곳 <span class="h1-loc">토요일 15시 이후 4곳</span></h1>
   <div class="answer"><p>교통편 자료에 ‘이수역’이 확인된 강남·서초·송파 치과는 25곳이며, 그중 주차 안내가 확인된 곳은 21곳, 토요일 진료가 확인된 곳은 25곳입니다.</p><small>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> 확인 기준, 치과의원 25곳·치과병원 0곳</small></div>
   <div class="coverage-grid">
     <div><b>25</b><span>이수역 인근 치과</span></div>
@@ -228,6 +247,18 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><b>25</b><span>토요일 진료 확인</span></div>
     <div><b>1</b><span>일요일·공휴일 진료 확인</span></div>
   </div>
+  
+  <section class="block fact-block" id="time-facts">
+    <h2>이수역 인근 토요일 진료시간</h2>
+    <div class="answer"><p>이수역 인근 치과 25곳 중 토요일 진료시간이 확인된 곳은 25곳입니다. 그중 15시(오후 3시) 이후까지 진료하는 곳은 4곳, 16시 이후는 3곳, 18시 이후는 1곳입니다.</p>
+      <small>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> 확인 기준. 마감 시각은 진료 종료 시각이며 초진 접수 마감이 아닙니다.</small></div>
+    <div class="table-wrap"><table class="data-table fact-table">
+      <caption>토요일 마감 시각대별 치과 수</caption>
+      <thead><tr><th>토요일 마감</th><th>치과 수</th><th>이 시각 이후 진료(누적)</th></tr></thead>
+      <tbody><tr><th scope='row'>12:59까지</th><td>1</td><td>24</td></tr><tr><th scope='row'>13:00–13:59</th><td>4</td><td>24</td></tr><tr><th scope='row'>14:00–14:59</th><td>16</td><td>20</td></tr><tr><th scope='row'>15:00–15:59</th><td>1</td><td>4</td></tr><tr><th scope='row'>16:00–16:59</th><td>2</td><td>3</td></tr><tr><th scope='row'>17:00–17:59</th><td>0</td><td>1</td></tr><tr><th scope='row'>18:00 이후</th><td>1</td><td>1</td></tr></tbody></table></div>
+    <div class="fact-names-wrap"><h3>토요일 늦게까지 진료하는 치과 명단</h3><p class="fact-names"><b>토요일 18시 이후 진료(1곳):</b> <a href="/clinic/798/">이윤희치과의원</a>(토 10:00–18:00)</p><p class="fact-names"><b>토요일 16시 이후 진료(3곳):</b> <a href="/clinic/798/">이윤희치과의원</a>(토 10:00–18:00), <a href="/clinic/557/">광덕안정치과의원</a>(토 10:00–16:00), <a href="/clinic/682/">서울원픽치과의원</a>(토 09:30–16:00)</p><p class="fact-names"><b>토요일 15시 이후 진료(4곳):</b> <a href="/clinic/798/">이윤희치과의원</a>(토 10:00–18:00), <a href="/clinic/557/">광덕안정치과의원</a>(토 10:00–16:00), <a href="/clinic/682/">서울원픽치과의원</a>(토 09:30–16:00), <a href="/clinic/639/">보스톤은세치과의원</a>(토 09:30–15:30)</p><p class="srcline">괄호 안은 그 치과의 토요일 진료시간(공개자료)입니다. 마감 시각은 진료 종료 시각이며 초진 접수 마감 시각이 아닙니다.</p></div>
+    <div class="faq-block"><h3>이수역 인근에 토요일 오후 3시까지 진료하는 치과가 있나요?</h3><p>있습니다. <span class="nb">2026-12-05</span> 공개자료 기준 4곳입니다. 가장 늦은 곳은 이윤희치과의원(토 10:00–18:00)이고, 16시 이후까지 3곳, 15시대 마감 1곳입니다. 초진 접수 마감 시각은 공개자료에 없어 방문 전 전화 확인이 필요합니다.</p></div>
+  </section>
   <section class="block"><h2>구별 분포</h2>
     <div class="table-wrap"><table class="data-table station-table">
       <thead><tr><th>구</th><th>인근 치과</th><th>주차 안내</th><th>토요일 진료</th></tr></thead>
@@ -241,7 +272,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
-  data-search="광덕안정치과의원 서초구 방배동 서울특별시 서초구 동작대로 130, 3층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="광덕안정치과의원 서초구 방배동 서울특별시 서초구 동작대로 130, 3층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="600-1260,600-1260,600-1260,600-1260,600-1260,600-960" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2021-01-14" data-booking="1">
   <div class="card-top">
@@ -263,7 +296,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
-  data-search="라임프로치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 301,309호 (방배동, 방배디오슈페리움1) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="라임프로치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 301,309호 (방배동, 방배디오슈페리움1) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="570-1110,570-1260,0-0,570-1110,570-1110,570-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-01-21" data-booking="1">
   <div class="card-top">
@@ -274,7 +309,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">이수역 4번 출구로 나오시면 방배디오슈페리움 1차 (스타벅스 건물) 3층에 라임</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–21:00 (요일별 다름) · 토 09:30–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>무료 · 주상복합 빌딩이라서 이수역에서 가장 넓고 편리한 지하주차장이 있습니다. 지하 2층(B2)부터 지하 6층(B6)까지 자유롭게 자주식 주차 가능하며 전기차 충전 시설도 구비되어 있습니다.</dd></div>
   </dl>
@@ -285,7 +320,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="30"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과" data-kw="교정"
-  data-search="바른이앤유치과교정과치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 305호 (방배동, 방배디오슈페리움Ⅰ) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="바른이앤유치과교정과치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 305호 (방배동, 방배디오슈페리움Ⅰ) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="600-1110,600-1110,840-1230,0-0,600-1110,570-870" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-03-03" data-booking="1">
   <div class="card-top">
@@ -296,7 +333,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">7호선 이수역 4번출구</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:30–14:30 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 14:00–20:30 (요일별 다름) · 토 09:30–14:30 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>30대 · 유료 · 진료 2시간 무료</dd></div>
   </dl>
@@ -307,7 +344,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
-  data-search="방배본치과의원 서초구 방배동 서울특별시 서초구 동작대로 114, (재)원불교 유문빌딩 8층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-search="방배본치과의원 서초구 방배동 서울특별시 서초구 동작대로 114, (재)원불교 유문빌딩 8층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 이수역 콘빔CT CT"
+  data-h="540-1080,540-1080,540-1080,540-1080,540-1080,540-840" data-hs="1" data-st="isu"
+  data-ln="750-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2005-11-07" data-booking="1">
   <div class="card-top">
@@ -329,7 +368,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
-  data-search="서울이수플란트치과의원 서초구 방배동 서울특별시 서초구 도구로 95, 지하1층~지상4층 (방배동) 치과의원 임플란트 사랑니 구강악안면 구강악안면외과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="서울이수플란트치과의원 서초구 방배동 서울특별시 서초구 도구로 95, 지하1층~지상4층 (방배동) 치과의원 임플란트 사랑니 구강악안면 구강악안면외과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="600-1140,600-1140,600-1140,600-1260,600-1140,600-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-10-05" data-booking="1">
   <div class="card-top">
@@ -340,7 +381,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">이수역 5번출구 도보 5분(367m)</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 (요일별 다름) · 토 10:00–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>※ 주차정보 : 4대 주차 가능, 만차시 인근 공영주차장 주차 가능</dd></div>
   </dl>
@@ -351,7 +392,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
-  data-search="신상완치과의원 서초구 방배동 서울특별시 서초구 동작대로 68, 2층 (방배동) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
+  data-search="신상완치과의원 서초구 방배동 서울특별시 서초구 동작대로 68, 2층 (방배동) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 토요일 토요일진료 전문의 이수역 콘빔CT CT"
+  data-h="570-1110,570-1110,570-1110,570-1110,570-1110,570-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-11-09" data-booking="0">
   <div class="card-top">
@@ -373,7 +416,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과" data-kw="교정"
-  data-search="이수연세바로치과교정과의원 서초구 방배동 서울특별시 서초구 동작대로 118, 방배동예다인프라자빌딩 401,402,403호 (방배동) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="이수연세바로치과교정과의원 서초구 방배동 서울특별시 서초구 동작대로 118, 방배동예다인프라자빌딩 401,402,403호 (방배동) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="780-1260,600-1140,0-0,780-1260,600-1140,540-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-09-14" data-booking="1">
   <div class="card-top">
@@ -384,7 +429,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">서울특별시 서초구 동작대로 118 (방배동, 방배예다인프라자) 4층 올리브영 방</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 13:00–21:00 · 토 09:00–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 13:00–21:00 (요일별 다름) · 토 09:00–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>무료 · B1~B4 기계식 주차</dd></div>
   </dl>
@@ -395,7 +440,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
-  data-search="이수치과의원 서초구 방배동 서울특별시 서초구 서초대로 6, 미송타워 5층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="이수치과의원 서초구 방배동 서울특별시 서초구 서초대로 6, 미송타워 5층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="600-1260,600-1140,600-1260,600-1140,600-1140,600-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-09-29" data-booking="1">
   <div class="card-top">
@@ -406,7 +453,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">4,7호선 이수역 5번 출구 앞 미송타워 5층입니다. 치과진료 시 미송타워 건물</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 10:00–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–21:00 (요일별 다름) · 토 10:00–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>유료 · 최초 60분 무료 · 추가 요금 60분당 9,000원, 최대 9,000원 · 미송타워 본 건물 지하에 기계식 주차 가능합니다 (큰 차량,전기차 불가), 주차비용 1시간 이후 부터 발생합니다</dd></div>
   </dl>
@@ -417,7 +464,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="소아치과,치주과" data-kw="임플란트 스케일링 잇몸 어린이 소아 예방 치주"
-  data-search="이을치과의원 서초구 반포동 서울특별시 서초구 서래로 49, 4층 (반포동) 치과의원 임플란트 스케일링 잇몸 어린이 소아 예방 치주 소아치과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="이을치과의원 서초구 반포동 서울특별시 서초구 서래로 49, 4층 (반포동) 치과의원 임플란트 스케일링 잇몸 어린이 소아 예방 치주 소아치과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 고속터미널역 콘빔CT CT"
+  data-h="600-1110,600-1110,600-1230,600-1110,600-1110,570-870" data-hs="1" data-st="isu,express-terminal"
+  data-ln="780-840" data-bk="1"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2019-01-24" data-booking="1">
   <div class="card-top">
@@ -428,7 +477,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">* 대중교통 이용 시 - 고속터미널역 6번 출구로 나오신 후, 출구 방향으로 약</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 09:30–14:30 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–20:30 (요일별 다름) · 토 09:30–14:30 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 3명 · 전문의 2명</dd></div>
     <div><dt>주차</dt><dd>주차: 건물 내 주차장 이용, 진료 시 2시간 무료 (발렛비 4,000원 별도)</dd></div>
   </dl>
@@ -439,7 +488,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="그루터기치과의원 서초구 방배동 서울특별시 서초구 동작대로 118, 504호 (방배동, 예다인프라자) 치과의원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
+  data-search="그루터기치과의원 서초구 방배동 서울특별시 서초구 동작대로 118, 504호 (방배동, 예다인프라자) 치과의원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 이수역 콘빔CT CT"
+  data-h="600-1110,600-1110,600-1230,600-1110,0-0,600-780" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2008-03-10" data-booking="0">
   <div class="card-top">
@@ -450,7 +501,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">총신대입구, 이수역 2번 출구 바로 앞 올리브영 5층.</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 10:00–18:30 · 토 10:00–13:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–20:30 (요일별 다름) · 토 10:00–13:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 미제공</dd></div>
     <div><dt>주차</dt><dd>무료 · 건물 뒤편에 기계식 주차가능.</dd></div>
   </dl>
@@ -461,7 +512,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
-  data-search="서울원픽치과의원 서초구 방배동 서울특별시 서초구 동작대로 50, 대일빌딩 5층 (방배동) 치과의원 임플란트 사랑니 구강악안면 구강악안면외과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="서울원픽치과의원 서초구 방배동 서울특별시 서초구 동작대로 50, 대일빌딩 5층 (방배동) 치과의원 임플란트 사랑니 구강악안면 구강악안면외과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="570-1170,570-1170,570-1230,570-1170,570-1170,570-960" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2024-07-09" data-booking="1">
   <div class="card-top">
@@ -472,7 +525,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">사당역 11번 출구 나오셔서 도보 3분 이수역 6번 출구 나오셔서 도보 5분</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–19:30 · 토 09:30–16:00</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:30 (요일별 다름) · 토 09:30–16:00</dd></div>
     <div><dt>의료진</dt><dd>의사 2명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>유료 · 최초 60분 4,000원 · 추가 요금 60분당 4,000원, 최대 12,000원 · 건물 후면에 위치한 공영주차장 이용가능하십니다. 건물 후면에 위치한 도보위 주차장 이용가능하십니다.</dd></div>
   </dl>
@@ -483,7 +536,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="심플인플란트치과의원 서초구 방배동 서울특별시 서초구 서초대로 23, 3층 (방배동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 콘빔CT CT"
+  data-search="심플인플란트치과의원 서초구 방배동 서울특별시 서초구 서초대로 23, 3층 (방배동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 이수역 콘빔CT CT"
+  data-h="570-1080,570-1080,570-1080,570-1080,570-1080,570-720" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2026-05-11" data-booking="1">
   <div class="card-top">
@@ -505,7 +560,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="70"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="연세브라이튼치과의원 서초구 방배동 서울특별시 서초구 서초대로 50, 2층 110,111,112호 (방배동, 디에이치방배) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
+  data-search="연세브라이튼치과의원 서초구 방배동 서울특별시 서초구 서초대로 50, 2층 110,111,112호 (방배동, 디에이치방배) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 이수역 콘빔CT CT"
+  data-h="570-1110,570-1230,570-1110,570-1230,570-1110,570-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2026-10-12" data-booking="1">
   <div class="card-top">
@@ -516,7 +573,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">이수역 · 310</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:30 (요일별 다름) · 토 09:30–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 미제공</dd></div>
     <div><dt>주차</dt><dd>70대 · 유료 · 치과진료시 무료주차</dd></div>
   </dl>
@@ -527,7 +584,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
-  data-search="연세푸르다치과의원 서초구 방배동 서울특별시 서초구 동작대로 44, 402호 (방배동, 은혜빌딩) 치과의원 통합치의학과 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="연세푸르다치과의원 서초구 방배동 서울특별시 서초구 동작대로 44, 402호 (방배동, 은혜빌딩) 치과의원 통합치의학과 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="570-1110,570-1200,780-1110,570-1200,570-1080,570-870" data-hs="1" data-st="isu"
+  data-ln="780-870" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2011-03-07" data-booking="1">
   <div class="card-top">
@@ -538,7 +597,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">사당역 11번 출구 3분 거리, 이수역 6번 출구 7분 거리 배스킨라빈스/메가커</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:30 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 09:30–20:00 (요일별 다름) · 토 09:30–14:30 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd><span class="missing-val">미제공</span></dd></div>
   </dl>
@@ -549,7 +608,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="웰치과의원 서초구 방배동 서울특별시 서초구 동작대로 108, 403호 (방배동, 디오슈페리움2) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
+  data-search="웰치과의원 서초구 방배동 서울특별시 서초구 동작대로 108, 403호 (방배동, 디오슈페리움2) 치과의원 주차 주차가능 토요일 토요일진료 이수역 콘빔CT CT"
+  data-h="540-1080,540-1080,540-1080,540-1080,540-1080,540-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="1996-12-05" data-booking="0">
   <div class="card-top">
@@ -571,7 +632,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="골든시니어치과의원 서초구 방배동 서울특별시 서초구 서초대로 24, 새한빌딩 5층 (방배동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
+  data-search="골든시니어치과의원 서초구 방배동 서울특별시 서초구 서초대로 24, 새한빌딩 5층 (방배동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 이수역 콘빔CT CT"
+  data-h="480-1020,480-1020,780-1200,0-0,480-1020,480-780" data-hs="1" data-st="isu"
+  data-ln="750-810" data-bk="1"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1999-12-22" data-booking="1">
   <div class="card-top">
@@ -582,7 +645,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">이수역 5번 출구에서 도보 1분 / 디에이치방배 도보 1분 5번 출구로 나와 직</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 08:00–17:00 · 토 08:00–13:00 · 일 휴진</dd></div>
+    <div><dt>진료시간</dt><dd>평일 13:00–20:00 (요일별 다름) · 토 08:00–13:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 미제공</dd></div>
     <div><dt>주차</dt><dd>무료 · 주차장 안내링크 》》》http://gdsparking.netlify.app</dd></div>
   </dl>
@@ -593,7 +656,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="50"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="광림치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 308호 (방배동, 방배디오슈페리움1) 치과의원 주차 주차가능 토요일 토요일진료"
+  data-search="광림치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 308호 (방배동, 방배디오슈페리움1) 치과의원 주차 주차가능 토요일 토요일진료 이수역"
+  data-h="570-1080,0-0,570-1080,0-0,570-1080,540-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2007-01-16" data-booking="0">
   <div class="card-top">
@@ -615,7 +680,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
-  data-search="방배화이트플란트치과의원 서초구 방배동 서울특별시 서초구 동작대로 190, 301호 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
+  data-search="방배화이트플란트치과의원 서초구 방배동 서울특별시 서초구 동작대로 190, 301호 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역 콘빔CT CT"
+  data-h="450-1230,450-1230,600-1350,450-1230,600-1140,600-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="1"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2024-09-26" data-booking="1">
   <div class="card-top">
@@ -626,7 +693,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">[위치] - 방배경찰서 옆, 이수힐스테이트/이수푸르지오/경문고등학교 길건너 * </span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 07:30–20:30 · 토 10:00–14:00</dd></div>
+    <div><dt>진료시간</dt><dd>평일 10:00–22:30 (요일별 다름) · 토 10:00–14:00</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>무료 · [자동차 이용 시 주차 안내] 1) 건물 전면 인도 사이 2) 건물 바로 앞 노상 공영 주차장 (1500원/30분) 3) 인근 왕실 주차장 (1500원/30분)</dd></div>
   </dl>
@@ -637,7 +704,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="150"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="보스톤은세치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 413호 (방배동, 디오슈페리움1) 치과의원 주차 주차가능 토요일 토요일진료"
+  data-search="보스톤은세치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 413호 (방배동, 디오슈페리움1) 치과의원 주차 주차가능 토요일 토요일진료 이수역"
+  data-h="570-1110,570-1110,570-1110,570-1110,570-1110,570-930" data-hs="1" data-st="isu"
+  data-ln="750-810" data-bk="0"
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2007-08-03" data-booking="0">
   <div class="card-top">
@@ -659,7 +728,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과" data-kw="교정"
-  data-search="웃는바른이치과교정과치과의원 서초구 방배동 서울특별시 서초구 서초대로 13, 방배 마에스트로 1동 2층 201,202호 (방배동) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의"
+  data-search="웃는바른이치과교정과치과의원 서초구 방배동 서울특별시 서초구 서초대로 13, 방배 마에스트로 1동 2층 201,202호 (방배동) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 이수역"
+  data-h="810-1260,600-1140,810-1260,0-0,600-1140,570-840" data-hs="1" data-st="isu"
+  data-ln="" data-bk="1"
   data-spec="1" data-ct="0"
   data-info="6" data-opened="2016-01-04" data-booking="1">
   <div class="card-top">
@@ -670,7 +741,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   
   <span class="cond-note">저희 웃는바른이치과교정과치과의원은 이수역 4번출구에서 약 3분거리에 위치한 마에</span>
   <dl class="card-facts">
-    <div><dt>진료시간</dt><dd>평일 13:30–21:00 · 토 09:30–14:00</dd></div>
+    <div><dt>진료시간</dt><dd>평일 13:30–21:00 (요일별 다름) · 토 09:30–14:00</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
     <div><dt>주차</dt><dd>무료</dd></div>
   </dl>
@@ -681,7 +752,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="이윤희치과의원 서초구 반포동 서울특별시 서초구 사평대로26길 59, (반포동) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
+  data-search="이윤희치과의원 서초구 반포동 서울특별시 서초구 사평대로26길 59, (반포동) 치과의원 주차 주차가능 토요일 토요일진료 이수역 콘빔CT CT"
+  data-h="600-1080,600-1080,600-1080,600-1080,600-1080,600-1080" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1997-11-05" data-booking="0">
   <div class="card-top">
@@ -703,7 +776,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="최인호치과의원 서초구 방배동 서울특별시 서초구 동작대로 132, 401호 (방배동) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
+  data-search="최인호치과의원 서초구 방배동 서울특별시 서초구 동작대로 132, 401호 (방배동) 치과의원 주차 주차가능 토요일 토요일진료 이수역 콘빔CT CT"
+  data-h="570-1110,570-1110,570-1110,570-1110,570-1110,570-780" data-hs="1" data-st="isu"
+  data-ln="750-840" data-bk="0"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1999-04-07" data-booking="0">
   <div class="card-top">
@@ -725,7 +800,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="1" data-treat="" data-kw=""
-  data-search="서울S플러스치과의원 송파구 신천동 서울특별시 송파구 올림픽로 435, 406호 (신천동, 파크리오상가 B동) 치과의원 토요일 토요일진료 일요일 일요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
+  data-search="서울S플러스치과의원 송파구 신천동 서울특별시 송파구 올림픽로 435, 406호 (신천동, 파크리오상가 B동) 치과의원 토요일 토요일진료 일요일 일요일진료 야간 야간진료 심야 늦게까지 이수역 콘빔CT CT"
+  data-h="600-1140,600-1140,600-1140,600-1140,600-1140,600-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2009-04-27" data-booking="0">
   <div class="card-top">
@@ -747,7 +824,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="신기현치과의원 서초구 방배동 서울특별시 서초구 동광로12가길 42, 2층 (방배동) 치과의원 토요일 토요일진료"
+  data-search="신기현치과의원 서초구 방배동 서울특별시 서초구 동광로12가길 42, 2층 (방배동) 치과의원 토요일 토요일진료 이수역"
+  data-h="570-1110,570-1110,570-1110,0-0,570-1110,570-780" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="0" data-ct="0"
   data-info="5" data-opened="2010-01-20" data-booking="0">
   <div class="card-top">
@@ -769,7 +848,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
-  data-search="킴스치과의원 서초구 방배동 서울특별시 서초구 동작대로 120, 성산빌딩 3층 (방배동) 치과의원 토요일 토요일진료 콘빔CT CT"
+  data-search="킴스치과의원 서초구 방배동 서울특별시 서초구 동작대로 120, 성산빌딩 3층 (방배동) 치과의원 토요일 토요일진료 이수역 콘빔CT CT"
+  data-h="570-1110,570-1110,570-1110,570-1110,570-1110,570-840" data-hs="1" data-st="isu"
+  data-ln="780-840" data-bk="0"
   data-spec="0" data-ct="1"
   data-info="5" data-opened="1977-06-15" data-booking="0">
   <div class="card-top">
@@ -802,7 +883,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div><h3>찾기</h3>
       <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
       <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
-      <a href="/station/">역세권</a><a href="/area/gangnam/saturday/">토요일 진료</a>
+      <a href="/station/">역세권</a><a href="/time/">시간으로 찾기</a><a href="/area/gangnam/saturday/">토요일 진료</a>
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a>
@@ -817,7 +898,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 19:29</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 23:29</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -831,6 +912,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051929" defer></script>
+<script src="/assets/app.js?v=202612052329" defer></script>
 </body>
 </html>
