@@ -49,16 +49,22 @@ export const onRequestPost = async ({ request, env }) => {
   const base = ((env && env.SUPABASE_URL) || DEFAULT_SUPABASE_URL).replace(/\/+$/, "");
   const key = (env && (env.SUPABASE_ANON_KEY || env.SUPABASE_KEY)) || DEFAULT_SUPABASE_ANON_KEY;
 
+  // anon 은 테이블에 직접 INSERT 할 수 없다(2026-12-05). 값 검증·빈도 제한이 붙은 RPC 로만 기록한다.
   try {
-    const res = await fetch(base + "/rest/v1/portal_search_logs", {
+    const res = await fetch(base + "/rest/v1/rpc/portal_log_search", {
       method: "POST",
       headers: {
         apikey: key,
         Authorization: "Bearer " + key,
         "Content-Type": "application/json",
-        Prefer: "return=minimal",
       },
-      body: JSON.stringify({ portal_key: PORTAL_KEY, keyword: keyword || null, filters, result_count, source }),
+      body: JSON.stringify({
+        p_portal_key: PORTAL_KEY,
+        p_keyword: keyword || null,
+        p_filters: filters,
+        p_result_count: result_count,
+        p_source: source,
+      }),
     });
     if (!res.ok) return json({ ok: false, error: "supabase_" + res.status }, 502);
     return json({ ok: true });

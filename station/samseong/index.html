@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -231,9 +238,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <section class="block"><h2>삼성역 인근 치과 목록</h2>
     <div class="clinic-grid">
 <article class="clinic-card" data-name="강남현대치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로87길 17, 마젤란 21 아스테리움 303호 (삼성동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치주과" data-kw="임플란트 스케일링 잇몸 예방 치주"
+  data-search="강남현대치과의원 강남구 삼성동 서울특별시 강남구 테헤란로87길 17, 마젤란 21 아스테리움 303호 (삼성동) 치과의원 임플란트 스케일링 잇몸 예방 치주 치주과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1998-11-06" data-booking="0">
   <div class="card-top">
@@ -255,6 +263,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="0" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="그레이스치과의원 강남구 삼성동 서울특별시 강남구 테헤란로87길 25, 3층 (삼성동) 치과의원 통합치의학과 주차 주차가능 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2006-11-13" data-booking="0">
   <div class="card-top">
@@ -276,6 +285,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="117"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
+  data-search="더이음치과의원 강남구 대치동 서울특별시 강남구 영동대로 421, 삼탄빌딩 2층 일부층 (대치동) 치과의원 임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치주과 치과보존과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2026-04-07" data-booking="1">
   <div class="card-top">
@@ -297,6 +307,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="100"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 구강악안면 보존"
+  data-search="삼성연세고운미소치과의원 강남구 대치동 서울특별시 강남구 테헤란로 528, 슈페리어타워 7층 (대치동) 치과의원 임플란트 신경치료 충치 미백 사랑니 구강악안면 보존 구강악안면외과 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2010-11-29" data-booking="1">
   <div class="card-top">
@@ -318,6 +329,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
+  data-search="서울필치과의원 강남구 대치동 서울특별시 강남구 테헤란로 410, 금강타워 401호 (대치동) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2004-12-07" data-booking="1">
   <div class="card-top">
@@ -339,6 +351,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="0" data-evening="0"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="가우디치과의원 강남구 대치동 서울특별시 강남구 테헤란로 520, 삼안빌딩 4층 (대치동) 치과의원 통합치의학과 예약 네이버예약 예약가능 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="2021-11-17" data-booking="1">
   <div class="card-top">
@@ -357,9 +370,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/5/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="5" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="건강한세상앞선치과병원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로87길 36, 도심공항타워 3층 (삼성동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="건강한세상앞선치과병원 강남구 삼성동 서울특별시 강남구 테헤란로87길 36, 도심공항타워 3층 (삼성동) 치과병원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2001-07-19" data-booking="0">
   <div class="card-top">
@@ -378,9 +392,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/39/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="39" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="두서울치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 514, 삼흥2빌딩 6층 (대치동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="두서울치과의원 강남구 대치동 서울특별시 강남구 테헤란로 514, 삼흥2빌딩 6층 (대치동) 치과의원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2004-01-20" data-booking="0">
   <div class="card-top">
@@ -399,9 +414,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/106/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="106" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울에스아이씨치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 영동대로 513, 지하2층 K207호 (삼성동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="서울에스아이씨치과의원 강남구 삼성동 서울특별시 강남구 영동대로 513, 지하2층 K207호 (삼성동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2000-08-07" data-booking="1">
   <div class="card-top">
@@ -423,6 +439,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강내과" data-kw="턱관절 구강건조 입냄새"
+  data-search="아림치과병원 강남구 삼성동 서울특별시 강남구 테헤란로87길 13, 서영빌딩 14층 (삼성동) 치과병원 턱관절 구강건조 입냄새 구강내과 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="2010-12-27" data-booking="0">
   <div class="card-top">
@@ -441,9 +458,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/300/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="300" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="연세정원치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 도곡로 541, 3층 (대치동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="연세정원치과의원 강남구 대치동 서울특별시 강남구 도곡로 541, 3층 (대치동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2024-06-17" data-booking="1">
   <div class="card-top">
@@ -462,9 +480,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/373/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="373" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="임플라인치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로87길 33, 2층 (삼성동, 융전빌딩)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="임플라인치과의원 강남구 삼성동 서울특별시 강남구 테헤란로87길 33, 2층 (삼성동, 융전빌딩) 치과의원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2014-06-09" data-booking="0">
   <div class="card-top">
@@ -486,6 +505,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="코리아치과의원 강남구 대치동 서울특별시 강남구 영동대로 215, (대치동, 일원빌딩 지하1층) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2008-11-27" data-booking="0">
   <div class="card-top">
@@ -507,6 +527,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="김이안치과의원 강남구 삼성동 서울특별시 강남구 테헤란로87길 13, 5층 (삼성동) 치과의원 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2001-05-16" data-booking="0">
   <div class="card-top">
@@ -525,9 +546,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/59/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="59" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="꼼꼼한치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 영동대로86길 11, 3층 (대치동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="0" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="꼼꼼한치과의원 강남구 대치동 서울특별시 강남구 영동대로86길 11, 3층 (대치동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2005-04-15" data-booking="1">
   <div class="card-top">
@@ -549,6 +571,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="0"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="더블유화이트치과의원 강남구 삼성동 서울특별시 강남구 테헤란로87길 17, 마젤란 21 아스테리움 304호 (삼성동) 치과의원 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2007-10-11" data-booking="0">
   <div class="card-top">
@@ -567,9 +590,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/94/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="94" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="바른삼성치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 양재대로55길 7, 2층 4호 (일원동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="바른삼성치과의원 강남구 일원동 서울특별시 강남구 양재대로55길 7, 2층 4호 (일원동) 치과의원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지"
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2011-07-18" data-booking="0">
   <div class="card-top">
@@ -591,6 +615,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
+  data-search="서울라인치과의원 강남구 대치동 서울특별시 강남구 도곡로 519, 301호 (대치동) 치과의원 임플란트 틀니 보철 교합 치과보철과 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2012-11-28" data-booking="0">
   <div class="card-top">
@@ -612,6 +637,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="서울미소진치과의원 강남구 삼성동 서울특별시 강남구 삼성로92길 29, 8층 (삼성동) 치과의원 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2014-11-28" data-booking="1">
   <div class="card-top">
@@ -633,6 +659,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="연세진치과의원 강남구 삼성동 서울특별시 강남구 영동대로 602, 302호 (삼성동, 삼성동 미켈란 107) 치과의원 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2004-05-13" data-booking="0">
   <div class="card-top">
@@ -680,7 +707,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -694,6 +721,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

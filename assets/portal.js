@@ -392,12 +392,21 @@
   }
 
   function renderMemberPanel(panel, m, token, s) {
+    var pendingNote = (m.role !== "admin" && m.verified_status !== "verified")
+      ? '<div class="bp-note" style="border-left:4px solid #d9a441"><b>운영자 승인 대기 중입니다.</b> ' +
+        (m.verified_status === "rejected"
+          ? "이 계정은 반려되었습니다. 치과 정보가 다르면 정보 정정으로 알려 주세요."
+          : "등록한 치과를 운영자가 확인한 뒤 승인합니다. 승인되면 「AI 검색 관측」을 볼 수 있습니다.") +
+        "</div>"
+      : "";
     panel.innerHTML =
-      '<div class="bp-who"><span class="bst st-approved">' + esc(m.role === "admin" ? "운영자" : "회원") + "</span>" +
+      pendingNote +
+      '<div class="bp-who"><span class="bst ' + (m.verified_status === 'verified' || m.role === 'admin' ? 'st-approved' : 'st-pending') + '">' + esc(m.role === "admin" ? "운영자" : "회원") + "</span>" +
       "<b>" + esc(m.entity_name || "") + "</b> <span class=\"muted\">" + esc(m.contact_name || "") +
       (m.contact_title ? " · " + esc(m.contact_title) : "") + " · " + esc(s.email) + "</span>" +
       '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button>' +
       (m.role === "admin" ? ' <a class="btn btn-line btn-sm" href="/briefings/admin/">승인 화면</a>' : "") +
+      (m.role === "admin" ? ' <a class="btn btn-line btn-sm" href="/bot-stats/">접속 현황</a>' : "") +
       "</div>" +
       '<form class="bp-form bp-submit" data-bp-submit>' +
       "<h3>브리핑 올리기</h3>" +
@@ -511,10 +520,17 @@
     root.innerHTML =
       '<div class="bp-who"><span class="bst st-approved">운영자</span> <b>' + esc(s.email) + "</b>" +
       '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button></div>' +
+      '<h2 style="margin:18px 0 6px;font-size:17px">브리핑 승인</h2>' +
       '<div class="bp-filter"><button class="on" data-adm="pending">승인 대기</button>' +
       '<button data-adm="approved">게시됨</button><button data-adm="rejected">반려</button>' +
       '<button data-adm="">전체</button></div>' +
-      '<div data-bp-admin-list><p class="muted">불러오는 중…</p></div>';
+      '<div data-bp-admin-list><p class="muted">불러오는 중…</p></div>' +
+      '<h2 style="margin:30px 0 6px;font-size:17px">회원 승인 <span class="muted" style="font-weight:400;font-size:13px">치과 회원 자격을 운영자가 확인해 승인합니다</span></h2>' +
+      '<p class="srcline">가입만으로는 「AI 검색 관측」을 볼 수 없습니다. 아래에서 <b>승인</b>한 회원만 열람할 수 있습니다. ' +
+      '치과 이름은 회원이 고른 번호를 서버가 정본(공개 치과 목록)에서 채우므로, 신청한 치과와 담당자 정보를 확인해 주세요.</p>' +
+      '<div class="bp-filter" data-adm-mstatus><button class="on" data-ms="pending">승인 대기</button>' +
+      '<button data-ms="verified">승인됨</button><button data-ms="rejected">반려</button><button data-ms="">전체</button></div>' +
+      '<div data-adm-members><p class="muted">불러오는 중…</p></div>';
 
     $("[data-bp-logout]", root).addEventListener("click", signOut);
     var listBox = $("[data-bp-admin-list]", root);
@@ -552,6 +568,65 @@
         load(b.getAttribute("data-adm"));
       });
     });
+
+    /* ── 회원 승인 ─────────────────────────────────────────────── */
+    var mBox = $("[data-adm-members]", root);
+    var MSTATUS = { pending: ["승인 대기", "st-pending"], verified: ["승인됨", "st-approved"], rejected: ["반려", "st-rejected"] };
+    function loadMembers(status) {
+      if (!mBox) return;
+      mBox.innerHTML = '<p class="muted">불러오는 중…</p>';
+      withAuth(function (tk) {
+        return rpc("portal_admin_members", { p_portal_key: PORTAL, p_status: status || null }, tk);
+      }).then(function (res) {
+        if (!res || !res.ok) { mBox.innerHTML = '<p class="bp-msg">' + esc((res && (res.message || res.code)) || "오류") + "</p>"; return; }
+        var rows = res.rows || [];
+        if (!rows.length) { mBox.innerHTML = '<p class="muted">해당 상태의 회원이 없습니다.</p>'; return; }
+        mBox.innerHTML = rows.map(function (m) {
+          var st = MSTATUS[m.verified_status] || [m.verified_status, ""];
+          var act = m.verified_status === "pending"
+            ? '<label class="field bp-note-field"><span>메모 (선택)</span><input type="text" data-mnote="' + esc(m.id) + '" placeholder="예: 사업자등록증 확인"></label>' +
+              '<div class="bp-actions"><button class="btn btn-primary btn-sm" data-mapprove="' + esc(m.id) + '">승인</button>' +
+              '<button class="btn btn-line btn-sm" data-mreject="' + esc(m.id) + '">반려</button></div>'
+            : '<div class="bp-actions"><button class="btn btn-line btn-sm" type="button" data-mapprove="' + esc(m.id) + '">' +
+              (m.verified_status === "verified" ? "승인 유지" : "다시 승인") + "</button>" +
+              (m.verified_status === "verified" ? '<button class="btn btn-line btn-sm" type="button" data-mreject="' + esc(m.id) + '">승인 취소·반려</button>' : "") + "</div>";
+          return '<article class="bp-card adm"><div class="bp-head"><span class="bst ' + st[1] + '">' + esc(st[0]) + '</span>' +
+            '<span class="bp-entity">' + esc(m.entity_name || "(치과명 없음)") + '</span>' +
+            '<span class="bp-dist">' + esc(m.district || "") + (m.entity_id ? " · 치과 #" + esc(m.entity_id) : "") + '</span>' +
+            '<span class="bp-date">' + esc(dateText(m.created_at)) + ' 가입</span></div>' +
+            '<p class="srcline">' + esc(m.contact_name || "") + (m.contact_title ? " · " + esc(m.contact_title) : "") +
+            (m.email ? " · " + esc(m.email) : "") + (m.role === "admin" ? " · 운영자" : "") + '</p>' +
+            (m.review_note ? '<p class="bp-note">메모: ' + esc(m.review_note) + "</p>" : "") + act + "</article>";
+        }).join("");
+      }).catch(function (err) { mBox.innerHTML = '<p class="bp-msg">' + esc(err.message) + "</p>"; });
+    }
+
+    $all("[data-ms]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $all("[data-ms]", root).forEach(function (x) { x.classList.toggle("on", x === b); });
+        loadMembers(b.getAttribute("data-ms"));
+      });
+    });
+
+    if (mBox) mBox.addEventListener("click", function (e) {
+      var ap = e.target.closest("[data-mapprove]");
+      var rj = e.target.closest("[data-mreject]");
+      if (!ap && !rj) return;
+      var id = (ap || rj).getAttribute(ap ? "data-mapprove" : "data-mreject");
+      var noteEl = $('[data-mnote="' + id + '"]', mBox);
+      var note = noteEl ? noteEl.value.trim() : "";
+      var status = ap ? "verified" : "rejected";
+      if (status === "rejected" && !confirm("이 회원을 반려할까요? 반려된 계정은 「AI 검색 관측」을 볼 수 없습니다.")) return;
+      (ap || rj).disabled = true;
+      withAuth(function (tk) {
+        return rpc("portal_member_decide", { p_member_id: id, p_status: status, p_note: note || null }, tk);
+      }).then(function (res) {
+        if (!res || !res.ok) { alert("처리하지 못했습니다: " + ((res && (res.message || res.code)) || "")); (ap || rj).disabled = false; return; }
+        loadMembers("pending");
+      }).catch(function (err) { alert(err.message); (ap || rj).disabled = false; });
+    });
+
+    loadMembers("pending");
 
     listBox.addEventListener("click", function (e) {
       var ap = e.target.closest("[data-approve]");

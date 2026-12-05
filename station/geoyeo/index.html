@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -231,9 +238,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <section class="block"><h2>거여역 인근 치과 목록</h2>
     <div class="clinic-grid">
 <article class="clinic-card" data-name="굿플란트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시]"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과,치주과" data-kw="임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합"
+  data-search="굿플란트치과의원 송파구 거여동 서울특별시 송파구 거마로 4, 4,5,6층 (거여동)[*미고시] 치과의원 임플란트 스케일링 잇몸 틀니 보철 예방 치주 교합 치과보철과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2018-11-21" data-booking="1">
   <div class="card-top">
@@ -255,6 +263,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="단단치과의원 송파구 거여동 서울특별시 송파구 양산로 40, 드림빌딩 3층 (거여동) 치과의원 통합치의학과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2020-07-08" data-booking="0">
   <div class="card-top">
@@ -276,6 +285,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="31"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="서울용한치과의원 송파구 거여동 서울특별시 송파구 오금로 543, (거여동) 치과의원 통합치의학과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2022-05-26" data-booking="0">
   <div class="card-top">
@@ -294,9 +304,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/1014/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1014" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="거여베스트치과의원" data-gu="songpa" data-addr="서울특별시 송파구 거마로 12, 상형빌딩 4층 (거여동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="거여베스트치과의원 송파구 거여동 서울특별시 송파구 거마로 12, 상형빌딩 4층 (거여동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1995-08-21" data-booking="1">
   <div class="card-top">
@@ -318,6 +329,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과,통합치의학과" data-kw="임플란트 틀니 보철 교합"
+  data-search="거여서울치과의원 송파구 거여동 서울특별시 송파구 거마로 55, 2층 (거여동) 치과의원 임플란트 틀니 보철 교합 치과보철과 통합치의학과 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="6" data-opened="1996-05-23" data-booking="0">
   <div class="card-top">
@@ -339,6 +351,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="2"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="거여연세치과의원 송파구 거여동 서울특별시 송파구 오금로 506, 4층 (거여동, 일동빌딩) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1997-06-09" data-booking="1">
   <div class="card-top">
@@ -360,6 +373,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="45"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="유영선치과의원 송파구 가락동 서울특별시 송파구 동남로 189-189, 410호 (가락동, 쌍용프라자상가) 치과의원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지"
   data-spec="0" data-ct="0"
   data-info="6" data-opened="1997-11-07" data-booking="0">
   <div class="card-top">
@@ -381,6 +395,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="20"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="이조은치과의원 송파구 거여동 서울특별시 송파구 오금로 505, 3층 (거여동) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2005-12-02" data-booking="0">
   <div class="card-top">
@@ -402,6 +417,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="송파제일치과의원 송파구 거여동 서울특별시 송파구 오금로 493, 드래곤월드 (거여동) 치과의원 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2026-01-02" data-booking="0">
   <div class="card-top">
@@ -423,6 +439,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="우리치과의원 송파구 거여동 서울특별시 송파구 오금로 504, 4층 (거여동, 경원빌딩) 치과의원 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="4" data-opened="1991-07-15" data-booking="0">
   <div class="card-top">
@@ -470,7 +487,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -484,6 +501,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

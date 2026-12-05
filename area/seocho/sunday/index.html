@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>서초구 일요일·공휴일 진료 치과 1곳 — 진료시간·주차 안내 | 덴탈 파인더</title>
-<meta name="description" content="서울 서초구 치과 325곳 중 일요일 또는 공휴일 진료가 공개자료에 확인된 치과는 1곳(0.3%)이며, 그중 주차 안내가 확인된 곳은 0곳입니다. 일요일·공휴일 진료시간을 신고하지 않은 치과가 많아 실제보다 적게 잡힐 수 있습니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 1곳·치과병원 0곳.">
+<meta name="description" content="서울 서초구 치과 325곳 중 일요일 또는 공휴일 진료가 공개자료에 확인된 치과는 1곳(0.3%)이며, 그중 주차 안내가 확인된 곳은 1곳입니다. 일요일·공휴일 진료시간을 신고하지 않은 치과가 많아 실제보다 적게 잡힐 수 있습니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 1곳·치과병원 0곳.">
 <meta name="theme-color" content="#0E6B5F">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="750b2a41af0f623bef474b6cbd80ee212fde97ef">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="덴탈 파인더">
 <meta property="og:title" content="서초구 일요일·공휴일 진료 치과 1곳 — 진료시간·주차 안내 | 덴탈 파인더">
-<meta property="og:description" content="서울 서초구 치과 325곳 중 일요일 또는 공휴일 진료가 공개자료에 확인된 치과는 1곳(0.3%)이며, 그중 주차 안내가 확인된 곳은 0곳입니다. 일요일·공휴일 진료시간을 신고하지 않은 치과가 많아 실제보다 적게 잡힐 수 있습니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 1곳·치과병원 0곳.">
+<meta property="og:description" content="서울 서초구 치과 325곳 중 일요일 또는 공휴일 진료가 공개자료에 확인된 치과는 1곳(0.3%)이며, 그중 주차 안내가 확인된 곳은 1곳입니다. 일요일·공휴일 진료시간을 신고하지 않은 치과가 많아 실제보다 적게 잡힐 수 있습니다. 심평원 2026-12-03 · 병원 공식 홈페이지·네이버 플레이스·카카오맵 2026-12-04 확인 기준, 치과의원 1곳·치과병원 0곳.">
 <meta property="og:url" content="https://dentalfinder.onemacs.com/area/seocho/sunday/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -214,28 +221,29 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 <div class="wrap sec">
   <p class="eyebrow">서초구 · 일요일·공휴일 진료</p>
   <h1 class="page-head">서초구 일요일·공휴일 진료 치과 1곳</h1>
-  <div class="answer"><p>서울 서초구 치과 325곳 중 일요일 또는 공휴일 진료가 공개자료에 확인된 치과는 1곳(0.3%)이며, 그중 주차 안내가 확인된 곳은 0곳입니다. 일요일·공휴일 진료시간을 신고하지 않은 치과가 많아 실제보다 적게 잡힐 수 있습니다.</p><small>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> 확인 기준, 치과의원 1곳·치과병원 0곳</small></div>
+  <div class="answer"><p>서울 서초구 치과 325곳 중 일요일 또는 공휴일 진료가 공개자료에 확인된 치과는 1곳(0.3%)이며, 그중 주차 안내가 확인된 곳은 1곳입니다. 일요일·공휴일 진료시간을 신고하지 않은 치과가 많아 실제보다 적게 잡힐 수 있습니다.</p><small>심평원 <span class="nb">2026-12-03</span> · 병원 공식 홈페이지·네이버 플레이스·카카오맵 <span class="nb">2026-12-04</span> 확인 기준, 치과의원 1곳·치과병원 0곳</small></div>
   <div class="coverage-grid">
     <div><b>325</b><span>서초구 전체 치과</span></div>
     <div><b>1</b><span>일요일·공휴일 진료 확인</span></div>
     <div><b>0.3%</b><span>전체 대비</span></div>
-    <div><b>0</b><span>그중 주차 안내 확인</span></div>
+    <div><b>1</b><span>그중 주차 안내 확인</span></div>
   </div>
-  <div class="cond-sum"><a href="/area/seocho/saturday/">토요일 진료 <b>285</b></a><a href="/area/seocho/sunday/" aria-current="page">일요일·공휴일 진료 <b>1</b></a><a href="/area/seocho/night/">평일 야간진료 <b>144</b></a><a href="/area/seocho/parking/">주차 가능 <b>218</b></a><a href="/area/seocho/specialist/">치과 전문의 <b>132</b></a><a href="/area/seocho/booking/">네이버 예약 <b>127</b></a></div>
+  <div class="cond-sum"><a href="/area/seocho/saturday/">토요일 진료 <b>285</b></a><a href="/area/seocho/sunday/" aria-current="page">일요일·공휴일 진료 <b>1</b></a><a href="/area/seocho/night/">평일 야간진료 <b>143</b></a><a href="/area/seocho/parking/">주차 가능 <b>222</b></a><a href="/area/seocho/specialist/">치과 전문의 <b>132</b></a><a href="/area/seocho/booking/">네이버 예약 <b>127</b></a></div>
   <section class="block"><h2>일요일·공휴일 진료 기준 3개 구 비교</h2>
     <div class="table-wrap"><table class="data-table">
       <thead><tr><th>구</th><th>전체 치과</th><th>일요일·공휴일 진료</th><th>비율</th><th>그중 주차 안내</th></tr></thead>
-      <tbody><tr><th scope="row">강남구</th><td>539</td><td><b>7</b></td><td>1.3%</td><td>6</td></tr><tr class="cur"><th scope="row">서초구 (이 페이지)</th><td>325</td><td><b>1</b></td><td>0.3%</td><td>0</td></tr><tr><th scope="row">송파구</th><td>338</td><td><b>2</b></td><td>0.6%</td><td>0</td></tr></tbody></table></div>
+      <tbody><tr><th scope="row">강남구</th><td>539</td><td><b>7</b></td><td>1.3%</td><td>7</td></tr><tr class="cur"><th scope="row">서초구 (이 페이지)</th><td>325</td><td><b>1</b></td><td>0.3%</td><td>1</td></tr><tr><th scope="row">송파구</th><td>338</td><td><b>2</b></td><td>0.6%</td><td>1</td></tr></tbody></table></div>
     <p class="srcline">값은 공개자료에 적힌 항목만 셉니다. 초진 접수 마감 시각과 예약 필수 여부는 공개자료에 없어
     표시하지 않으며, <b>공식 홈페이지 또는 전화로 확인</b>해야 합니다.</p>
   </section>
   <section class="block"><h2>서초구 일요일·공휴일 진료 치과 목록</h2>
-    <p class="clinic-sum">일요일·공휴일 진료시간은 공개자료에 적힌 값만 셉니다. ‘휴진’으로 신고된 곳과 값이 비어 있는 곳은 세지 않았습니다.</p>
+    <p class="clinic-sum">일요일·공휴일 진료시간은 공개자료에 적힌 값만 셉니다. ‘휴진’으로 신고된 곳과 값이 비어 있는 곳은 세지 않았습니다. 공개자료에는 ‘매주 일요일’ 외에 ‘1·3·5째주만’, ‘예약 상담에 한하여’, ‘공휴일만’ 같은 조건이 섞여 있습니다. 그런 곳은 카드에 조건을 함께 적었으니 방문 전에 전화로 확인하세요.</p>
     <div class="clinic-grid">
 <article class="clinic-card" data-name="예미안치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 280, 2층 (서초동)"
-  data-parking="0" data-parking-n="0"
+  data-parking="1" data-parking-n="0"
   data-saturday="1" data-evening="1"
   data-sunday="1" data-treat="" data-kw=""
+  data-search="예미안치과의원 서초구 서초동 서울특별시 서초구 서초대로 280, 2층 (서초동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 일요일 일요일진료 공휴일 공휴일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2012-08-28" data-booking="1">
   <div class="card-top">
@@ -248,7 +256,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <dl class="card-facts">
     <div><dt>진료시간</dt><dd>평일 10:00–19:00 · 토 08:00–13:00</dd></div>
     <div><dt>의료진</dt><dd>의사 3명 · 전문의 미제공</dd></div>
-    <div><dt>주차</dt><dd>주차 불가(신고 0대) · 건물 앞에 계시면 경비아저씨께서 안내해주십니다.</dd></div>
+    <div><dt>주차</dt><dd>신고 0대 · 병원 안내: 건물 앞에 계시면 경비아저씨께서 안내해주십니다.</dd></div>
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">콘빔CT</span></div>
   <div class="card-foot"><a href="/clinic/765/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="765" data-label="관심">관심</button></div>
@@ -283,7 +291,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -297,6 +305,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

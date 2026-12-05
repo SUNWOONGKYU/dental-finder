@@ -178,15 +178,15 @@
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="모델별 답변 언급 건수">' +
       grid + bars + xlab + '</svg></div>';
 
-    // SEO — 1층 12건 중 확인 건수(최신 회차 상위 5곳, 총 30건 기준)
+    // SEO — 1층 12건 중 충족 건수(최신 회차 상위 5곳, 총 30건 기준)
     var top = (clinics || []).slice().sort(function (a, b) { return b.seo_checked - a.seo_checked; }).slice(0, 5);
-    var seoBars = '<div class="si-chart"><h3>SEO 1층 확인 건수</h3>' +
-      '<p class="cap">최신 회차 상위 5곳 · 1층 12건 중 확인 건수 (총 30건 기준 · 2·3층 18건 크롤러 연동 대기)</p>' +
+    var seoBars = '<div class="si-chart"><h3>SEO 1층 충족 건수</h3>' +
+      '<p class="cap">최신 회차 상위 5곳 · 1층 12건 중 <b>조건을 충족한</b> 건수 (총 30건 기준 · 2·3층 18건 크롤러 연동 대기)</p>' +
       top.map(function (c) {
         var pc = Math.round(100 * c.seo_checked / 12);
         return '<div class="si-seobar"><span>' + esc(c.clinic_name) + '</span>' +
           '<div class="si-hbar"><i style="width:' + pc + '%"></i></div>' +
-          '<b>' + c.seo_checked + '/12건</b></div>';
+          '<b>' + c.seo_checked + '/12건 충족</b></div>';
       }).join("") + '</div>';
 
     return lineChart("geo_leaders", 35, "GEO 언급 건수 추이",
@@ -214,7 +214,7 @@
       }
       return '<tr data-name="' + esc(c.clinic_name) + '"><td class="num">' + (i + 1) + '</td>' +
         '<td class="name">' + esc(c.clinic_name) + '<br><small style="color:var(--muted)">' + esc(c.district || "") + '</small></td>' +
-        '<td class="num">' + (c.seo_total || 30) + '건 중 <b>' + c.seo_checked + '</b>건<br><small style="color:var(--muted)">1층 ' + c.seo_checked + '/12</small></td>' +
+        '<td class="num">' + (c.seo_total || 30) + '건 중 <b>' + c.seo_checked + '</b>건 충족<br><small style="color:var(--muted)">1층 ' + c.seo_checked + '/12 충족</small></td>' +
         '<td class="num">' + c.aeo_possible + '건 중 <b>' + c.aeo_count + '</b>건</td>' +
         '<td class="num">' + c.geo_possible + '건 중 <b>' + c.geo_count + '</b>건</td>' +
         '<td class="num">' + delta(c.aeo_delta) + '</td>' +
@@ -344,7 +344,7 @@
       return rpc("portal_search_index_member", { p_portal_key: PORTAL, p_limit: 400 }, token).then(function (res) {
         if (!res || !res.ok) {
           if (res && res.code === "member_required") {
-            gate("이 계정은 덴탈 파인더 치과 회원으로 등록되어 있지 않습니다. 공식 브리핑 화면에서 치과 회원으로 등록한 뒤 다시 열어 주세요.");
+            gate("이 계정은 덴탈 파인더 치과 회원으로 등록되어 있지 않거나, 아직 운영자 승인 전입니다. 공식 브리핑 화면에서 치과 회원으로 등록하고 운영자 승인을 받은 뒤 열어 주세요.");
           } else {
             gate("로그인이 필요합니다. 치과 회원으로 로그인해 주세요.");
           }

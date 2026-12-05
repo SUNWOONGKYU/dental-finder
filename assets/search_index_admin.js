@@ -1,4 +1,4 @@
-/* 검색 최적화 지수 측정 모델 설정 — /bot-stats/ 운영자 화면 (2026-12-05)
+/* AI 검색 관측 측정 모델 설정 — /bot-stats/ 운영자 화면 (2026-12-05)
  *
  * 공개 읽기  POST {SUPABASE}/rest/v1/rpc/portal_search_index_config
  * 운영자 쓰기 POST {SUPABASE}/rest/v1/rpc/portal_search_index_models

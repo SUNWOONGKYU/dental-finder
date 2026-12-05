@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -210,6 +217,8 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 </header>
 <main id="main">
 <div class="wrap sec bs">
+  <div class="bs-gate" data-bs-gate hidden></div>
+  <div data-bs-app hidden>
   <p class="eyebrow">운영 화면 · 검색에 노출하지 않음</p>
   <h1 class="page-head">검색엔진·AI 봇 접속 현황</h1>
   <p class="bs-lead"><b>dentalfinder.onemacs.com</b> 에 들어온 검색엔진·AI 검색봇·사람·스캐너 접속과,
@@ -331,11 +340,17 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .si-adm .ok{color:#0E7A4F;font-weight:700}.si-adm .bad{color:#B42318;font-weight:700}
 .si-adm .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px}
 </style>
-<script src="/assets/search_index_admin.js?v=202612051723" defer></script>
+<script src="/assets/search_index_admin.js?v=202612051843" defer></script>
 <p class="bs-foot"><a class="btn btn-line btn-sm" href="/briefings/admin/">공식 브리핑 승인 화면 →</a></p>
+  </div>
 </div>
 <style>
 .bs-lead{max-width:72ch;color:var(--ink-2)}
+.bs-gate{max-width:560px;margin:26px auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow)}
+.bs-gate h2{margin:0 0 8px;font-size:20px}
+.bs-gate p{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.bs-gate .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bs-gate .muted{color:var(--muted);font-size:12.5px}
 .bs-filter{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:16px 0 6px;box-shadow:var(--shadow)}
 .bs-frow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
 .bs-frow:last-child{border-bottom:0}
@@ -394,6 +409,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 </style>
 <script>
 (function(){
+  var SUPABASE_URL='https://vmiyqfkcoqdnkxjnxijt.supabase.co';
+  var ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtaXlxZmtjb3Fkbmt4am54aWp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwMjgwNjYsImV4cCI6MjA4NTYwNDA2Nn0.f7CCtWxojyvvbmlG-zwujDIylqjqhBpE11uI1J8Vrj4';
+  var SESSION_KEY='df_portal_session';
+  var TOKEN=null;
   var CLS={search_engine:['검색엔진','se'],ai_bot:['AI 검색봇','ai'],human:['사람','hu'],scanner:['스캐너','sc'],other:['기타','ot']};
   var TYPE={home:'홈',clinics:'치과 목록',clinic:'치과 상세',area:'지역',condition:'조건별',station:'역세권',treatment:'치과의료 지식',qna:'질문과 답',briefing:'공식 브리핑',method:'수록 기준',about:'소개',correct:'정정 창구',guide:'가이드',system:'robots·llms·sitemap',other:'기타'};
   var DISTRICT={gangnam:'강남구',seocho:'서초구',songpa:'송파구'};
@@ -525,14 +544,71 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     document.getElementById('bs-meta').textContent='';
     document.getElementById('bs-sum').innerHTML='<div class="bs-err">집계를 불러오지 못했습니다 · '+esc(msg)+'</div>';
   }
+  function authHeaders(token){
+    return { apikey: ANON_KEY, Authorization: 'Bearer '+(token||ANON_KEY), 'Content-Type':'application/json' };
+  }
+  function readSession(){
+    try { var s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null'); return (s&&s.access_token)?s:null; } catch(e){ return null; }
+  }
+  function writeSession(s){ try { if(s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch(e){} }
+  function refresh(s){
+    if (!s||!s.refresh_token) return Promise.reject(new Error('expired'));
+    return fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:authHeaders(),body:JSON.stringify({refresh_token:s.refresh_token})})
+      .then(function(r){return r.json();}).then(function(j){
+        if(!j.access_token){ writeSession(null); throw new Error('expired'); }
+        var n={access_token:j.access_token,refresh_token:j.refresh_token||s.refresh_token,expires_at:Date.now()+((j.expires_in||3600)*1000),email:(j.user&&j.user.email)||s.email,user_id:j.user&&j.user.id};
+        writeSession(n); return n.access_token;
+      });
+  }
+  function freshToken(){
+    var s=readSession(); if(!s) return Promise.resolve(null);
+    if (s.expires_at && s.expires_at-60000>Date.now()) return Promise.resolve(s.access_token);
+    return refresh(s).catch(function(){ return null; });
+  }
+  function gate(kind, email){
+    var g=document.querySelector('[data-bs-gate]');
+    var app=document.querySelector('[data-bs-app]');
+    if(app) app.hidden=true;
+    if(!g) return;
+    g.hidden=false;
+    if (kind==='denied'){
+      g.innerHTML='<h2>운영 권한이 없습니다</h2><p><b>'+esc(email||'')+'</b> 계정으로 로그인됐지만, 이 화면은 운영자(관리자)만 볼 수 있습니다.</p>'+
+        '<div class="row"><a class="btn btn-primary" href="/briefings/#apply">다른 계정으로 로그인</a>'+
+        '<button class="btn btn-line" type="button" data-logout>로그아웃</button></div>'+
+        '<p class="muted" style="margin-top:12px">접속·검색 집계는 방문자 검색어를 포함하므로 운영자에게만 열립니다.</p>';
+    } else {
+      g.innerHTML='<h2>운영자 로그인 후 확인</h2><p>이 화면은 덴탈 파인더 운영자(관리자)만 볼 수 있습니다. 방문자 검색어와 치과별 접속이 들어 있어 로그인 없이는 어떤 값도 보내지 않습니다.</p>'+
+        '<div class="row"><a class="btn btn-primary" href="/briefings/#apply">운영자 계정으로 로그인</a>'+
+        '<a class="btn btn-line" href="/briefings/">공식 브리핑 안내</a></div>'+
+        '<p class="muted" style="margin-top:12px">로그인은 공식 브리핑 화면의 로그인 창을 씁니다. 로그인한 계정의 운영 권한은 서버에서 다시 확인합니다.</p>';
+    }
+    var lo=g.querySelector('[data-logout]');
+    if(lo) lo.addEventListener('click',function(){ writeSession(null); location.reload(); });
+  }
+  function start(){
+    freshToken().then(function(tok){
+      if(!tok){ gate('login'); return; }
+      return fetch(SUPABASE_URL+'/rest/v1/rpc/portal_is_admin',{method:'POST',headers:authHeaders(tok),body:JSON.stringify({p_portal_key:'dental-finder'})})
+        .then(function(r){return r.json();}).then(function(isAdmin){
+          if(isAdmin!==true){ gate('denied',(readSession()||{}).email); return; }
+          TOKEN=tok;
+          var app=document.querySelector('[data-bs-app]');
+          var g=document.querySelector('[data-bs-gate]');
+          if(g) g.hidden=true; if(app) app.hidden=false;
+          load();
+        });
+    }).catch(function(){ gate('login'); });
+  }
   function load(){
     var seq=++reqSeq;
-    var meta=document.getElementById('bs-meta'); meta.textContent='불러오는 중…';
+    var meta=document.getElementById('bs-meta'); if(meta) meta.textContent='불러오는 중…';
+    if(!TOKEN) return;
+    var ah={Authorization:'Bearer '+TOKEN};
     loadClinics().then(function(){
       var qs=query();
       var first=Promise.all([
-        fetch('/api/bot-stats?'+qs,{cache:'no-store'}).then(function(r){return r.json();}),
-        fetch('/api/search-stats?days='+state.days,{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return null;})
+        fetch('/api/bot-stats?'+qs,{cache:'no-store',headers:ah}).then(function(r){return r.json();}),
+        fetch('/api/search-stats?days='+state.days,{cache:'no-store',headers:ah}).then(function(r){return r.json();}).catch(function(){return null;})
       ]);
       return first;
     }).then(function(a){
@@ -582,7 +658,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     document.getElementById('bs-clinic-q').value='';
     load();
   });
-  load();
+  start();
 })();
 </script>
 
@@ -613,7 +689,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -627,6 +703,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

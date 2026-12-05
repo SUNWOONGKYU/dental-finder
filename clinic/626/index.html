@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>박치과의원 — 진료시간·주차·교통편 | 덴탈 파인더</title>
+<title>서초구 서초동 박치과의원 — 진료시간·주차·교통편 | 덴탈 파인더</title>
 <meta name="description" content="서초구 서초동 박치과의원 — 주소 서울특별시 서초구 효령로46길 5, (서초동), 진료시간 평일 09:40–18:30 · 일 휴진, 주차 주차장이용 불가/대중교통 이용부탁드립니다..">
 <meta name="theme-color" content="#0E6B5F">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://dentalfinder.onemacs.com/clinic/626/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="덴탈 파인더">
-<meta property="og:title" content="박치과의원 — 진료시간·주차·교통편 | 덴탈 파인더">
+<meta property="og:title" content="서초구 서초동 박치과의원 — 진료시간·주차·교통편 | 덴탈 파인더">
 <meta property="og:description" content="서초구 서초동 박치과의원 — 주소 서울특별시 서초구 효령로46길 5, (서초동), 진료시간 평일 09:40–18:30 · 일 휴진, 주차 주차장이용 불가/대중교통 이용부탁드립니다..">
 <meta property="og:url" content="https://dentalfinder.onemacs.com/clinic/626/">
 <meta property="og:locale" content="ko_KR">
@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -216,7 +223,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     <div class="clinic-badges"><span class="pill-type">치과의원</span>
       <span class="tag">콘빔CT</span>
       <span class="badge-src">공개자료</span></div>
-    <h1 class="clinic-title">박치과의원</h1>
+    <h1 class="clinic-title">박치과의원 <span class="h1-loc">서초구 서초동</span></h1>
     <p class="clinic-addr">서울특별시 서초구 효령로46길 5, (서초동)</p>
     <div class="clinic-actions">
       <a class="btn btn-primary" href="tel:025844829">전화 02-584-4829</a>
@@ -246,6 +253,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <section class="block"><h2>진료시간</h2>
     <div class="hourgrid"><div class="hourcell"><span>월</span><b>09:40–18:30</b></div><div class="hourcell"><span>화</span><b>09:40–18:30</b></div><div class="hourcell"><span>수</span><b>09:40–18:30</b></div><div class="hourcell off"><span>목</span><b>미제공</b></div><div class="hourcell"><span>금</span><b>09:40–18:30</b></div><div class="hourcell off"><span>토</span><b>미제공</b></div></div>
     <p class="srcline">출처 · 네이버 플레이스 <span class="nb">· 2026-12-04</span> 확인</p>
+    
     <dl>
       <div class="fact-row"><dt>점심시간</dt><dd>12:30–13:50<span class="src">네이버 플레이스 <span class="nb">· 2026-12-04</span> 확인</span></dd></div>
       <div class="fact-row"><dt>일요일</dt><dd>휴진<span class="src">네이버 플레이스 <span class="nb">· 2026-12-04</span> 확인</span></dd></div>
@@ -309,7 +317,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -323,6 +331,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

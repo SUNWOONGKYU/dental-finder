@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -231,9 +238,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <section class="block"><h2>이수역 인근 치과 목록</h2>
     <div class="clinic-grid">
 <article class="clinic-card" data-name="광덕안정치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 130, 3층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="광덕안정치과의원 서초구 방배동 서울특별시 서초구 동작대로 130, 3층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2021-01-14" data-booking="1">
   <div class="card-top">
@@ -252,9 +260,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/557/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="557" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="라임프로치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 3-4, 301,309호 (방배동, 방배디오슈페리움1)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
+  data-search="라임프로치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 301,309호 (방배동, 방배디오슈페리움1) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-01-21" data-booking="1">
   <div class="card-top">
@@ -276,6 +285,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="30"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과" data-kw="교정"
+  data-search="바른이앤유치과교정과치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 305호 (방배동, 방배디오슈페리움Ⅰ) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-03-03" data-booking="1">
   <div class="card-top">
@@ -294,9 +304,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/617/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="617" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="방배본치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 114, (재)원불교 유문빌딩 8층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="방배본치과의원 서초구 방배동 서울특별시 서초구 동작대로 114, (재)원불교 유문빌딩 8층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2005-11-07" data-booking="1">
   <div class="card-top">
@@ -315,9 +326,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/630/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="630" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울이수플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 도구로 95, 지하1층~지상4층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
+  data-search="서울이수플란트치과의원 서초구 방배동 서울특별시 서초구 도구로 95, 지하1층~지상4층 (방배동) 치과의원 임플란트 사랑니 구강악안면 구강악안면외과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-10-05" data-booking="1">
   <div class="card-top">
@@ -339,6 +351,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
+  data-search="신상완치과의원 서초구 방배동 서울특별시 서초구 동작대로 68, 2층 (방배동) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-11-09" data-booking="0">
   <div class="card-top">
@@ -357,9 +370,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/720/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="720" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="이수연세바로치과교정과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 118, 방배동예다인프라자빌딩 401,402,403호 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과" data-kw="교정"
+  data-search="이수연세바로치과교정과의원 서초구 방배동 서울특별시 서초구 동작대로 118, 방배동예다인프라자빌딩 401,402,403호 (방배동) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2026-09-14" data-booking="1">
   <div class="card-top">
@@ -378,9 +392,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/794/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="794" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="이수치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 6, 미송타워 5층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="이수치과의원 서초구 방배동 서울특별시 서초구 서초대로 6, 미송타워 5층 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2021-09-29" data-booking="1">
   <div class="card-top">
@@ -399,9 +414,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/795/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="795" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="이을치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서래로 49, 4층 (반포동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="소아치과,치주과" data-kw="임플란트 스케일링 잇몸 어린이 소아 예방 치주"
+  data-search="이을치과의원 서초구 반포동 서울특별시 서초구 서래로 49, 4층 (반포동) 치과의원 임플란트 스케일링 잇몸 어린이 소아 예방 치주 소아치과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2019-01-24" data-booking="1">
   <div class="card-top">
@@ -420,9 +436,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/799/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="799" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="골든시니어치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 24, 새한빌딩 5층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="골든시니어치과의원 서초구 방배동 서울특별시 서초구 서초대로 24, 새한빌딩 5층 (방배동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="1999-12-22" data-booking="1">
   <div class="card-top">
@@ -441,9 +458,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/555/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="555" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="그루터기치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 118, 504호 (방배동, 예다인프라자)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="그루터기치과의원 서초구 방배동 서울특별시 서초구 동작대로 118, 504호 (방배동, 예다인프라자) 치과의원 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2008-03-10" data-booking="0">
   <div class="card-top">
@@ -462,9 +480,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/561/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="561" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울원픽치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 50, 대일빌딩 5층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과" data-kw="임플란트 사랑니 구강악안면"
+  data-search="서울원픽치과의원 서초구 방배동 서울특별시 서초구 동작대로 50, 대일빌딩 5층 (방배동) 치과의원 임플란트 사랑니 구강악안면 구강악안면외과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2024-07-09" data-booking="1">
   <div class="card-top">
@@ -483,9 +502,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/682/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="682" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="심플인플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 23, 3층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="심플인플란트치과의원 서초구 방배동 서울특별시 서초구 서초대로 23, 3층 (방배동) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2026-05-11" data-booking="1">
   <div class="card-top">
@@ -507,6 +527,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="70"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="연세브라이튼치과의원 서초구 방배동 서울특별시 서초구 서초대로 50, 2층 110,111,112호 (방배동, 디에이치방배) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2026-10-12" data-booking="1">
   <div class="card-top">
@@ -528,6 +549,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="연세푸르다치과의원 서초구 방배동 서울특별시 서초구 동작대로 44, 402호 (방배동, 은혜빌딩) 치과의원 통합치의학과 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2011-03-07" data-booking="1">
   <div class="card-top">
@@ -549,6 +571,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="웰치과의원 서초구 방배동 서울특별시 서초구 동작대로 108, 403호 (방배동, 디오슈페리움2) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="1996-12-05" data-booking="0">
   <div class="card-top">
@@ -570,6 +593,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="50"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="광림치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 308호 (방배동, 방배디오슈페리움1) 치과의원 주차 주차가능 토요일 토요일진료"
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2007-01-16" data-booking="0">
   <div class="card-top">
@@ -588,9 +612,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/558/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="558" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="방배화이트플란트치과의원" data-gu="seocho" data-addr="서울특별시 서초구 동작대로 190, 301호 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="통합치의학과" data-kw=""
+  data-search="방배화이트플란트치과의원 서초구 방배동 서울특별시 서초구 동작대로 190, 301호 (방배동) 치과의원 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2024-09-26" data-booking="1">
   <div class="card-top">
@@ -612,6 +637,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="150"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="보스톤은세치과의원 서초구 방배동 서울특별시 서초구 서초대로 3-4, 413호 (방배동, 디오슈페리움1) 치과의원 주차 주차가능 토요일 토요일진료"
   data-spec="0" data-ct="0"
   data-info="6" data-opened="2007-08-03" data-booking="0">
   <div class="card-top">
@@ -630,9 +656,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/639/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="639" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="웃는바른이치과교정과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 13, 방배 마에스트로 1동 2층 201,202호 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과" data-kw="교정"
+  data-search="웃는바른이치과교정과치과의원 서초구 방배동 서울특별시 서초구 서초대로 13, 방배 마에스트로 1동 2층 201,202호 (방배동) 치과의원 교정 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의"
   data-spec="1" data-ct="0"
   data-info="6" data-opened="2016-01-04" data-booking="1">
   <div class="card-top">
@@ -654,6 +681,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="이윤희치과의원 서초구 반포동 서울특별시 서초구 사평대로26길 59, (반포동) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1997-11-05" data-booking="0">
   <div class="card-top">
@@ -675,6 +703,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="최인호치과의원 서초구 방배동 서울특별시 서초구 동작대로 132, 401호 (방배동) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1999-04-07" data-booking="0">
   <div class="card-top">
@@ -696,6 +725,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="1" data-treat="" data-kw=""
+  data-search="서울S플러스치과의원 송파구 신천동 서울특별시 송파구 올림픽로 435, 406호 (신천동, 파크리오상가 B동) 치과의원 토요일 토요일진료 일요일 일요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2009-04-27" data-booking="0">
   <div class="card-top">
@@ -717,6 +747,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="신기현치과의원 서초구 방배동 서울특별시 서초구 동광로12가길 42, 2층 (방배동) 치과의원 토요일 토요일진료"
   data-spec="0" data-ct="0"
   data-info="5" data-opened="2010-01-20" data-booking="0">
   <div class="card-top">
@@ -738,6 +769,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="킴스치과의원 서초구 방배동 서울특별시 서초구 동작대로 120, 성산빌딩 3층 (방배동) 치과의원 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="5" data-opened="1977-06-15" data-booking="0">
   <div class="card-top">
@@ -785,7 +817,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -799,6 +831,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -244,6 +251,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="꿈꾸는치과의원 송파구 송파동 서울특별시 송파구 가락로 210, 301호 (송파동) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2008-01-28" data-booking="0">
   <div class="card-top">
@@ -262,9 +270,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/908/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="908" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울튼튼키즈치과소아치과의원" data-gu="songpa" data-addr="서울특별시 송파구 석촌호수로 61, 트리지움 2층 238호 (잠실동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="서울튼튼키즈치과소아치과의원 송파구 잠실동 서울특별시 송파구 석촌호수로 61, 트리지움 2층 238호 (잠실동) 치과의원 어린이 소아 소아치과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2010-11-18" data-booking="1">
   <div class="card-top">
@@ -283,9 +292,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/1031/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1031" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서초주니어치과의원" data-gu="seocho" data-addr="서울특별시 서초구 청계산로9길 70, 내곡 SH 플라자 2층 208호 (내곡동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="서초주니어치과의원 서초구 내곡동 서울특별시 서초구 청계산로9길 70, 내곡 SH 플라자 2층 208호 (내곡동) 치과의원 어린이 소아 소아치과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2022-10-04" data-booking="1">
   <div class="card-top">
@@ -304,9 +314,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/703/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="703" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="씨디씨어린이치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 학동로97길 11, (청담동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="씨디씨어린이치과의원 강남구 청담동 서울특별시 강남구 학동로97길 11, (청담동) 치과의원 어린이 소아 소아치과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2015-07-31" data-booking="1">
   <div class="card-top">
@@ -328,6 +339,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="8"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="아빠의치과의원 서초구 반포동 서울특별시 서초구 서초중앙로 225, 6층 (반포동, 남도빌딩) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2013-11-04" data-booking="0">
   <div class="card-top">
@@ -346,9 +358,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/728/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="728" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="연세꿈꾸는치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 14, 305~307호 (개포동, 개포자이 프레지던스)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과,통합치의학과" data-kw="어린이 소아"
+  data-search="연세꿈꾸는치과의원 강남구 개포동 서울특별시 강남구 삼성로 14, 305~307호 (개포동, 개포자이 프레지던스) 치과의원 어린이 소아 소아치과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2023-02-02" data-booking="1">
   <div class="card-top">
@@ -367,9 +380,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/350/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="350" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="연세어린이치과의원" data-gu="songpa" data-addr="서울특별시 송파구 송파대로 98, (문정동, 선도빌딩)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="연세어린이치과의원 송파구 문정동 서울특별시 송파구 송파대로 98, (문정동, 선도빌딩) 치과의원 어린이 소아 소아치과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2015-06-03" data-booking="1">
   <div class="card-top">
@@ -388,9 +402,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/1086/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1086" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="연세키즈앤주니어치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 212, 205.206호 (대치동, 은마아파트)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="연세키즈앤주니어치과의원 강남구 대치동 서울특별시 강남구 삼성로 212, 205.206호 (대치동, 은마아파트) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 전문의"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="1995-03-31" data-booking="0">
   <div class="card-top">
@@ -412,6 +427,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="연세키즈앤틴즈치과의원 서초구 반포동 서울특별시 서초구 서초중앙로 227, 5층 (반포동, 진일빌딩) 치과의원 어린이 소아 소아치과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2011-05-11" data-booking="1">
   <div class="card-top">
@@ -430,9 +446,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/760/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="760" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="이을치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서래로 49, 4층 (반포동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="소아치과,치주과" data-kw="임플란트 스케일링 잇몸 어린이 소아 예방 치주"
+  data-search="이을치과의원 서초구 반포동 서울특별시 서초구 서래로 49, 4층 (반포동) 치과의원 임플란트 스케일링 잇몸 어린이 소아 예방 치주 소아치과 치주과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2019-01-24" data-booking="1">
   <div class="card-top">
@@ -451,9 +468,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/799/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="799" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="자곡서울치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 자곡로 114, 서강플라자 3층 301,302,305-1호 (자곡동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치과교정과,소아치과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 어린이 소아 사랑니 구강악안면 보존"
+  data-search="자곡서울치과의원 강남구 자곡동 서울특별시 강남구 자곡로 114, 서강플라자 3층 301,302,305-1호 (자곡동) 치과의원 임플란트 교정 신경치료 충치 미백 어린이 소아 사랑니 구강악안면 보존 구강악안면외과 치과교정과 소아치과 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="5" data-ct="1"
   data-info="8" data-opened="2016-02-22" data-booking="0">
   <div class="card-top">
@@ -475,6 +493,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과교정과,소아치과" data-kw="교정 어린이 소아"
+  data-search="강남연세치과의원 강남구 개포동 서울특별시 강남구 선릉로 30, 개포빌딩 2층 2호 (개포동) 치과의원 교정 어린이 소아 치과교정과 소아치과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="1997-09-03" data-booking="0">
   <div class="card-top">
@@ -496,6 +515,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="230"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과,소아치과" data-kw="교정 어린이 소아"
+  data-search="서울S(에스)치과의원 송파구 잠실동 서울특별시 송파구 올림픽로 119, 잠실파인애플상가 4층 23~24호 (잠실동) 치과의원 교정 어린이 소아 치과교정과 소아치과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="2019-05-28" data-booking="0">
   <div class="card-top">
@@ -514,9 +534,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/979/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="979" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울더키즈치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 211, sm빌딩 2층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="서울더키즈치과의원 서초구 방배동 서울특별시 서초구 방배로 211, sm빌딩 2층 (방배동) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2020-03-10" data-booking="0">
   <div class="card-top">
@@ -538,6 +559,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="서울토토치과의원 강남구 대치동 서울특별시 강남구 도곡로 521, (대치동, 대치플라자 203호) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 전문의"
   data-spec="1" data-ct="0"
   data-info="7" data-opened="2005-01-11" data-booking="0">
   <div class="card-top">
@@ -556,9 +578,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/244/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="244" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="연세꿈꾸는아이치과의원" data-gu="songpa" data-addr="서울특별시 송파구 위례송파로 77, 4층 403,404,405,406호 (거여동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="소아치과,통합치의학과" data-kw="어린이 소아"
+  data-search="연세꿈꾸는아이치과의원 송파구 거여동 서울특별시 송파구 위례송파로 77, 4층 403,404,405,406호 (거여동) 치과의원 어린이 소아 소아치과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="2024-05-03" data-booking="1">
   <div class="card-top">
@@ -580,6 +603,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="20"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="연세웰주니어치과의원 송파구 가락동 서울특별시 송파구 오금로 404, 원일빌딩 2층 205, 206호 (가락동) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="2021-12-07" data-booking="0">
   <div class="card-top">
@@ -598,9 +622,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/1092/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="1092" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="김지연소아치과치과의원" data-gu="seocho" data-addr="서울특별시 서초구 잠원로 24, 반포자이플라자 5층 507호 (반포동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="김지연소아치과치과의원 서초구 반포동 서울특별시 서초구 잠원로 24, 반포자이플라자 5층 507호 (반포동) 치과의원 어린이 소아 소아치과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 전문의"
   data-spec="1" data-ct="0"
   data-info="6" data-opened="2019-03-28" data-booking="1">
   <div class="card-top">
@@ -654,7 +679,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -668,6 +693,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

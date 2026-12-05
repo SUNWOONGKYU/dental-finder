@@ -13,8 +13,8 @@
 ## 조건별 집계 (강남·서초·송파 합계)
 - 토요일 진료: 1076곳 (강남 479 · 서초 285 · 송파 312)
 - 일요일·공휴일 진료: 10곳 (강남 7 · 서초 1 · 송파 2)
-- 평일 야간진료: 547곳 (강남 244 · 서초 144 · 송파 159)
-- 주차 가능: 654곳 (강남 302 · 서초 218 · 송파 134)
+- 평일 야간진료: 545곳 (강남 244 · 서초 143 · 송파 158)
+- 주차 가능: 674곳 (강남 314 · 서초 222 · 송파 138)
 - 치과 전문의: 477곳 (강남 207 · 서초 132 · 송파 138)
 - 네이버 예약: 316곳 (강남 141 · 서초 127 · 송파 48)
 
@@ -38,11 +38,11 @@
 - 서초구 일요일·공휴일 진료 1곳: https://dentalfinder.onemacs.com/area/seocho/sunday/
 - 송파구 일요일·공휴일 진료 2곳: https://dentalfinder.onemacs.com/area/songpa/sunday/
 - 강남구 평일 야간진료 244곳: https://dentalfinder.onemacs.com/area/gangnam/night/
-- 서초구 평일 야간진료 144곳: https://dentalfinder.onemacs.com/area/seocho/night/
-- 송파구 평일 야간진료 159곳: https://dentalfinder.onemacs.com/area/songpa/night/
-- 강남구 주차 가능 302곳: https://dentalfinder.onemacs.com/area/gangnam/parking/
-- 서초구 주차 가능 218곳: https://dentalfinder.onemacs.com/area/seocho/parking/
-- 송파구 주차 가능 134곳: https://dentalfinder.onemacs.com/area/songpa/parking/
+- 서초구 평일 야간진료 143곳: https://dentalfinder.onemacs.com/area/seocho/night/
+- 송파구 평일 야간진료 158곳: https://dentalfinder.onemacs.com/area/songpa/night/
+- 강남구 주차 가능 314곳: https://dentalfinder.onemacs.com/area/gangnam/parking/
+- 서초구 주차 가능 222곳: https://dentalfinder.onemacs.com/area/seocho/parking/
+- 송파구 주차 가능 138곳: https://dentalfinder.onemacs.com/area/songpa/parking/
 - 강남구 치과 전문의 207곳: https://dentalfinder.onemacs.com/area/gangnam/specialist/
 - 서초구 치과 전문의 132곳: https://dentalfinder.onemacs.com/area/seocho/specialist/
 - 송파구 치과 전문의 138곳: https://dentalfinder.onemacs.com/area/songpa/specialist/

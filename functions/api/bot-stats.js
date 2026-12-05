@@ -10,6 +10,11 @@
  * Supabase RPC portal_dashboard_stats 를 그대로 돌려준다.
  * 원본 행은 공개하지 않고 집계·최근 로그(개인정보 없음)만 반환한다.
  * 화면: /bot-stats/  (noindex, nofollow)
+ *
+ * 접근 통제 (2026-12-05 검증 S2)
+ *   운영자(portal_is_admin) 토큰이 있어야만 응답한다. 토큰은 화면이 로그인 세션에서
+ *   Authorization 헤더로 보내고, 이 함수가 같은 토큰으로 RPC 를 호출해 운영권한을 확인한다.
+ *   RPC 자체도 안에서 admin 을 검사하므로, 토큰 없이 RPC 를 직접 부르면 admin_required 다.
  */
 
 const DEFAULT_SUPABASE_URL = "https://vmiyqfkcoqdnkxjnxijt.supabase.co";
@@ -25,6 +30,27 @@ const HEADERS = {
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: HEADERS });
+}
+
+function bearer(request) {
+  const h = request.headers.get("Authorization") || "";
+  const m = h.match(/^Bearer\s+(.+)$/i);
+  return m ? m[1].trim() : "";
+}
+
+async function isAdmin(base, anonKey, token) {
+  try {
+    const res = await fetch(base + "/rest/v1/rpc/portal_is_admin", {
+      method: "POST",
+      headers: { apikey: anonKey, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_portal_key: "dental-finder" }),
+    });
+    if (!res.ok) return false;
+    const v = await res.json();
+    return v === true;
+  } catch (_) {
+    return false;
+  }
 }
 
 export const onRequestGet = async ({ request, env }) => {
@@ -47,11 +73,16 @@ export const onRequestGet = async ({ request, env }) => {
 
   const base = ((env && env.SUPABASE_URL) || DEFAULT_SUPABASE_URL).replace(/\/+$/, "");
   const key = (env && (env.SUPABASE_ANON_KEY || env.SUPABASE_KEY)) || DEFAULT_SUPABASE_ANON_KEY;
+  const token = bearer(request);
+  if (!token) return json({ ok: false, code: "admin_required", message: "운영자 로그인이 필요합니다." }, 401);
+  if (!(await isAdmin(base, key, token))) {
+    return json({ ok: false, code: "admin_required", message: "운영자 권한이 없습니다." }, 403);
+  }
 
   try {
     const res = await fetch(base + "/rest/v1/rpc/portal_dashboard_stats", {
       method: "POST",
-      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      headers: { apikey: key, Authorization: "Bearer " + token, "Content-Type": "application/json" },
       body: JSON.stringify({
         p_portal_key: "dental-finder",
         p_days: days,
@@ -68,6 +99,7 @@ export const onRequestGet = async ({ request, env }) => {
     }
     const data = text ? JSON.parse(text) : null;
     if (!data) return json({ ok: false, error: "empty_response" }, 502);
+    if (data && data.ok === false) return json(data, 403);
     const out = { ok: true, ...data };
     if (url.searchParams.get("debug") === "1") {
       // 호출자 자신의 UA·국가만 돌려본다(다른 방문자 정보는 담지 않는다).

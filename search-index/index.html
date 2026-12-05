@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -246,7 +253,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="si-qfilter"><input type="search" id="si-rank-q" placeholder="치과 이름으로 찾기" aria-label="치과 이름으로 찾기">
   <span class="si-note" style="margin:0" data-si-count></span></div>
   <div class="si-table-wrap"><table class="si-t" id="si-rank"><thead data-si-head></thead><tbody data-si-rows></tbody></table></div>
-  <p class="si-note">SEO는 1층 12건만 자동 확인했고 2·3층 18건은 크롤러 연동 대기입니다. AEO는 (15×N)건, GEO는 (35×N)건 기준이며 서로 합산하지 않습니다.</p>
+  <p class="si-note">SEO는 1층 12건을 자동 점검해 <b>조건을 충족한 수</b>만 세고, 2·3층 18건은 크롤러 연동 대기입니다. AEO는 (15×N)건, GEO는 (35×N)건 기준이며 서로 합산하지 않습니다.</p>
 
   <h2 style="margin-top:30px">문항별 답변</h2>
   <p class="sub">문항 번호와 묶음, 모델별 답변 내용, 답변에서 확인된 치과 이름을 보여 줍니다.
@@ -264,10 +271,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="si-grid si-grid3">
     <div class="si-box">
       <h3>SEO — 공개 정보 구조화 <span class="si-badge">30건 중</span></h3>
-      <p>AI 답변과 무관하게, <b>1층 12건</b>은 포탈 빌드 시 1,202개 치과의 공개 정보를 시스템이 자동 점검합니다.
+      <p>AI 답변과 무관하게, <b>1층 12건</b>은 포탈 빌드 시 1,202개 치과의 공개 정보를 시스템이 자동 점검해 <b>항목을 충족한 수</b>를 셉니다(검사한 건수가 아닙니다).
       <b>2·3층 18건</b>은 외부 크롤링·플레이스 점검 전까지 <b>미측정(대기)</b>으로 사실대로 표시합니다.</p>
       <div class="si-formula">SEO = <b>30건 중 N건</b>
-현재: 1층 12건 중 N건 확인 · 2·3층 18건 크롤러 연동 대기</div>
+현재: 1층 12건 중 N건 충족 · 2·3층 18건 크롤러 연동 대기</div>
       <div class="si-table-wrap" style="margin-top:8px"><table class="si-t wrap" style="min-width:0">
         <thead><tr><th>층</th><th class="num">건수</th><th>내용</th></tr></thead>
         <tbody>
@@ -276,7 +283,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
         <tr><td>3층</td><td class="num">12</td><td>자체 홈페이지 기술·봇 접근성 — 크롤러 연동 대기</td></tr>
         </tbody></table></div>
       <details class="si-check"><summary>SEO 30건 체크리스트 전체 보기</summary><h4>1층 · 포탈 공개 정보 완비도 <small>12건 · 포탈 빌드 자동 산출</small></h4><ol start="1"><li><b>1</b> 공식 상호/주소</li><li><b>2</b> 유효 홈페이지 URL</li><li><b>3</b> 지도/좌표</li><li><b>4</b> 기계가독형 진료시간(평일·주말·점심·휴진 중 3개 이상)</li><li><b>5</b> 전화번호</li><li><b>6</b> 심평원 전문의</li><li><b>7</b> 실제 제공 진료과목·특화 정보</li><li><b>8</b> 특화 조건(야간·일요일·응급·수면)</li><li><b>9</b> 주차·대중교통</li><li><b>10</b> 비급여 고지·의료장비</li><li><b>11</b> 확인일/출처</li><li><b>12</b> 포탈 JSON-LD &amp; HTML 본문</li></ol><h4>2층 · 네이버·구글·카카오 지도/플레이스 <small>6건 · 크롤러 연동 대기</small></h4><ol start="13"><li><b>13</b> 네이버 플레이스 등록·NAP 일치</li><li><b>14</b> 네이버 플레이스 진료서비스·예약 공개</li><li><b>15</b> 네이버 플레이스 업종·대표키워드(관리자)</li><li><b>16</b> 구글 비즈니스 프로필 등록·일치</li><li><b>17</b> 카카오맵 등록·일치</li><li><b>18</b> 홈페이지↔플레이스/SNS(sameAs) 연결</li></ol><h4>3층 · 자체 홈페이지 기술·봇 접근성 <small>12건 · 크롤러 연동 대기</small></h4><ol start="19"><li><b>19</b> HTTPS 리다이렉트(혼합콘텐츠 없음)</li><li><b>20</b> 모바일 반응형</li><li><b>21</b> 모바일 tel:·상담 링크</li><li><b>22</b> robots.txt(Googlebot·Yeti·AI봇 허용)</li><li><b>23</b> sitemap.xml 유효성</li><li><b>24</b> WAF/HTTP 403 차단 없음</li><li><b>25</b> noindex·소유확인 메타태그</li><li><b>26</b> 고유 title/description</li><li><b>27</b> 본문 텍스트 추출(이미지 통짜 탈피)·alt</li><li><b>28</b> H1~H3 계층</li><li><b>29</b> Canonical</li><li><b>30</b> 모바일 로딩 속도</li></ol></details>
-      <div class="si-example">예) 1층 12건 중 9건이 확인되면 <b>총 30건 기준 · 1층 12건 중 9건 확인 · 2·3층 18건 대기</b>로 표기합니다.</div>
+      <div class="si-example">예) 1층 12건 중 9건이 충족되면 <b>총 30건 기준 · 1층 12건 중 9건 충족 · 2·3층 18건 대기</b>로 표기합니다.</div>
     </div>
 
     <div class="si-box">
@@ -346,7 +353,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:35</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -360,6 +367,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051735" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

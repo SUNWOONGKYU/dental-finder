@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -231,9 +238,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <section class="block"><h2>대치역 인근 치과 목록</h2>
     <div class="clinic-grid">
 <article class="clinic-card" data-name="연세키즈앤주니어치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 212, 205.206호 (대치동, 은마아파트)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="연세키즈앤주니어치과의원 강남구 대치동 서울특별시 강남구 삼성로 212, 205.206호 (대치동, 은마아파트) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 전문의"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="1995-03-31" data-booking="0">
   <div class="card-top">
@@ -255,6 +263,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치과교정과" data-kw="임플란트 교정 사랑니 구강악안면"
+  data-search="고범연엑스오치과교정과치과의원 강남구 대치동 서울특별시 강남구 남부순환로 2947, 4층 (대치동) 치과의원 임플란트 교정 사랑니 구강악안면 구강악안면외과 치과교정과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="7" data-opened="1995-01-06" data-booking="1">
   <div class="card-top">
@@ -273,9 +282,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/42/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="42" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울에스치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 삼성로 155, 대치퍼스트빌딩 302호 (대치동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
+  data-search="서울에스치과의원 강남구 대치동 서울특별시 강남구 삼성로 155, 대치퍼스트빌딩 302호 (대치동) 치과의원 임플란트 틀니 보철 교합 치과보철과 주차 주차가능 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="7" data-opened="2013-09-26" data-booking="0">
   <div class="card-top">
@@ -297,6 +307,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="소아치과" data-kw="어린이 소아"
+  data-search="서울토토치과의원 강남구 대치동 서울특별시 강남구 도곡로 521, (대치동, 대치플라자 203호) 치과의원 어린이 소아 소아치과 주차 주차가능 토요일 토요일진료 전문의"
   data-spec="1" data-ct="0"
   data-info="7" data-opened="2005-01-11" data-booking="0">
   <div class="card-top">
@@ -315,9 +326,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/244/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="244" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="연세레이치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 남부순환로 2936, 2층 208호 (대치동, 윈플러스상가)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="연세레이치과의원 강남구 대치동 서울특별시 강남구 남부순환로 2936, 2층 208호 (대치동, 윈플러스상가) 치과의원 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="7" data-opened="2017-09-06" data-booking="1">
   <div class="card-top">
@@ -330,15 +342,16 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <dl class="card-facts">
     <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 미제공</dd></div>
-    <div><dt>주차</dt><dd>무료 · 주차장 입구는 건물 정면이 아닌 뒤편 골목에 있습니다. 내비게이션에 ‘서울 강남구 남부순환로 2936 윈플러스상가’를 검색한 후, 파리바게트가 있는 골목 입구로 진입해 건물 뒤편 지하주차장</dd></div>
+    <div><dt>주차</dt><dd>무료 · 주차장 입구는 건물 정면이 아닌 뒤편 골목에 있습니다. 내비게이션에 ‘서울 강남구 남부순환로 2936 윈플러스상가’를 검색한 후, 파리바게트가 있는 골목 입구로 진입해 건물 뒤편 지하주차장을 이용해 주세요. 주차 후 엘리베이터를 타고 2층으로 올라오시면 바로 앞에 연세레이치과가 있습니다.</dd></div>
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">콘빔CT</span></div>
   <div class="card-foot"><a href="/clinic/354/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="354" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="하늘미소치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 남부순환로 2936, 윈플러스상가 2층 201호 (대치동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="0" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="하늘미소치과의원 강남구 대치동 서울특별시 강남구 남부순환로 2936, 윈플러스상가 2층 201호 (대치동) 치과의원 주차 주차가능"
   data-spec="0" data-ct="0"
   data-info="7" data-opened="2003-12-04" data-booking="0">
   <div class="card-top">
@@ -360,6 +373,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="0" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="고려치과의원 강남구 대치동 서울특별시 강남구 남부순환로 2927, 대치 클래시아 3층 312호 (대치동) 치과의원 주차 주차가능 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="1996-01-08" data-booking="0">
   <div class="card-top">
@@ -381,6 +395,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="다정한치과의원 강남구 대치동 서울특별시 강남구 남부순환로 2917, 청실종합상가 2층 206. 207호 (대치동) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2004-04-21" data-booking="0">
   <div class="card-top">
@@ -402,6 +417,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="치과보철과" data-kw="임플란트 틀니 보철 교합"
+  data-search="서울라인치과의원 강남구 대치동 서울특별시 강남구 도곡로 519, 301호 (대치동) 치과의원 임플란트 틀니 보철 교합 치과보철과 토요일 토요일진료 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="6" data-opened="2012-11-28" data-booking="0">
   <div class="card-top">
@@ -423,6 +439,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="10"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="유니끄치과의원 강남구 대치동 서울특별시 강남구 삼성로51길 6, 2층 (대치동) 치과의원 주차 주차가능 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2012-03-23" data-booking="0">
   <div class="card-top">
@@ -444,6 +461,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="이혁상더블유치과의원 강남구 대치동 서울특별시 강남구 삼성로 155, (대치동, 대치퍼스트빌딩) 치과의원 토요일 토요일진료 야간 야간진료 심야 늦게까지 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="6" data-opened="2009-08-17" data-booking="0">
   <div class="card-top">
@@ -465,6 +483,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="0"
   data-sunday="0" data-treat="" data-kw=""
+  data-search="엔와이컬럼비아치과의원 강남구 대치동 서울특별시 강남구 삼성로 155, 대치퍼스트빌딩 408호 (대치동) 치과의원 토요일 토요일진료 콘빔CT CT"
   data-spec="0" data-ct="1"
   data-info="5" data-opened="2008-06-17" data-booking="0">
   <div class="card-top">
@@ -512,7 +531,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -526,6 +545,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

@@ -39,7 +39,9 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     var bar = document.querySelector("[data-compare-bar]");
-    if (bar) bar.hidden = list.length === 0;
+    // 관심 치과 페이지에서는 같은 바로가기를 다시 보여 주지 않는다 (2026-12-05 검증)
+    var onCompare = !!document.getElementById("df-data");
+    if (bar) bar.hidden = list.length === 0 || onCompare;
     document.body.classList.toggle("has-compare", list.length > 0);
   }
 
@@ -47,11 +49,29 @@
   var menuBtn = document.querySelector("[data-menu]");
   var menuPanel = document.querySelector("[data-menu-panel]");
   if (menuBtn && menuPanel) {
-    menuBtn.addEventListener("click", function () {
-      var open = menuPanel.hidden;
+    var setMenu = function (open) {
       menuPanel.hidden = !open;
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.textContent = open ? "✕" : "☰";
+    };
+    menuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setMenu(menuPanel.hidden);
+    });
+    // 메뉴 바깥 탭·ESC·다른 항목 이동이면 닫는다 (2026-12-05 검증)
+    document.addEventListener("click", function (e) {
+      if (menuPanel.hidden) return;
+      if (e.target.closest("[data-menu-panel]") || e.target.closest("[data-menu]")) return;
+      setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menuPanel.hidden) { setMenu(false); menuBtn.focus(); }
+    });
+    menuPanel.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1020) setMenu(false);
     });
   }
 
@@ -149,7 +169,8 @@
         if (gu && card.dataset.gu !== gu) ok = false;
         if (ok && treat && ("," + card.dataset.treat + ",").indexOf("," + treat + ",") < 0) ok = false;
         if (ok && q) {
-          var hay = (card.dataset.name + " " + (card.dataset.treat || "") + " " + (card.dataset.kw || "") + " " + (card.dataset.addr || "") + " " + card.textContent).toLowerCase();
+          // 카드에 보이는 글자가 아니라 그 치과에 실제로 해당하는 말만 (주차·예약·일요일·야간진료 등)
+          var hay = (card.dataset.search || "").toLowerCase();
           if (!q.split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; })) ok = false;
         }
         need.forEach(function (n) {
@@ -266,7 +287,7 @@
       ["종별", function (c) { return c.type; }],
       ["주소", function (c) { return c.addr; }],
       ["전화", function (c) { return c.phone; }],
-      ["평일 진료", function (c) { return c.hours; }],
+      ["평일 진료", function (c) { return c.weekday || c.hours; }],
       ["토요일", function (c) { return dayOf(c, "토"); }],
       ["일요일", function (c) { return dayOf(c, "일"); }],
       ["점심시간", function (c) { return c.lunch; }],
@@ -305,6 +326,8 @@
       }
       empty.hidden = true;
       wrap.hidden = false;
+      var hint = document.querySelector("[data-compare-hint]");
+      if (hint) hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 4;
 
       var h = '<tr><th scope="col">항목</th>';
       ids.forEach(function (id) {

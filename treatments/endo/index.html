@@ -76,6 +76,13 @@ border-radius:5px;padding:2px 7px}
 .pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
 padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
 .pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
 .pick-bar b{color:#f0c36b}
 .stat b{white-space:nowrap}
 .pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
@@ -245,6 +252,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="0" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="강남루덴치과의원 서초구 서초동 서울특별시 서초구 서초대로77길 24, 7층 (서초동) 치과의원 신경치료 충치 미백 보존 치과보존과 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2006-04-12" data-booking="1">
   <div class="card-top">
@@ -257,7 +265,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <dl class="card-facts">
     <div><dt>진료시간</dt><dd>평일 10:00–21:00 · 토 10:00–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 1명 · 전문의 1명</dd></div>
-    <div><dt>주차</dt><dd>무료 · 안녕하세요, 강남루덴치과입니다. 1. 강남지웰타워2 건물 주차 (지하 기계식) - 주차비 전액 지원 - 지하 기계식 주차장으로 운영되고 있어, 전기차 및 대형 SUV차량 등 기계식 입차가 </dd></div>
+    <div><dt>주차</dt><dd>무료 · 안녕하세요, 강남루덴치과입니다. 1. 강남지웰타워2 건물 주차 (지하 기계식) - 주차비 전액 지원 - 지하 기계식 주차장으로 운영되고 있어, 전기차 및 대형 SUV차량 등 기계식 입차가 불가능한 차종은 이용이 어려울 수 있는 점 양해 부탁드립니다. 2. 외부 경동 주차장 이용 안내 - 1시간 지원 - 수술 및 정밀 진료 등으로 대기 시간이 길어질 경우 사전에 데스크로 문의해 주시면 친절히 안내해 드리겠습니다</dd></div>
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 1명</span></div>
   <div class="card-foot"><a href="/clinic/544/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="544" data-label="관심">관심</button></div>
@@ -266,6 +274,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="3"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존"
+  data-search="강남클리어치과의원 강남구 역삼동 서울특별시 강남구 강남대로 406, GLASS TOWER 8,17층 (역삼동) 치과의원 임플란트 신경치료 충치 미백 스케일링 잇몸 사랑니 예방 구강악안면 치주 보존 구강악안면외과 치주과 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2017-08-23" data-booking="1">
   <div class="card-top">
@@ -287,6 +296,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="117"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
+  data-search="더이음치과의원 강남구 대치동 서울특별시 강남구 영동대로 421, 삼탄빌딩 2층 일부층 (대치동) 치과의원 임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치주과 치과보존과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2026-04-07" data-booking="1">
   <div class="card-top">
@@ -305,9 +315,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/98/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="98" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="미유치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 439, 유화빌딩 12층(서초동) (서초동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치과보철과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합"
+  data-search="미유치과의원 서초구 서초동 서울특별시 서초구 강남대로 439, 유화빌딩 12층(서초동) (서초동) 치과의원 임플란트 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합 구강악안면외과 치과보철과 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="4" data-ct="1"
   data-info="8" data-opened="2016-03-25" data-booking="1">
   <div class="card-top">
@@ -329,6 +340,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="20"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과교정과,치주과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
+  data-search="보아치과의원 강남구 역삼동 서울특별시 강남구 테헤란로 107, 메디타워 4층 (역삼동) 치과의원 임플란트 교정 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치과교정과 치주과 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2010-06-14" data-booking="0">
   <div class="card-top">
@@ -347,9 +359,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/175/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="175" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="봄치과의원" data-gu="seocho" data-addr="서울특별시 서초구 신반포로 177, 3동 3층 (잠원동, 반포쇼핑타운)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="봄치과의원 서초구 잠원동 서울특별시 서초구 신반포로 177, 3동 3층 (잠원동, 반포쇼핑타운) 치과의원 신경치료 충치 미백 보존 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="1981-01-09" data-booking="1">
   <div class="card-top">
@@ -371,6 +384,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="100"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치과보존과" data-kw="임플란트 신경치료 충치 미백 사랑니 구강악안면 보존"
+  data-search="삼성연세고운미소치과의원 강남구 대치동 서울특별시 강남구 테헤란로 528, 슈페리어타워 7층 (대치동) 치과의원 임플란트 신경치료 충치 미백 사랑니 구강악안면 보존 구강악안면외과 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2010-11-29" data-booking="1">
   <div class="card-top">
@@ -389,9 +403,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/192/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="192" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울0.1치과의원" data-gu="songpa" data-addr="서울특별시 송파구 백제고분로 488, 호련빌딩 2~6층 (방이동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과,치과보존과,통합치의학과" data-kw="임플란트 신경치료 충치 미백 틀니 보철 보존 교합"
+  data-search="서울0.1치과의원 송파구 방이동 서울특별시 송파구 백제고분로 488, 호련빌딩 2~6층 (방이동) 치과의원 임플란트 신경치료 충치 미백 틀니 보철 보존 교합 치과보철과 치과보존과 통합치의학과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="3" data-ct="1"
   data-info="8" data-opened="2023-10-04" data-booking="0">
   <div class="card-top">
@@ -410,9 +425,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/978/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="978" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울리마치과의원" data-gu="seocho" data-addr="서울특별시 서초구 서초대로 396, 강남빌딩 8층 (서초동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="구강악안면외과,치과보철과,치과교정과,치과보존과,통합치의학과" data-kw="임플란트 교정 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합"
+  data-search="서울리마치과의원 서초구 서초동 서울특별시 서초구 서초대로 396, 강남빌딩 8층 (서초동) 치과의원 임플란트 교정 신경치료 충치 미백 사랑니 틀니 보철 구강악안면 보존 교합 구강악안면외과 치과보철과 치과교정과 치과보존과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="6" data-ct="1"
   data-info="8" data-opened="2011-06-08" data-booking="1">
   <div class="card-top">
@@ -431,9 +447,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/663/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="663" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울열린치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 개포로 615, 석탑프라자 4층 (개포동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="서울열린치과의원 강남구 개포동 서울특별시 강남구 개포로 615, 석탑프라자 4층 (개포동) 치과의원 신경치료 충치 미백 보존 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2019-05-09" data-booking="0">
   <div class="card-top">
@@ -455,6 +472,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="5"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과,통합치의학과" data-kw="신경치료 충치 미백 보존"
+  data-search="서울탑치과병원 서초구 서초동 서울특별시 서초구 효령로 261-1, 4,5,6,7층 (서초동) 치과병원 신경치료 충치 미백 보존 치과보존과 통합치의학과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2008-11-04" data-booking="1">
   <div class="card-top">
@@ -473,9 +491,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/690/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="690" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울테헤란치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 403, 리치타워 302호 (삼성동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="서울테헤란치과의원 강남구 삼성동 서울특별시 강남구 테헤란로 403, 리치타워 302호 (삼성동) 치과의원 신경치료 충치 미백 보존 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2018-01-29" data-booking="1">
   <div class="card-top">
@@ -494,9 +513,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/243/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="243" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서울혜치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 테헤란로 131, (역삼동, 지식재산센터 지하1층일부)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="0" data-evening="0"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="서울혜치과의원 강남구 역삼동 서울특별시 강남구 테헤란로 131, (역삼동, 지식재산센터 지하1층일부) 치과의원 신경치료 충치 미백 보존 치과보존과 주차 주차가능 예약 네이버예약 예약가능 전문의"
   data-spec="1" data-ct="0"
   data-info="8" data-opened="2014-07-31" data-booking="1">
   <div class="card-top">
@@ -515,9 +535,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/254/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="254" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="서초엘치과의원" data-gu="seocho" data-addr="서울특별시 서초구 방배로 141, 텔콤빌딩 내방 2층 (방배동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="서초엘치과의원 서초구 방배동 서울특별시 서초구 방배로 141, 텔콤빌딩 내방 2층 (방배동) 치과의원 신경치료 충치 미백 보존 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2024-03-18" data-booking="1">
   <div class="card-top">
@@ -539,6 +560,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   data-parking="1" data-parking-n="240"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="서초하나로치과의원 서초구 우면동 서울특별시 서초구 양재대로2길 116-19, 2층 204호 (우면동) 치과의원 신경치료 충치 미백 보존 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2017-02-28" data-booking="0">
   <div class="card-top">
@@ -557,9 +579,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/704/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="704" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="아름다운치과의원" data-gu="gangnam" data-addr="서울특별시 강남구 선릉로 225, 도곡렉슬상가 402호 (도곡동)"
-  data-parking="0" data-parking-n="0"
+  data-parking="1" data-parking-n="0"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치주과,치과보존과" data-kw="임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존"
+  data-search="아름다운치과의원 강남구 도곡동 서울특별시 강남구 선릉로 225, 도곡렉슬상가 402호 (도곡동) 치과의원 임플란트 신경치료 충치 미백 스케일링 잇몸 예방 치주 보존 치주과 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="2" data-ct="1"
   data-info="8" data-opened="2006-02-23" data-booking="0">
   <div class="card-top">
@@ -572,15 +595,16 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <dl class="card-facts">
     <div><dt>진료시간</dt><dd>평일 09:30–18:30 · 토 09:30–14:00 · 일 휴진</dd></div>
     <div><dt>의료진</dt><dd>의사 2명 · 전문의 2명</dd></div>
-    <div><dt>주차</dt><dd>주차 불가(신고 0대) · 도곡렉슬상가 지하 주차장이용</dd></div>
+    <div><dt>주차</dt><dd>신고 0대 · 병원 안내: 도곡렉슬상가 지하 주차장이용</dd></div>
   </dl>
   <div class="card-tags"><span class="tag">토요일 진료</span><span class="tag">평일 19시 이후</span><span class="tag">전문의 2명</span></div>
   <div class="card-foot"><a href="/clinic/299/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="299" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="아트부부치과의원" data-gu="seocho" data-addr="서울특별시 서초구 반포대로 38, 3층 (서초동, 와라빌딩)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보존과" data-kw="신경치료 충치 미백 보존"
+  data-search="아트부부치과의원 서초구 서초동 서울특별시 서초구 반포대로 38, 3층 (서초동, 와라빌딩) 치과의원 신경치료 충치 미백 보존 치과보존과 주차 주차가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="1" data-ct="1"
   data-info="8" data-opened="2016-09-22" data-booking="0">
   <div class="card-top">
@@ -599,9 +623,10 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="card-foot"><a href="/clinic/732/" class="link-arrow">병원 정보 보기</a><button class="btn btn-line btn-sm js-compare" type="button" data-id="732" data-label="관심">관심</button></div>
 </article>
 <article class="clinic-card" data-name="연세굿데이치과의원" data-gu="seocho" data-addr="서울특별시 서초구 강남대로 206, 5,6층일부호 (양재동)"
-  data-parking="0" data-parking-n="-1"
+  data-parking="1" data-parking-n="-1"
   data-saturday="1" data-evening="1"
   data-sunday="0" data-treat="치과보철과,치과교정과,치주과,치과보존과" data-kw="임플란트 교정 신경치료 충치 미백 스케일링 잇몸 틀니 보철 예방 치주 보존 교합"
+  data-search="연세굿데이치과의원 서초구 양재동 서울특별시 서초구 강남대로 206, 5,6층일부호 (양재동) 치과의원 임플란트 교정 신경치료 충치 미백 스케일링 잇몸 틀니 보철 예방 치주 보존 교합 치과보철과 치과교정과 치주과 치과보존과 주차 주차가능 예약 네이버예약 예약가능 토요일 토요일진료 야간 야간진료 심야 늦게까지 전문의 콘빔CT CT"
   data-spec="7" data-ct="1"
   data-info="8" data-opened="2009-04-01" data-booking="1">
   <div class="card-top">
@@ -655,7 +680,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 17:23</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-05</span> 18:43</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -669,6 +694,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612051723" defer></script>
+<script src="/assets/app.js?v=202612051843" defer></script>
 </body>
 </html>

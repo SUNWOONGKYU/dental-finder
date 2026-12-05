@@ -159,6 +159,8 @@ function classifyPage(path) {
   if (seg[0] === "about") return ["about", null];
   if (seg[0] === "correct") return ["correct", null];
   if (seg[0] === "briefings") return ["briefing", null];
+  if (seg[0] === "compare") return ["compare", null];
+  if (seg[0] === "search-index") return ["search-index", null];
   if (seg[0] === "guide" || seg[0] === "community") return ["guide", null];
   if (path === "/robots.txt" || path === "/llms.txt" || path === "/sitemap.xml") return ["system", null];
   if (/\.(html|txt|xml)$/i.test(path)) return ["system", null];
@@ -175,10 +177,22 @@ const SKIP = [
   /\.(css|js|mjs|json|png|jpe?g|gif|svg|ico|woff2?|ttf|webp|avif|map)$/i,
 ];
 
+/* 기록은 두 길 중 하나로만 한다 (2026-12-05 검증 S3).
+   1) 서비스 키가 Cloudflare 환경변수에 있으면 그 키로 직접 INSERT (권장 — anon 은 INSERT 불가)
+   2) 없으면 값 검증이 붙은 RPC(portal_log_visit)로만 기록. anon 은 테이블에 직접 쓸 수 없다. */
 async function save(row, env) {
-  const base = (env && env.SUPABASE_URL) || DEFAULT_SUPABASE_URL;
-  const key = (env && (env.SUPABASE_ANON_KEY || env.SUPABASE_KEY)) || DEFAULT_SUPABASE_ANON_KEY;
-  await fetch(base.replace(/\/+$/, "") + "/rest/v1/" + TABLE, {
+  const base = ((env && env.SUPABASE_URL) || DEFAULT_SUPABASE_URL).replace(/\/+$/, "");
+  const svc = env && env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = svc || (env && (env.SUPABASE_ANON_KEY || env.SUPABASE_KEY)) || DEFAULT_SUPABASE_ANON_KEY;
+  const url = svc ? base + "/rest/v1/" + TABLE : base + "/rest/v1/rpc/portal_log_visit";
+  const body = svc
+    ? row
+    : {
+        p_portal_key: row.portal_key, p_path: row.path, p_page_type: row.page_type,
+        p_clinic_id: row.clinic_id, p_bot_name: row.bot_name, p_bot_class: row.bot_class,
+        p_country: row.country,
+      };
+  await fetch(url, {
     method: "POST",
     headers: {
       apikey: key,
@@ -186,7 +200,7 @@ async function save(row, env) {
       "Content-Type": "application/json",
       Prefer: "return=minimal",
     },
-    body: JSON.stringify(row),
+    body: JSON.stringify(body),
   });
 }
 
@@ -205,9 +219,11 @@ export const onRequest = async (context) => {
       const path = rawPath;
       if (!SKIP.some((re) => re.test(path))) {
         const [page_type, clinic_id] = classifyPage(path);
-        // 이 사이트에 없는 경로(목록에 없는 주소)도 스캐너로 본다 —
-        // 정적 사이트라 실제 페이지는 정해져 있고, 나머지는 취약점 탐색이다.
-        const bot = isScannerPath(path) || page_type === "other"
+        // 스캐너로 보는 두 경우만: (1) 존재하지 않는 취약점 경로 (2) 실제 404 응답.
+        // 예전에는 page_type='other' 이기만 하면 스캐너로 세서 /compare/·/search-index/ 방문이
+        // 스캐너로 잘못 집계됐다(2026-12-05 검증 F2).
+        const notFound = response && response.status === 404;
+        const bot = isScannerPath(path) || (page_type === "other" && notFound)
           ? { bot_name: "scanner", bot_class: "scanner" }
           : classifyBot(userAgent);
         const cf = request.cf || {};
