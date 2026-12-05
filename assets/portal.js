@@ -53,6 +53,28 @@
   }
   function signOut() { writeSession(null); location.reload(); }
 
+  /* 구글 로그인·이메일 확인 링크로 돌아왔을 때: 주소 뒤(#access_token=…)를 세션으로 옮긴다. */
+  function captureHashSession() {
+    if (!location.hash || location.hash.length < 20) return Promise.resolve(false);
+    var p;
+    try { p = new URLSearchParams(location.hash.replace(/^#/, "")); } catch (e) { return Promise.resolve(false); }
+    var at = p.get("access_token");
+    if (!at) return Promise.resolve(false);
+    var ei = parseInt(p.get("expires_in"), 10) || 3600;
+    var s = {
+      access_token: at, refresh_token: p.get("refresh_token"),
+      expires_at: Date.now() + ei * 1000, email: "", user_id: null
+    };
+    writeSession(s);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    return fetch(SUPABASE_URL + "/auth/v1/user", { headers: authHeaders(at) })
+      .then(function (r) { return r.json(); })
+      .then(function (u) {
+        if (u && u.email) { s.email = u.email; s.user_id = u.id; writeSession(s); }
+        return true;
+      }).catch(function () { return true; });
+  }
+
   function authHeaders(token) {
     return {
       apikey: ANON_KEY,
@@ -217,6 +239,9 @@
 
   function appShell(root) {
     root.innerHTML =
+      '<a class="btn bp-google" href="' + SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' +
+        encodeURIComponent(location.origin + "/briefings/") + '">Google 계정으로 로그인</a>' +
+      '<p class="bp-srcline">치과에서 쓰는 구글 계정이면 비밀번호 없이 바로 들어옵니다.</p>' +
       '<div class="bp-tabs" role="tablist">' +
       '<button type="button" class="bp-tab on" data-bp-tab="login">치과 회원 로그인</button>' +
       '<button type="button" class="bp-tab" data-bp-tab="join">회원 가입</button>' +
@@ -345,14 +370,49 @@
     }).then(function (x) {
       var m = x.member;
       if (!m || !m.entity_id) {
-        panel.innerHTML = '<div class="bp-note"><b>' + esc(s.email) + "</b> 계정은 로그인됐지만 아직 치과 회원 등록이 안 됐습니다. " +
-          "위쪽 <b>회원 가입</b> 탭에서 치과를 골라 한 번만 등록해 주세요.</div>";
+        renderRegisterForm(panel, s, x.token);
         return;
       }
       renderMemberPanel(panel, m, x.token, s);
     }).catch(function (err) {
       if (String(err.message).indexOf("login_required") >= 0) { writeSession(null); paintMember(); return; }
       panel.innerHTML = '<p class="bp-msg">회원 정보를 불러오지 못했습니다 · ' + esc(err.message) + "</p>";
+    });
+  }
+
+  /* 구글 로그인 등으로 들어온 계정이 아직 치과 회원이 아닐 때: 한 번만 치과를 고르게 한다. */
+  function renderRegisterForm(panel, s, token) {
+    panel.innerHTML = '<div class="bp-note"><b>' + esc(s.email || "") + "</b> 계정으로 로그인됐습니다. " +
+      "아직 치과 회원 등록이 안 됐으니, 우리 치과를 한 번만 골라 주세요." +
+      ' <button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button></div>' +
+      '<form class="bp-form" data-bp-register style="margin-top:12px">' +
+      '<label class="field"><span>우리 치과</span><select name="entity_id" required><option value="">치과를 선택하세요</option></select></label>' +
+      '<label class="field"><span>담당자 실명</span><input name="contact_name" required></label>' +
+      '<label class="field"><span>직책</span><input name="contact_title" placeholder="예: 원장 / 실장"></label>' +
+      '<button class="btn btn-primary" type="submit">회원 등록</button>' +
+      '<p class="bp-msg" data-bp-reg-msg></p></form>';
+    loadClinics().then(function (list) {
+      var sel = $('[data-bp-register] select[name="entity_id"]', panel);
+      if (sel) {
+        sel.innerHTML = '<option value="">치과를 선택하세요</option>' + list.map(function (c) {
+          return '<option value="' + esc(c.id) + '" data-name="' + esc(c.name) + '" data-gu="' + esc(c.gu_name || "") + '">' + esc(c.name) + "</option>";
+        }).join("");
+      }
+    });
+    $("[data-bp-logout]", panel).addEventListener("click", signOut);
+    $("[data-bp-register]", panel).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target, msg = $("[data-bp-reg-msg]", panel);
+      var opt = f.entity_id.options[f.entity_id.selectedIndex];
+      msg.textContent = "등록 중…";
+      rpc("portal_register_member", {
+        p_portal_key: PORTAL, p_entity_id: f.entity_id.value, p_entity_name: opt ? opt.getAttribute("data-name") : "",
+        p_district: opt ? opt.getAttribute("data-gu") : "", p_contact_name: f.contact_name.value.trim(),
+        p_contact_title: f.contact_title.value.trim(), p_email: s.email || null
+      }, token).then(function (res) {
+        if (!res || !res.ok) { msg.textContent = "등록하지 못했습니다."; return; }
+        paintMember();
+      }).catch(function (err) { msg.textContent = err.message; });
     });
   }
 
@@ -537,9 +597,11 @@
 
   /* ---------------------------------------------------------------- 시작 */
   document.addEventListener("DOMContentLoaded", function () {
-    loadPublicList();
-    loadClinicSlot();
-    loadBriefingApp();
-    loadAdmin();
+    captureHashSession().then(function () {
+      loadPublicList();
+      loadClinicSlot();
+      loadBriefingApp();
+      loadAdmin();
+    });
   });
 })();
