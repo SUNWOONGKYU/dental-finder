@@ -242,7 +242,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h1 class="page-head">웹 검색봇·AI 검색봇·사람 접속 현황</h1>
   <p class="bs-lead"><b>dentalfinder.onemacs.com</b> 에 들어온 접속을 <b>웹 검색봇</b>(Googlebot·Yeti·Bingbot·Daum …),
   <b>AI 검색봇</b>(ChatGPT-User·GPTBot·ClaudeBot·PerplexityBot …), <b>사람</b>(국내 실제 방문) 셋으로 나누고,
-  스캐너·출처 불명 요청·해외·연타 브라우저는 <b>의미 없음</b>으로 따로 묶어 유효 합계에서 뺍니다.
+  스캐너·출처 불명 요청·해외 브라우저·연타·같은 경로 반복 크롤·시스템 파일 요청은 <b>의미 없음</b>으로 따로 묶어 유효 합계에서 뺍니다.
   개인 IP·쿠키·전체 브라우저 정보는 저장하지 않고 <b>경로·페이지 유형·치과 ID·봇 이름·분류·국가코드·시각</b>만 남깁니다.</p>
 
   <section class="bs-filter" aria-label="교차 필터">
@@ -361,7 +361,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .si-adm .ok{color:#0E7A4F;font-weight:700}.si-adm .bad{color:#B42318;font-weight:700}
 .si-adm .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px}
 </style>
-<script src="/assets/search_index_admin.js?v=202612061010" defer></script>
+<script src="/assets/search_index_admin.js?v=202612061016" defer></script>
 <p class="bs-foot"><a class="btn btn-line btn-sm" href="/briefings/admin/">공식 브리핑 승인 화면 →</a></p>
   </div>
 </div>
@@ -484,7 +484,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     return card('유효 접속',t.valid,'','의미 없음 제외')+
       card('웹 검색봇',t.web,'se')+
       card('AI 검색봇',t.ai,'ai')+
-      card('사람',t.human,'','국내 실제 방문')+
+      card('사람',t.human,'','국내·반복 크롤 제외')+
       card('의미 없음',t.noise,'sc','유효 합계에서 제외')+
       card('접속한 치과',t.clinics)+ 
       card('사이트 내 검색',s?s.total:0,'', '최근 '+state.days+'일');
@@ -529,7 +529,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     document.getElementById('bs-sum').innerHTML=sumCards(t,window.__searchStats,1202);
     var nd=d.noise_detail||{};
     var nz=document.getElementById('bs-noise');
-    if(nz) nz.innerHTML='<b>의미 없음 '+n(t.noise)+'건</b> <span>— 스캐너 '+n(nd.scanner)+' · 출처 불명 '+n(nd.other)+' · 해외·테스트 브라우저 '+n(nd.foreign_browser)+'(연타 '+n(nd.foreign_burst)+') · 국내 연타 '+n(nd.burst_browser)+'. 유효 접속 합계에서 빼고 셉니다.</span>';
+    if(nz) nz.innerHTML='<b>의미 없음 '+n(t.noise)+'건</b> <span>— 스캐너 '+n(nd.scanner)+' · 출처 불명 '+n(nd.other)+' · 해외·테스트 브라우저 '+n(nd.foreign_browser)+'(연타 '+n(nd.foreign_burst)+') · 국내 반복 크롤 '+n(nd.repeat_browser)+' · 시스템 파일 '+n(nd.system_browser)+' · 위장 봇 '+n(nd.fake_bot)+'. 유효 접속 합계에서 빼고 셉니다.</span>';
 
     renderMatrix(d);
 
@@ -740,7 +740,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap foot-bottom">
     <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-06</span> 10:10</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-06</span> 10:16</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -754,6 +754,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612061010" defer></script>
+<script src="/assets/app.js?v=202612061016" defer></script>
 </body>
 </html>
