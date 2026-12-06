@@ -350,8 +350,12 @@
       }
       renderMemberPanel(panel, m, x.token, s);
     }).catch(function (err) {
-      if (String(err.message).indexOf("login_required") >= 0) { writeSession(null); paintMember(); return; }
-      panel.innerHTML = '<p class="bp-msg">회원 정보를 불러오지 못했습니다 · ' + esc(err.message) + "</p>";
+      var msg = String(err && err.message || "");
+      // 만료·손상된 토큰이면 세션을 버리고 다시 로그인하게 한다.
+      if (msg.indexOf("login_required") >= 0 || /key|jwt|token|expired|invalid/i.test(msg)) {
+        writeSession(null); paintMember(); return;
+      }
+      panel.innerHTML = '<p class="bp-msg">회원 정보를 불러오지 못했습니다 · ' + esc(msg) + "</p>";
     });
   }
 
