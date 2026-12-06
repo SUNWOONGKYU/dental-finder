@@ -18,6 +18,11 @@
  *   Chrome UA 로 들어와도 사람(human)으로 세지 않는다. 경로를 먼저 보고
  *   bot_class='scanner' · bot_name='scanner' 로 따로 모은다.
  *
+ * 자동화 브라우저 분리 (2026-12-06)
+ *   HeadlessChrome·Puppeteer·Playwright·Selenium 로 들어온 요청은 일반 Chrome 처럼
+ *   보여도 사람이 아니다. bot_name='headless' · bot_class='other' 로 남긴다.
+ *   (화면에서는 '의미 없음'으로 묶인다. 국가가 KR 이어도 마찬가지다.)
+ *
  * 환경변수(Cloudflare Pages → Settings → Environment variables)
  *   SUPABASE_URL       (없으면 아래 기본값)
  *   SUPABASE_ANON_KEY  (없으면 아래 기본값 — 공개 전제 키, RLS 로 INSERT 만 허용)
@@ -125,6 +130,10 @@ function classifyBot(ua) {
   if (!ua) return { bot_name: "unknown", bot_class: "other" };
   for (const [name, re] of AI_BOTS) if (re.test(ua)) return { bot_name: name, bot_class: "ai_bot" };
   for (const [name, re] of SEARCH_BOTS) if (re.test(ua)) return { bot_name: name, bot_class: "search_engine" };
+  // 자동화 브라우저(헤드리스) — 일반 Chrome UA 로 위장해도 사람으로 세지 않는다 (2026-12-06)
+  if (/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Lighthouse/i.test(ua)) {
+    return { bot_name: "headless", bot_class: "other" };
+  }
   // 일반 브라우저
   if (/Mozilla\/5\.0/i.test(ua) && /(Chrome|Safari|Firefox|Edg|Whale|SamsungBrowser|OPR)\//i.test(ua)) {
     return { bot_name: "browser", bot_class: "human" };

@@ -1,7 +1,7 @@
 /**
  * GET /api/bot-stats
  *   ?days=1|7|30|400
- *   &class=all|search_engine|ai_bot|human|scanner|other
+ *   &class=all|web|ai|human|noise   (예전 값 search_engine·ai_bot·scanner·other 도 받는다)
  *   &bot=Googlebot           (특정 봇)
  *   &types=clinic,condition  (콘텐츠 유형, 쉼표)
  *   &district=gangnam        (강남/서초/송파)
