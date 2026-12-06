@@ -392,11 +392,12 @@
   }
 
   function renderMemberPanel(panel, m, token, s) {
+    var canSeeIndex = (m.role === "admin" || m.verified_status === "verified");
     var pendingNote = (m.role !== "admin" && m.verified_status !== "verified")
       ? '<div class="bp-note" style="border-left:4px solid #d9a441"><b>운영자 승인 대기 중입니다.</b> ' +
         (m.verified_status === "rejected"
           ? "이 계정은 반려되었습니다. 치과 정보가 다르면 정보 정정으로 알려 주세요."
-          : "등록한 치과를 운영자가 확인한 뒤 승인합니다. 승인되면 「AI 검색 관측」을 볼 수 있습니다.") +
+          : "등록한 치과를 운영자가 확인한 뒤 승인합니다. 승인되면 「검색 최적화 지수」를 볼 수 있습니다.") +
         "</div>"
       : "";
     panel.innerHTML =
@@ -407,6 +408,17 @@
       '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button>' +
       (m.role === "admin" ? ' <a class="btn btn-line btn-sm" href="/briefings/admin/">승인 화면</a>' : "") +
       (m.role === "admin" ? ' <a class="btn btn-line btn-sm" href="/bot-stats/">접속 현황</a>' : "") +
+      "</div>" +
+      /* 검색 최적화 지수 — 공식 브리핑을 관리하는 치과 회원 영역에 둔다 (2026-12-06).
+         승인된 회원·운영자만 열린다. 링크는 누구에게나 보이지만, 승인 전에는 열람이 막힌다. */
+      '<div class="bp-index">' +
+      '<div><h3>검색 최적화 지수 <span class="bp-index-tag">SEO · AEO · GEO</span></h3>' +
+      '<p>' + (canSeeIndex
+        ? "우리 치과가 검색엔진과 AI 답변에 어떻게 잡히는지 확인하고, 부족한 부분을 공식 브리핑으로 보강하세요."
+        : "운영자 승인을 받으면 열립니다. 승인 전에는 어떤 측정값도 전송되지 않습니다.") + "</p></div>" +
+      (canSeeIndex
+        ? '<a class="btn btn-primary btn-sm" href="/search-index/">검색 최적화 지수 열기</a>'
+        : '<span class="bp-index-lock">승인 후 열람</span>') +
       "</div>" +
       '<form class="bp-form bp-submit" data-bp-submit>' +
       "<h3>브리핑 올리기</h3>" +
@@ -526,7 +538,7 @@
       '<button data-adm="">전체</button></div>' +
       '<div data-bp-admin-list><p class="muted">불러오는 중…</p></div>' +
       '<h2 style="margin:30px 0 6px;font-size:17px">회원 승인 <span class="muted" style="font-weight:400;font-size:13px">치과 회원 자격을 운영자가 확인해 승인합니다</span></h2>' +
-      '<p class="srcline">가입만으로는 「AI 검색 관측」을 볼 수 없습니다. 아래에서 <b>승인</b>한 회원만 열람할 수 있습니다. ' +
+      '<p class="srcline">가입만으로는 「검색 최적화 지수」를 볼 수 없습니다. 아래에서 <b>승인</b>한 회원만 열람할 수 있습니다. ' +
       '치과 이름은 회원이 고른 번호를 서버가 정본(공개 치과 목록)에서 채우므로, 신청한 치과와 담당자 정보를 확인해 주세요.</p>' +
       '<div class="bp-filter" data-adm-mstatus><button class="on" data-ms="pending">승인 대기</button>' +
       '<button data-ms="verified">승인됨</button><button data-ms="rejected">반려</button><button data-ms="">전체</button></div>' +
@@ -616,7 +628,7 @@
       var noteEl = $('[data-mnote="' + id + '"]', mBox);
       var note = noteEl ? noteEl.value.trim() : "";
       var status = ap ? "verified" : "rejected";
-      if (status === "rejected" && !confirm("이 회원을 반려할까요? 반려된 계정은 「AI 검색 관측」을 볼 수 없습니다.")) return;
+      if (status === "rejected" && !confirm("이 회원을 반려할까요? 반려된 계정은 「검색 최적화 지수」를 볼 수 없습니다.")) return;
       (ap || rj).disabled = true;
       withAuth(function (tk) {
         return rpc("portal_member_decide", { p_member_id: id, p_status: status, p_note: note || null }, tk);

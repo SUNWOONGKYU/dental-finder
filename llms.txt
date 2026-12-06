@@ -29,7 +29,7 @@
 ### 시작
 - 홈: https://dentalfinder.onemacs.com/
 - 전체 치과 1,202곳: https://dentalfinder.onemacs.com/clinics/
-- 수록 기준·출처·자료 명세: https://dentalfinder.onemacs.com/method/
+- 수록 자료 출처·자료 명세: https://dentalfinder.onemacs.com/method/
 - 역별 토요일 마감 분포: https://dentalfinder.onemacs.com/time/
 - 정보 정정: https://dentalfinder.onemacs.com/correct/
 

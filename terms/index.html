@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이용약관 — 덴탈 파인더</title>
+<meta name="description" content="덴탈 파인더 이용약관. 공개자료 기반 치과 정보의 성격과 한계, 공식 브리핑 회원 게시 원칙, 검색 최적화 지수, 책임의 범위.">
+<meta name="theme-color" content="#0E6B5F">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="750b2a41af0f623bef474b6cbd80ee212fde97ef">
+<link rel="canonical" href="https://dentalfinder.onemacs.com/terms/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="덴탈 파인더">
+<meta property="og:title" content="이용약관 — 덴탈 파인더">
+<meta property="og:description" content="덴탈 파인더 이용약관. 공개자료 기반 치과 정보의 성격과 한계, 공식 브리핑 회원 게시 원칙, 검색 최적화 지수, 책임의 범위.">
+<meta property="og:url" content="https://dentalfinder.onemacs.com/terms/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<style>
+/* 홈 통계·Q&A·교통 줄 — 이 사이트 CSS에 없는 클래스 보충 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+/* 데스크톱 히어로 오른쪽 통계는 2열로 (2026-12-04) */
+.hero-side .stats{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+@media(max-width:1020px){.hero-side .stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.hero-side .stats{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.treat-grid{grid-template-columns:1fr 1fr}.treat-card{padding:11px 12px 12px}}
+.stat{background:#fff;border:1px solid #d9e5e0;border-radius:12px;padding:8px 11px;min-width:0}
+.stat b{display:block;font-size:23px;color:var(--brand-2);letter-spacing:-.04em;line-height:1.15;white-space:nowrap}
+.stat span{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat small{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.hero-facts{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:11.5px;color:var(--ink-2);margin-top:8px}
+.hero-facts .badge-src{flex:0 0 auto}
+/* 밴드 안의 .sec는 밴드 여백만 쓴다(위아래 40px 중복 방지) (2026-12-04) */
+.band .sec{padding-top:0;padding-bottom:0}
+/* 날짜·짧은 값은 중간에서 줄바꿈하지 않는다 (2026-12-04) */
+.nb{white-space:nowrap}
+.chips + .clinic-grid{margin-top:12px}
+/* 자료원 설명처럼 라벨이 긴 줄은 좁은 화면에서 위아래로 (2026-12-04) */
+@media(max-width:520px){.src-row{grid-template-columns:1fr;gap:2px}.src-row dt{font-size:12.5px}.src-row dd{font-size:13.5px}}
+.qna-row{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;background:#fff;
+border:1px solid var(--line);border-radius:10px;margin-bottom:4px;color:var(--ink);font-size:13px}
+.qna-row .q-cat{flex:0 0 auto}
+.tline{margin:0 0 6px;font-size:13px;color:var(--ink-2);line-height:1.5}
+.detail{padding-top:4px}
+.page-head{background:none;border:0;padding:0 0 10px;font-size:clamp(26px,3.4vw,34px)}
+@media(max-width:700px){.data-table{min-width:0;font-size:12.5px}.data-table th,.data-table td{padding:9px 8px}
+.method-table td:last-child{font-size:11.5px;line-height:1.45}}
+
+/* 값마다 붙는 출처 표기 · 지도 링크 · 요일 시간 격자 (2026-12-04) */
+.src{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px;letter-spacing:0}
+.srcline{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
+.hourgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+@media(min-width:700px){.hourgrid{grid-template-columns:repeat(6,1fr)}}
+.hourcell{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:10px;padding:8px 9px}
+.hourcell b{display:block;font-size:12.5px;letter-spacing:-.02em}
+.hourcell span{font-size:10.5px;color:var(--muted)}
+.hourcell.off{background:#fdf7ea;border-color:#efe3c8}
+.hourcell.off b{color:#8a5a12}
+.maplinks{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
+.maplinks a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+padding:5px 11px;background:#fff;color:var(--brand-2)}
+.coverage-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+@media(min-width:700px){.coverage-grid{grid-template-columns:repeat(4,1fr)}}
+.coverage-grid div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.coverage-grid b{display:block;font-size:19px;color:var(--brand-2);letter-spacing:-.03em}
+.coverage-grid span{font-size:11.5px;color:var(--muted)}
+.tag-src{display:inline-block;font-size:10.5px;font-weight:700;color:var(--brand-2);background:var(--brand-soft);
+border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+.badge-src{font-size:10.5px;font-weight:700;color:#7a5a18;background:#fbf1d8;border:1px solid #eddfb8;
+border-radius:5px;padding:2px 7px}
+.listmore{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
+.pick-bar{position:fixed;left:0;right:0;bottom:0;background:#1d2b28;color:#eaf0ed;z-index:40;
+padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
+.pick-bar[hidden]{display:none}
+.h1-loc{display:inline-block;font-size:.52em;font-weight:700;color:var(--brand-2);vertical-align:middle;margin-left:.35em;letter-spacing:0}
+/* 모바일에서는 관심 바를 하단 탭바 위로 올린다 (2026-12-05: 탭바를 가리던 문제) */
+@media(max-width:1020px){
+  .pick-bar{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:9px}
+  body.has-compare .site-foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1021px){body.has-compare{padding-bottom:52px}}
+.pick-bar b{color:#f0c36b}
+.stat b{white-space:nowrap}
+.pick-bar a{background:#c86228;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:13px}
+
+/* AEO 한 문장 답 · 조건별·역세권 페이지 (2026-12-05) */
+.answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);border-radius:12px;
+  padding:14px 16px;margin:10px 0 14px}
+.answer p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.answer b{color:var(--brand-2)}
+.answer small{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.fact-summary{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;
+  padding:13px 15px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.fact-summary b{color:var(--brand-2)}
+.fact-summary .src{font-size:11.5px;margin-top:6px}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media(min-width:760px){.cond-grid{grid-template-columns:repeat(3,1fr)}}
+.cond-card{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;color:var(--ink)}
+.cond-card:hover{border-color:var(--brand);background:var(--paper);text-decoration:none}
+.cond-card b{font-size:14px;letter-spacing:-.02em}
+.cond-card span{font-size:12px;color:var(--muted)}
+.cond-card em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand-2)}
+.cond-sum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.cond-sum a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;background:#fff;color:var(--brand-2)}
+.cond-sum a[aria-current]{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+.cond-note{display:block;font-size:11.5px;color:var(--brand-2);font-weight:700;margin-top:4px}
+.station-table td b{color:var(--brand-2)}
+.tr-answer{font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 8px}
+.tag-station{display:inline-block;font-size:10.5px;font-weight:700;color:#1f5a52;background:#e6f2ef;
+  border-radius:5px;padding:1px 6px;margin-right:4px}
+
+/* 「공식 브리핑」 회원·승인 (2026-12-05) */
+.bp-lead{max-width:74ch;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.bp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 4px}
+.bp-count{font-size:13px;color:var(--muted)}
+.bp-count b{color:var(--brand-2)}
+.bp-list{display:grid;gap:12px}
+.bp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.bp-card h3{margin:6px 0 8px;font-size:17px;letter-spacing:-.02em}
+.bp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--muted)}
+.bp-entity{font-size:14px;font-weight:800;color:var(--ink)}
+.bp-dist{color:var(--brand-2);font-weight:700}
+.bp-body{font-size:14px;line-height:1.75;color:var(--ink-2);white-space:normal;word-break:break-word}
+.bp-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted)}
+.bp-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.bp-clinic{margin-left:auto;font-weight:700;color:var(--brand-2)}
+.bp-in-clinic{box-shadow:none;background:var(--brand-softer);margin-top:10px}
+.bst{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;letter-spacing:-.01em}
+.st-approved{background:#e3f2ec;color:#0e6b5f}
+.st-pending{background:#fbf1d8;color:#8a5a12}
+.st-rejected{background:#f6e6e4;color:#9b3a2e}
+.bp-empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:22px 16px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.7}
+.bp-app{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;margin-bottom:12px}
+.bp-tabs{display:flex;gap:6px;margin-bottom:12px}
+.bp-tabs[hidden],[data-bp-intro][hidden]{display:none}
+.bp-google{background:#fff;border:1px solid #dadce0;color:#3c4043;font-weight:700;margin-bottom:2px}
+.bp-google:hover{background:#f8f9fa;border-color:#c6c9cd}
+.bp-srcline{font-size:12px;color:var(--muted);margin:2px 0 13px}.bp-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font:inherit;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.bp-tab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.bp-form{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.bp-form h3{margin:2px 0 4px;font-size:15px}
+.bp-form textarea{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.65;background:#fff;color:var(--ink);resize:vertical}
+.bp-form .btn{align-self:flex-start}
+.bp-msg{font-size:13px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.bp-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.bp-who .btn{margin-left:auto}
+.bp-note{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.bp-check:empty{display:none}
+.bp-scan{font-size:13px;line-height:1.6;border-radius:9px;padding:9px 12px;margin:0}
+.bp-scan.bad{background:#fbeeec;border:1px solid #edd6d2;color:#8f2f23}
+.bp-scan.warn{background:#fdf7e8;border:1px solid #eddfb8;color:#7a5a18}
+.bp-scan.ok{background:#e9f5f0;border:1px solid #cfe8df;color:#0e6b5f}
+.bp-mine{margin-top:18px;border-top:1px solid var(--line-soft);padding-top:14px}
+.bp-mine h3{font-size:15px;margin:0 0 8px}
+.bp-mine-row{padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.bp-date{font-size:11.5px;color:var(--muted);margin-left:6px}
+.bp-rules{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.bp-rules h3{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.bp-rules ol{margin:0 0 8px;padding-left:20px}
+.bp-filter{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.bp-filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}
+.bp-filter button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.bp-card.adm{margin-bottom:12px}
+.bp-actions{display:flex;gap:8px;margin-top:10px}
+.bp-note-field{margin-top:10px;max-width:560px}
+/* 검색 최적화 지수 — 공식 브리핑 회원 영역 (2026-12-06) */
+.bp-index{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between;
+  background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.bp-index h3{margin:0 0 3px;font-size:15px;letter-spacing:-.01em}
+.bp-index-tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--brand-2);
+  background:#fff;border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px;vertical-align:2px}
+.bp-index p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-2);max-width:60ch}
+.bp-index .btn{flex:0 0 auto}
+.bp-index-lock{font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:999px;padding:5px 12px}
+/* 고객 문의 폼 (2026-12-06) */
+.ct-form{display:flex;flex-direction:column;gap:12px;max-width:680px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:18px 18px 20px;box-shadow:var(--shadow)}
+.ct-row{display:flex;gap:12px;flex-wrap:wrap}
+.ct-row .field{flex:1 1 210px}
+.ct-form textarea{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;
+  line-height:1.65;background:#fff;color:var(--ink);resize:vertical;min-height:150px}
+.ct-consent{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.ct-consent input{margin-top:3px;flex:0 0 auto}
+.ct-form .btn{align-self:flex-start}
+.ct-msg{font-size:13px;line-height:1.6;margin:0}
+.ct-msg.ok{color:#0e6b5f;font-weight:700}
+.ct-msg.bad{color:#8f2f23;font-weight:700}
+.ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct-alt{display:grid;gap:8px;margin-top:8px}
+.ct-alt a{color:var(--brand-2)}
+@media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}.ct-form .btn{width:100%}}
+
+/* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auth-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+  font-size:14px;line-height:1.65;color:var(--ink-2)}
+.auth-src{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:400}
+.auth-src a{color:var(--brand-2);text-decoration:underline;text-underline-offset:2px}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5a52;background:#e6f2ef;
+  border:1px solid #cfe8df;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.num-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+@media(min-width:760px){.num-grid{grid-template-columns:1fr 1fr}}
+.num-card{background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px}
+.num-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num-card b{display:block;font-size:17px;color:var(--brand-2);letter-spacing:-.02em;margin:2px 0 4px;line-height:1.35}
+.num-context{display:block;font-size:12px;color:var(--ink-2);line-height:1.55}
+.myth-list{display:grid;gap:8px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:4px solid #d9b06a;border-radius:10px;padding:10px 13px}
+.myth-card p{margin:0 0 4px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.myth-card .myth b{color:#8a5a12;margin-right:6px}
+.myth-card .truth b{color:var(--brand-2);margin-right:6px}
+.auth-foot{margin-top:8px}
+.auth-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.conflict-card{background:#fdf9f0;border:1px solid #ecdfc4;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.conflict-card h3{margin:0 0 6px;font-size:15px}
+.conflict-pos{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.conflict-pos b{color:#8a5a12;margin-right:6px}
+.conflict-policy{margin:6px 0 0;padding-top:7px;border-top:1px dashed #e3d3ae;font-size:13px;line-height:1.6;color:#6b5220}
+.conflict-policy b{margin-right:6px;color:#8a5a12}
+.q-src{margin-top:10px}
+/* 시간·조건 검색 (2026-12-05 P1+P2) */
+.clinic-card{content-visibility:auto;contain-intrinsic-size:0 260px}
+.time-row .field{flex:1 1 150px}
+.result-summary{margin:4px 0 10px;font-size:13px;font-weight:700;color:var(--brand-2);background:var(--brand-softer);
+  border:1px solid var(--line-soft);border-radius:9px;padding:8px 12px;line-height:1.55}
+.result-summary:empty{display:none}
+.query-chips[hidden]{display:none}
+.query-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1f5a52;
+  background:#e6f2ef;border:1px solid #cfe8df;border-radius:999px;padding:4px 10px}
+.query-chip button{border:0;background:#fff;color:#1f5a52;font:inherit;font-size:11.5px;
+  border-radius:999px;padding:2px 7px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fact-block .fact-table caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 6px}
+.fact-names{font-size:13px;line-height:1.75;margin:0 0 6px;color:var(--ink-2)}
+.fact-names b{color:var(--brand-2)}
+.faq-block{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.faq-block h3{margin:0 0 6px;font-size:15px;line-height:1.5}
+.faq-block p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.clinic-card[data-now]::after{content:attr(data-now);display:inline-block;margin:6px 0 0;font-size:11.5px;font-weight:800;
+  color:#8a5a12;background:#fbf1d8;border:1px solid #eddfb8;border-radius:6px;padding:2px 7px}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="덴탈 파인더 홈"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span class="brand-txt"><strong>덴탈 파인더</strong><em>Dental Finder</em></span></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과<span class="js-compare-count">0</span></a><a href="/briefings/">공식 브리핑</a></nav>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu>☰</button>
+  </div>
+  <div class="mobile-menu" data-menu-panel hidden>
+    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/briefings/">공식 브리핑</a>
+  </div>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="현재 위치"><div class="wrap"><ol><li><a href="/">홈</a></li><li aria-current="page">이용약관</li></ol></div></nav>
+<div class="wrap sec prose">
+  <p class="eyebrow">이용약관</p>
+  <h1 class="page-head">덴탈 파인더 이용약관</h1>
+  <p class="srcline">시행일 <span class="nb">2026-12-06</span></p>
+
+  <h2>1. 서비스</h2>
+  <p>덴탈 파인더(이하 “사이트”, https://dentalfinder.onemacs.com)는 서울 강남구·서초구·송파구의 치과의원·치과병원 1,202곳에 대해
+  공개된 자료로 확인한 정보를 값마다 출처·확인일과 함께 보여주는 <b>치과 정보 포털</b>입니다.
+  운영은 파인더월드(개인사업자) · 대표 선웅규 · 사업자등록번호 354-33-01641가 맡습니다.</p>
+  <p>사이트는 치과의 진료를 예약·중개하거나 진료비를 받지 않습니다. 정보를 모아 보여주고,
+  치과 회원이 올린 공식 브리핑을 운영자가 확인해 게시하는 것이 서비스의 전부입니다.</p>
+
+  <h2>2. 자료의 성격과 한계</h2>
+  <p>값은 건강보험심사평가원 공개자료를 기준으로 하고, 없는 항목만 병원 공식 홈페이지·네이버 플레이스·카카오맵에서
+  확인해 채웁니다. 채운 값에는 그 출처와 확인일을 붙이고, 어느 자료에도 없으면 추정하지 않고 ‘미제공’으로 둡니다.</p>
+  <p>공개자료는 병원이 신고한 값이거나 각 서비스에 등록된 값이며, <b>사이트가 직접 확인한 진료 사실이 아닙니다.</b>
+  진료시간·주차·전문의 같은 값은 병원 사정으로 먼저 바뀔 수 있습니다. 실제 방문 전에는 병원에 한 번 더 확인해 주세요.</p>
+  <p>사이트는 진료 품질을 평가·추천하지 않습니다. 등급·순위를 만들지 않고, ‘확인 정보 N/8’처럼
+  <b>공개자료가 얼마나 채워져 있는지</b>만 보여 줍니다. 이는 진료의 질과 무관합니다.</p>
+
+  <h2>3. 공식 브리핑과 치과 회원</h2>
+  <p>치과 회원은 이메일 인증과 운영자 승인을 거쳐 가입하며, <b>자기 치과에 대해서만</b> 브리핑을 올릴 수 있습니다.
+  제출한 글은 <b>무조건 승인 대기</b>로 저장되고, 근거 출처·확인일과 광고·과장·의료법 위험 표현을 운영자가 확인해
+  승인한 글만 게시됩니다. 승인 뒤에도 사실과 다르거나 권리 침해가 확인되면 게시를 내릴 수 있습니다.</p>
+  <p>브리핑의 내용과 그 정확성에 대한 책임은 작성한 치과 회원에게 있습니다. 사이트는 작성자가 밝힌 근거를 확인해
+  <b>확인 기록</b>을 남기는 것이며, 내용을 보증하지 않습니다. 회원은 타인의 정보를 도용하거나 허위 사실을 올릴 수 없고,
+  의료법·표시광고법 등 관계 법령을 지켜야 합니다.</p>
+
+  <h2>4. 검색 최적화 지수</h2>
+  <p>검색 최적화 지수(SEO·AEO·GEO)는 공식 브리핑에 승인된 치과 회원과 운영자만 보는 화면입니다.
+  같은 공개 질문을 AI 모델에 같은 조건으로 물어, 답변에 치과 이름이 나온 <b>건수</b>를 보여 줍니다.
+  이는 진료 품질의 순위가 아니며, 모델·검색 환경이 바뀌면 값도 바뀝니다. 측정값은 참고 자료로만 씁니다.</p>
+
+  <h2>5. 이용자가 하면 안 되는 일</h2>
+  <ul class="plain-list tight">
+    <li>자동화된 방법으로 사이트 전체를 반복·대량 수집해 운영을 방해하는 행위</li>
+    <li>다른 사람·다른 치과의 정보를 도용하거나 허위로 제보·게시하는 행위</li>
+    <li>사이트의 화면·자료를 마치 자기 것이나 공식 인증인 것처럼 표시하는 행위</li>
+    <li>관계 법령을 어기거나 타인의 권리를 침해하는 행위</li>
+  </ul>
+
+  <h2>6. 자료의 이용</h2>
+  <p>사이트가 정리한 편집물은 <b>출처(덴탈 파인더)와 확인일을 밝히면</b> 인용·링크할 수 있습니다.
+  값 자체는 심평원·병원 홈페이지·네이버·카카오 등 각 원자료 제공자의 이용 조건을 따릅니다.
+  병원이 제공한 로고·사진 등 제3자의 저작물은 그 권리자에게 있습니다.</p>
+
+  <h2>7. 서비스의 변경·중단</h2>
+  <p>자료 갱신, 점검, 시스템 장애, 천재지변 등으로 서비스의 전부나 일부가 잠시 멈추거나 바뀔 수 있습니다.
+  중요한 변경은 사이트에 미리 알리도록 노력합니다. 사이트는 비영리로 운영되며 유료 상품을 팔지 않습니다.</p>
+
+  <h2>8. 책임의 범위</h2>
+  <p>사이트는 공개자료를 성실히 확인해 싣지만, 그 값이 항상 최신·완전함을 보증하지 않습니다.
+  사이트의 정보를 믿고 내린 진료 선택의 결과는 이용자에게 있습니다. 응급 상황이라면 사이트가 아니라
+  <b>119 또는 가까운 응급실</b>에 연락하세요. 운영자의 고의 또는 중대한 과실이 없는 한,
+  사이트 이용으로 생긴 손해에 대해 책임을 지지 않습니다.</p>
+
+  <h2>9. 약관의 변경</h2>
+  <p>약관이 바뀌면 시행일과 바뀐 내용을 이 페이지에 올립니다. 바뀐 뒤에도 사이트를 쓰시면 변경된 약관에 동의한 것으로 봅니다.</p>
+
+  <h2>10. 준거법과 문의</h2>
+  <p>이 약관은 대한민국 법에 따릅니다. 사이트 이용에 관한 문의는
+  <a href="/contact/">고객 문의</a> 또는 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a>으로 주세요.</p>
+  <div class="note-card">운영: 파인더월드(개인사업자) · 대표 선웅규 · 사업자등록번호 354-33-01641<br>서울특별시 강남구 테헤란로63길 9, 916호</div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-ver"><div class="preview-bar" data-preview><b>공개</b> 심평원·병원 홈페이지·네이버 플레이스·카카오맵 공개자료를 <span class="nb">2026-12-03~05</span>에 확인해 정리했습니다</div></div>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>덴탈 파인더</span></div>
+      <p class="foot-note">값마다 출처·확인일을 붙였습니다. 심평원에 없는 항목은 병원 홈페이지·네이버 플레이스·카카오맵에서 확인했습니다.</p>
+    </div>
+    <div><h3>찾기</h3>
+      <a href="/clinics/">치과 찾기</a><a href="/area/gangnam/">강남구</a>
+      <a href="/area/seocho/">서초구</a><a href="/area/songpa/">송파구</a>
+      <a href="/station/">역세권</a><a href="/time/">시간으로 찾기</a><a href="/area/gangnam/saturday/">토요일 진료</a>
+    </div>
+    <div><h3>안내</h3>
+      <a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a>
+      <a href="/correct/">정보 정정</a><a href="/about/">운영 주체</a>
+    </div>
+    <div><h3>고객 지원</h3>
+      <a href="/method/">수록 자료 출처</a><a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보처리방침</a><a href="/contact/">고객 문의</a>
+    </div>
+    <div><h3>원칙</h3>
+      <p class="foot-small">병원에게서 돈을 받지 않습니다.<br>진료 품질 순위를 매기지 않습니다.<br>
+      검색 최적화 지수는 승인된 치과 회원만 봅니다.</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p><b>운영: 파인더월드</b> · 대표: 선웅규 · 사업자등록번호 354-33-01641</p>
+    <p>서울특별시 강남구 테헤란로63길 9, 916호 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
+    <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-06</span> 10:48</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/" data-tab="home">홈</a>
+  <a href="/clinics/" data-tab="clinics">치과 찾기</a>
+  <a href="/treatments/" data-tab="treatments">치과의료 지식</a>
+  <a href="/qna/" data-tab="qna">Q&amp;A</a>
+  <a href="/compare/" data-tab="compare">관심 치과</a>
+</nav>
+<div class="pick-bar" data-compare-bar hidden>
+  <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
+  <a href="/compare/">관심 치과 보기</a>
+</div>
+<script src="/assets/app.js?v=202612061048" defer></script>
+</body>
+</html>

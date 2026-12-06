@@ -146,7 +146,7 @@ function classifyBot(ua) {
 /* ── 경로 → 페이지 유형 ──────────────────────────────────────────────────
    page_type: home | clinics | clinic | area | condition | station |
               treatment | qna | method | about | correct | guide |
-              briefing | system | other
+              briefing | legal | contact | system | other
    clinic_id: /clinic/{id}/ 에서 추출 (치과별 집계용) */
 function classifyPage(path) {
   if (path === "/" || path === "/index.html") return ["home", null];
@@ -165,6 +165,8 @@ function classifyPage(path) {
   if (seg[0] === "qna") return ["qna", null];
   if (seg[0] === "clinics") return ["clinics", null];
   if (seg[0] === "method") return ["method", null];
+  if (seg[0] === "terms" || seg[0] === "privacy") return ["legal", null];
+  if (seg[0] === "contact") return ["contact", null];
   if (seg[0] === "about") return ["about", null];
   if (seg[0] === "correct") return ["correct", null];
   if (seg[0] === "briefings") return ["briefing", null];

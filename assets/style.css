@@ -529,7 +529,7 @@ a.comm-card:hover { text-decoration: none; border-color: var(--brand); box-shado
 .site-foot .preview-bar b {
   background: rgba(240, 195, 107, .14); color: #f0c36b; border: 1px solid rgba(240, 195, 107, .28);
 }
-.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 32px; }
+.foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.1fr; gap: 28px; }
 .foot-brand { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; font-size: 16px; margin-bottom: 10px; }
 .foot-brand .logo-mark { color: #7fc4b4; width: 24px; height: 24px; }
 .site-foot h3 { color: #fff; font-size: 13px; letter-spacing: .06em; margin-bottom: 10px; }

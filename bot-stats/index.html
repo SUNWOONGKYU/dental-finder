@@ -169,7 +169,32 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .bp-card.adm{margin-bottom:12px}
 .bp-actions{display:flex;gap:8px;margin-top:10px}
 .bp-note-field{margin-top:10px;max-width:560px}
-@media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}}
+/* 검색 최적화 지수 — 공식 브리핑 회원 영역 (2026-12-06) */
+.bp-index{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between;
+  background:var(--brand-softer);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.bp-index h3{margin:0 0 3px;font-size:15px;letter-spacing:-.01em}
+.bp-index-tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--brand-2);
+  background:#fff;border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px;vertical-align:2px}
+.bp-index p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-2);max-width:60ch}
+.bp-index .btn{flex:0 0 auto}
+.bp-index-lock{font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:999px;padding:5px 12px}
+/* 고객 문의 폼 (2026-12-06) */
+.ct-form{display:flex;flex-direction:column;gap:12px;max-width:680px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:18px 18px 20px;box-shadow:var(--shadow)}
+.ct-row{display:flex;gap:12px;flex-wrap:wrap}
+.ct-row .field{flex:1 1 210px}
+.ct-form textarea{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;
+  line-height:1.65;background:#fff;color:var(--ink);resize:vertical;min-height:150px}
+.ct-consent{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.ct-consent input{margin-top:3px;flex:0 0 auto}
+.ct-form .btn{align-self:flex-start}
+.ct-msg{font-size:13px;line-height:1.6;margin:0}
+.ct-msg.ok{color:#0e6b5f;font-weight:700}
+.ct-msg.bad{color:#8f2f23;font-weight:700}
+.ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct-alt{display:grid;gap:8px;margin-top:8px}
+.ct-alt a{color:var(--brand-2)}
+@media(max-width:560px){.bp-clinic{margin-left:0}.bp-form .btn{width:100%}.ct-form .btn{width:100%}}
 
 /* 공신력 자료·근거 등급·출처 충돌 (2026-12-05) */
 .auth-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -227,11 +252,11 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <div class="wrap head-in">
     <a class="brand" href="/" aria-label="덴탈 파인더 홈"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6c-3.1 0-4.2 1.4-6.4 1.4-2.6 0-4.6 2.4-4.6 6.1 0 5.6 2.3 9.1 3.7 12.4.7 1.7 1.3 2.9 2.6 2.9 1.6 0 1.8-1.9 2.2-4.2.4-2.1.8-3.4 2.5-3.4s2.1 1.3 2.5 3.4c.4 2.3.6 4.2 2.2 4.2 1.3 0 1.9-1.2 2.6-2.9 1.4-3.3 3.7-6.8 3.7-12.4 0-3.7-2-6.1-4.6-6.1-2.2 0-3.3-1.4-6.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
       <span class="brand-txt"><strong>덴탈 파인더</strong><em>Dental Finder</em></span></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과<span class="js-compare-count">0</span></a><a href="/briefings/">공식 브리핑</a><a href="/search-index/">AI 검색 관측</a><a href="/method/">수록 기준</a></nav>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과<span class="js-compare-count">0</span></a><a href="/briefings/">공식 브리핑</a></nav>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu>☰</button>
   </div>
   <div class="mobile-menu" data-menu-panel hidden>
-    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/briefings/">공식 브리핑</a><a href="/search-index/">AI 검색 관측</a><a href="/method/">수록 기준</a>
+    <a href="/">홈</a><a href="/clinics/">치과 찾기</a><a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a><a href="/compare/">관심 치과</a><a href="/briefings/">공식 브리핑</a>
   </div>
 </header>
 <main id="main">
@@ -276,6 +301,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
         <button type="button" data-type="treatment">치과의료 지식</button>
         <button type="button" data-type="qna">질문과 답</button>
         <button type="button" data-type="briefing">공식 브리핑</button>
+        <button type="button" data-type="contact">고객 문의</button>
         <button type="button" data-type="system">robots·llms·sitemap</button>
       </div>
     </div>
@@ -329,6 +355,20 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <h3 class="bs-h3">최근 검색 50건</h3>
   <div class="bs-scroll"><table class="bs-t" id="bs-searches"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
 
+  <h2 class="bs-h2">고객 문의 <span class="bs-mini">/contact/ 로 접수된 문의 · 여기서 처리 상태를 바꿉니다</span></h2>
+  <p class="bs-sub">이름·소속 치과·회신 연락처·유형·제목·내용·접수 시각·처리 상태를 봅니다. 보낸 문의는 답변 목적에만 쓰고,
+  광고·다른 곳에 넘기지 않습니다. 제목을 누르면 문의 내용이 펼쳐집니다.</p>
+  <div class="bs-inq-head">
+    <div class="bs-seg" data-group="inq">
+      <button type="button" data-inq="" class="on">전체 <b data-inq-n="total">0</b></button>
+      <button type="button" data-inq="new">접수 <b data-inq-n="new">0</b></button>
+      <button type="button" data-inq="answered">답변완료 <b data-inq-n="answered">0</b></button>
+    </div>
+    <button type="button" class="bs-reset" id="bs-inq-reload">새로고침</button>
+  </div>
+  <p class="bs-meta" id="bs-inq-meta">불러오는 중…</p>
+  <div class="bs-scroll"><table class="bs-t bs-inq" id="bs-inq"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
+
   <section class="si-adm-wrap" aria-labelledby="si-adm-h">
   <h2 class="bs-h2" id="si-adm-h">검색 최적화 지수 측정 모델 <span class="bs-mini">운영자만 바꿀 수 있습니다</span></h2>
   <p class="bs-sub">주간 측정에 쓸 모델을 켜고 끄거나 새 모델을 추가합니다.
@@ -362,7 +402,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 .si-adm .ok{color:#0E7A4F;font-weight:700}.si-adm .bad{color:#B42318;font-weight:700}
 .si-adm .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px}
 </style>
-<script src="/assets/search_index_admin.js?v=202612061021" defer></script>
+<script src="/assets/search_index_admin.js?v=202612061048" defer></script>
 <p class="bs-foot"><a class="btn btn-line btn-sm" href="/briefings/admin/">공식 브리핑 승인 화면 →</a></p>
   </div>
 </div>
@@ -430,6 +470,16 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
 @media(min-width:900px){.bs-search-grid{grid-template-columns:1fr 1fr;gap:20px}}
 .bs-err{background:var(--warn-bg);border:1px solid #edd9ae;color:var(--warn);padding:14px 16px;border-radius:var(--radius)}
 .bs-foot{margin:34px 0 10px}
+/* 고객 문의 (2026-12-06) */
+.bs-inq-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}
+.bs-inq-head .bs-seg button b{font-size:11px;font-weight:800;margin-left:2px;color:inherit;opacity:.75}
+.bs-inq td.nowrap,.bs-inq th.nowrap{white-space:nowrap}
+.bs-inq .inq-main{min-width:220px;max-width:420px}
+.bs-inq summary{cursor:pointer;font-weight:700;color:var(--ink);line-height:1.45}
+.bs-inq .inq-body{margin:8px 0 0;padding:10px 12px;background:var(--brand-softer);border:1px solid var(--line-soft);
+  border-radius:9px;font-size:13px;line-height:1.7;white-space:normal;word-break:break-word;color:var(--ink-2)}
+.bs-inq .inq-src{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.bs-inq .btn-sm{padding:5px 10px;font-size:12px}
 @media(max-width:560px){.bs-day{grid-template-columns:46px 1fr 150px}.bs-t{font-size:13px}.bs-t th,.bs-t td{padding:8px 9px}.bs-flabel{min-width:100%}}
 </style>
 <script>
@@ -439,9 +489,9 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   var SESSION_KEY='df_portal_session';
   var TOKEN=null;
   var CLS={web:['웹 검색봇','se'],ai:['AI 검색봇','ai'],human:['사람','hu'],noise:['의미 없음','sc'],search_engine:['웹 검색봇','se'],ai_bot:['AI 검색봇','ai'],scanner:['의미 없음','sc'],other:['의미 없음','sc']};
-  var TYPE={home:'홈',clinics:'치과 목록',clinic:'치과 상세',area:'지역',condition:'조건별',station:'역세권',treatment:'치과의료 지식',qna:'질문과 답',briefing:'공식 브리핑',method:'수록 기준',about:'소개',correct:'정정 창구',guide:'가이드',system:'robots·llms·sitemap',other:'기타'};
+  var TYPE={home:'홈',clinics:'치과 목록',clinic:'치과 상세',area:'지역',condition:'조건별',station:'역세권',treatment:'치과의료 지식',qna:'질문과 답',briefing:'공식 브리핑',method:'수록 자료 출처',about:'소개',correct:'정정 창구',guide:'가이드',legal:'약관·방침',contact:'고객 문의',system:'robots·llms·sitemap',other:'기타'};
   var DISTRICT={gangnam:'강남구',seocho:'서초구',songpa:'송파구'};
-  var COLS=['clinic','condition','station','treatment','qna','briefing','system','home','area','clinics','qna'];
+  var COLS=['clinic','condition','station','treatment','qna','briefing','legal','contact','system','home','area','clinics','qna'];
   var state={days:7,cls:'all',bot:'',types:[],district:'',q:''};
   var clinics=null, clinicIdx=null, botNames=[], reqSeq=0;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -639,6 +689,7 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
           var g=document.querySelector('[data-bs-gate]');
           if(g) g.hidden=true; if(app) app.hidden=false;
           load();
+          loadInquiries();
         });
     }).catch(function(){ gate('login'); });
   }
@@ -702,6 +753,86 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     var v=e.target.value.trim();
     tmr=setTimeout(function(){ state.q=v; load(); }, 400);
   });
+  /* ── 고객 문의 (2026-12-06) ────────────────────────────────────────
+     목록·상태는 Supabase RPC(portal_admin_inquiries)를 운영자 토큰으로 직접 부른다.
+     RPC 안에서도 portal_is_admin 을 다시 검사한다. */
+  var INQ_KIND={general:'일반 문의',clinic_info:'치과 정보 정정·보완',briefing:'공식 브리핑·치과 회원',index:'검색 최적화 지수',partnership:'제휴·협업',etc:'기타'};
+  var inqStatus='';
+  function inqBadge(s){
+    return s==='answered'?'<span class="bs-tag se">답변완료</span>':'<span class="bs-tag sc">접수</span>';
+  }
+  function renderInquiries(d){
+    var c=d.counts||{};
+    document.querySelectorAll('[data-inq-n]').forEach(function(b){ b.textContent = n(c[b.getAttribute('data-inq-n')]||0); });
+    var meta=document.getElementById('bs-inq-meta');
+    if(meta) meta.textContent='전체 '+n(c.total||0)+'건 · 접수 '+n(c.new||0)+'건 · 답변완료 '+n(c.answered||0)+'건'+
+      (inqStatus? ' · 지금은 '+(inqStatus==='new'?'접수':'답변완료')+'만 표시합니다':' · 최근 접수 순');
+    var rows=d.rows||[];
+    var tbl=document.getElementById('bs-inq');
+    var html=head([['접수 시각'],['상태'],['유형'],['제목·내용'],['보낸 사람'],['회신 연락처'],['처리']]);
+    if(!rows.length){
+      tbl.innerHTML=html+'<tbody><tr><td colspan="7" class="muted">접수된 문의가 없습니다.</td></tr></tbody>';
+      return;
+    }
+    tbl.innerHTML=html+'<tbody>'+rows.map(function(q){
+      var title=esc(q.title), body=esc(q.body).replace(/\n/g,'<br>');
+      return '<tr data-inq-id="'+esc(q.id)+'">'+
+        '<td class="nowrap">'+esc(q.created_at)+'</td>'+
+        '<td>'+inqBadge(q.status)+'</td>'+
+        '<td class="nowrap">'+esc(INQ_KIND[q.kind]||q.kind||'기타')+'</td>'+
+        '<td class="inq-main"><details><summary>'+title+'</summary><div class="inq-body">'+body+'</div>'+
+          (q.source_page?'<p class="inq-src">보낸 화면 '+esc(q.source_page)+'</p>':'')+(q.answered_at?'<p class="inq-src">답변완료 표시 '+esc(q.answered_at)+'</p>':'')+'</details></td>'+
+        '<td>'+esc(q.name)+(q.clinic?'<br><span class="muted">'+esc(q.clinic)+'</span>':'')+'</td>'+
+        '<td class="nowrap"><a href="'+(/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(String(q.contact||''))?'mailto:':'tel:')+esc(q.contact)+'">'+esc(q.contact)+'</a></td>'+
+        '<td class="nowrap">'+(q.status==='new'
+          ? '<button type="button" class="btn btn-line btn-sm" data-inq-set="answered">답변완료로</button>'
+          : '<button type="button" class="btn btn-line btn-sm" data-inq-set="new">접수로 되돌리기</button>')+'</td>'+
+        '</tr>';
+    }).join('')+'</tbody>';
+  }
+  function loadInquiries(){
+    if(!TOKEN) return;
+    var meta=document.getElementById('bs-inq-meta');
+    if(meta) meta.textContent='불러오는 중…';
+    fetch(SUPABASE_URL+'/rest/v1/rpc/portal_admin_inquiries',{method:'POST',cache:'no-store',headers:authHeaders(TOKEN),
+      body:JSON.stringify({p_portal_key:'dental-finder',p_status:inqStatus||null})})
+      .then(jsonOf).then(function(d){
+        if(!d||d.ok!==true){
+          if(meta) meta.textContent='고객 문의를 불러오지 못했습니다'+(d&&d.code?' · '+d.code:'');
+          return;
+        }
+        renderInquiries(d);
+      }).catch(function(e){ if(meta) meta.textContent='고객 문의를 불러오지 못했습니다 · '+(e&&e.message?e.message:'네트워크 오류'); });
+  }
+  function decideInquiry(id,status,btn){
+    if(btn){ btn.disabled=true; }
+    fetch(SUPABASE_URL+'/rest/v1/rpc/portal_admin_inquiry_decide',{method:'POST',cache:'no-store',headers:authHeaders(TOKEN),
+      body:JSON.stringify({p_id:id,p_status:status})})
+      .then(jsonOf).then(function(d){
+        if(!d||d.ok!==true){ alert('상태를 바꾸지 못했습니다'+(d&&d.code?' ('+d.code+')':'')); if(btn) btn.disabled=false; return; }
+        loadInquiries();
+      }).catch(function(){ alert('상태를 바꾸지 못했습니다. 연결을 확인해 주세요.'); if(btn) btn.disabled=false; });
+  }
+  document.querySelectorAll('[data-group="inq"] button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-group="inq"] button').forEach(function(x){x.classList.toggle('on',x===b);});
+      inqStatus=b.getAttribute('data-inq')||'';
+      loadInquiries();
+    });
+  });
+  (function(){
+    var tbl=document.getElementById('bs-inq');
+    if(tbl) tbl.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-inq-set]'):null;
+      if(!b) return;
+      var tr=b.closest('tr'); var id=tr&&tr.getAttribute('data-inq-id');
+      if(!id) return;
+      decideInquiry(id,b.getAttribute('data-inq-set'),b);
+    });
+    var re=document.getElementById('bs-inq-reload');
+    if(re) re.addEventListener('click',loadInquiries);
+  })();
+
   document.getElementById('bs-reset').addEventListener('click',function(){
     state={days:state.days,cls:'all',bot:'',types:[],district:'',q:''};
     document.querySelectorAll('[data-group="class"] button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cls')==='all');});
@@ -731,18 +862,22 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
     </div>
     <div><h3>안내</h3>
       <a href="/treatments/">치과의료 지식</a><a href="/qna/">질문과 답</a>
-      <a href="/search-index/">AI 검색 관측</a><a href="/method/">수록 기준·출처</a>
       <a href="/correct/">정보 정정</a><a href="/about/">운영 주체</a>
+    </div>
+    <div><h3>고객 지원</h3>
+      <a href="/method/">수록 자료 출처</a><a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보처리방침</a><a href="/contact/">고객 문의</a>
     </div>
     <div><h3>원칙</h3>
       <p class="foot-small">병원에게서 돈을 받지 않습니다.<br>진료 품질 순위를 매기지 않습니다.<br>
-      AI 검색 관측은 치과 회원 전용으로 운영합니다.</p>
+      검색 최적화 지수는 승인된 치과 회원만 봅니다.</p>
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <p>운영: 파인더월드 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
+    <p><b>운영: 파인더월드</b> · 대표: 선웅규 · 사업자등록번호 354-33-01641</p>
+    <p>서울특별시 강남구 테헤란로63길 9, 916호 · 문의 <a href="mailto:wksun999@gmail.com">wksun999@gmail.com</a></p>
     <p>수록은 공개자료 항목의 충족도 기준이며 진료 품질의 평가·추천이 아닙니다.</p>
-    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-06</span> 10:21</p>
+    <p class="copy">© 2026 덴탈 파인더 · 값 확인 <span class="nb">2026-12-03~05</span> · 빌드 <span class="nb">2026-12-06</span> 10:48</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
@@ -756,6 +891,6 @@ padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-item
   <span>관심 치과 <b class="js-compare-count">0</b>곳 <small>최대 3곳</small></span>
   <a href="/compare/">관심 치과 보기</a>
 </div>
-<script src="/assets/app.js?v=202612061021" defer></script>
+<script src="/assets/app.js?v=202612061048" defer></script>
 </body>
 </html>

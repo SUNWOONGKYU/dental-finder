@@ -1,4 +1,4 @@
-/* AI 검색 관측 — 회원 전용 화면 (2026-12-05)
+/* 검색 최적화 지수 — 회원 전용 화면 (2026-12-05, 12-06 명칭 변경)
  *
  * 로그인 세션은 공식 브리핑 화면과 같은 키(df_portal_session)를 쓴다.
  * 데이터는 로그인 토큰으로만 portal_search_index_member / portal_search_index_answers 를 부른다.
