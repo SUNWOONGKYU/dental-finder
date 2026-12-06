@@ -1,15 +1,21 @@
-/* Finder World 포털 엔진 v1 — 공식 브리핑 · 회원 · 운영자 승인 화면 (의존성 없음)
+/* Finder World 포털 엔진 v2 — 공식 브리핑 · 소셜 로그인 · 소속 치과병원 인증 · 운영자 승인 (의존성 없음)
  *
  * 쓰이는 곳
- *   /briefings/            — 승인된 공식 브리핑 목록 + 치과 회원 로그인/제출([data-briefing-app])
- *   /briefings/admin/      — 운영자 승인 화면([data-briefing-admin])
+ *   /briefings/            — 승인된 공식 브리핑 목록 + 카카오·네이버·구글 원클릭 로그인
+ *   /briefings/admin/      — 운영자 승인 화면(브리핑·소속 인증)
  *   /clinic/{id}/          — 치과 상세 안의 「공식 브리핑」 섹션([data-briefing-slot])
  *
  * 통신
  *   공개 목록   GET  /api/briefings?clinic_id=…
- *   로그인      POST {SUPABASE}/auth/v1/token?grant_type=password
- *   회원가입    POST {SUPABASE}/auth/v1/signup
+ *   로그인      구글 → Supabase OAuth / 카카오·네이버 → /api/auth/{provider}/login
  *   회원·제출   POST {SUPABASE}/rest/v1/rpc/portal_*   (Authorization: 회원 토큰)
+ *   증빙 업로드 POST /api/portal/doc          (사업자등록증 → 비공개 버킷)
+ *   증빙 열람   GET  /api/portal/doc-url?member_id=…  (운영자만, 10분 서명 URL)
+ *
+ * 2026-12-06 개편
+ *   - 일반 이메일·비밀번호 가입/로그인을 없앴다. 카카오·네이버·구글 원클릭만 남겼다.
+ *   - 소셜 로그인 = 일반 회원. 공식 브리핑 작성·검색 최적화 지수는
+ *     「소속 치과병원 + 담당자 이름·직책 + 사업자등록증 사본」을 운영자가 확인해 승인한 뒤에만 열린다.
  */
 (function () {
   "use strict";
@@ -18,7 +24,7 @@
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtaXlxZmtjb3Fkbmt4am54aWp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwMjgwNjYsImV4cCI6MjA4NTYwNDA2Nn0.f7CCtWxojyvvbmlG-zwujDIylqjqhBpE11uI1J8Vrj4";
   var PORTAL = "dental-finder";
   var SESSION_KEY = "df_portal_session";
-  var PENDING_KEY = "df_portal_pending_profile";
+  var PROVIDER_LABEL = { kakao: "카카오", naver: "네이버", google: "구글", email: "이메일" };
 
   /* 문구 자동 심사 — 서버(portal_submit_briefing)와 같은 목록을 화면에서 먼저 보여준다. */
   var BLOCK = ["완치", "100%", "무조건", "최고", "최상", "유일", "1등", "유일무이", "부작용 없", "부작용이 없",
@@ -30,13 +36,9 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function el(html) {
-    var d = document.createElement("div");
-    d.innerHTML = html;
-    return d.firstElementChild;
-  }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function providerLabel(p) { return PROVIDER_LABEL[p] || p || ""; }
 
   /* ---------------------------------------------------------------- 세션 */
   function readSession() {
@@ -51,26 +53,41 @@
       else localStorage.removeItem(SESSION_KEY);
     } catch (e) {}
   }
-  function signOut() { writeSession(null); location.reload(); }
+  function signOut() { writeSession(null); location.href = location.pathname; }
 
-  /* 구글 로그인·이메일 확인 링크로 돌아왔을 때: 주소 뒤(#access_token=…)를 세션으로 옮긴다. */
+  /* 소셜 로그인으로 돌아왔을 때: 주소 뒤(#access_token=…)를 세션으로 옮긴다. */
   function captureHashSession() {
-    if (!location.hash || location.hash.length < 20) return Promise.resolve(false);
+    if (!location.hash || location.hash.length < 8) return Promise.resolve(false);
     var p;
     try { p = new URLSearchParams(location.hash.replace(/^#/, "")); } catch (e) { return Promise.resolve(false); }
+
+    var errMsg = p.get("auth_error");
+    if (errMsg) {
+      try { sessionStorage.setItem("df_auth_flash", errMsg); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      return Promise.resolve(false);
+    }
+
     var at = p.get("access_token");
     if (!at) return Promise.resolve(false);
     var ei = parseInt(p.get("expires_in"), 10) || 3600;
     var s = {
       access_token: at, refresh_token: p.get("refresh_token"),
-      expires_at: Date.now() + ei * 1000, email: "", user_id: null
+      expires_at: Date.now() + ei * 1000, email: "", user_id: null,
+      provider: p.get("provider") || ""
     };
     writeSession(s);
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     return fetch(SUPABASE_URL + "/auth/v1/user", { headers: authHeaders(at) })
       .then(function (r) { return r.json(); })
       .then(function (u) {
-        if (u && u.email) { s.email = u.email; s.user_id = u.id; writeSession(s); }
+        if (u && u.id) {
+          s.user_id = u.id;
+          s.email = u.email || "";
+          s.provider = (u.user_metadata && u.user_metadata.df_provider) ||
+            (u.app_metadata && u.app_metadata.provider) || s.provider;
+          writeSession(s);
+        }
         return true;
       }).catch(function () { return true; });
   }
@@ -84,16 +101,14 @@
   }
 
   function authError(j) {
-    if (!j) return "로그인이 필요합니다.";
+    if (!j) return "처리하지 못했습니다.";
     var m = j.message || j.error_description || j.msg || j.error || "";
     if (/Invalid login credentials/i.test(m)) return "이메일 또는 비밀번호가 맞지 않습니다.";
-    if (/Email not confirmed/i.test(m)) return "이메일 확인이 아직 끝나지 않았습니다. 받으신 확인 메일의 링크를 눌러 주세요.";
-    if (/User already registered/i.test(m)) return "이미 가입된 이메일입니다. 로그인해 주세요.";
-    if (/Password should be at least/i.test(m)) return "비밀번호는 6자 이상으로 정해 주세요.";
     if (/rate limit|too many/i.test(m)) return "요청이 잠시 많습니다. 1~2분 뒤 다시 시도해 주세요.";
     return m || "처리하지 못했습니다.";
   }
 
+  /* 운영자 비상 로그인에만 쓴다(공개 화면에는 없다). */
   function signIn(email, password) {
     return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
       method: "POST", headers: authHeaders(), body: JSON.stringify({ email: email, password: password })
@@ -103,7 +118,8 @@
         access_token: x.j.access_token, refresh_token: x.j.refresh_token,
         expires_at: Date.now() + ((x.j.expires_in || 3600) * 1000),
         email: (x.j.user && x.j.user.email) || email,
-        user_id: x.j.user && x.j.user.id
+        user_id: x.j.user && x.j.user.id,
+        provider: (x.j.user && x.j.user.app_metadata && x.j.user.app_metadata.provider) || "email"
       };
       writeSession(s);
       return s;
@@ -119,7 +135,8 @@
       var n = {
         access_token: j.access_token, refresh_token: j.refresh_token || s.refresh_token,
         expires_at: Date.now() + ((j.expires_in || 3600) * 1000),
-        email: (j.user && j.user.email) || s.email, user_id: j.user && j.user.id
+        email: (j.user && j.user.email) || s.email, user_id: j.user && j.user.id,
+        provider: s.provider
       };
       writeSession(n);
       return n;
@@ -202,126 +219,100 @@
     }).catch(function () { wrap.innerHTML = '<div class="bp-empty">목록을 불러오지 못했습니다.</div>'; });
   }
 
-  /* ---------------------------------------------------------------- 회원 앱 */
+  /* ---------------------------------------------------------------- 치과 목록 */
   function loadClinics() {
     return fetch("/briefings/clinics.json", { cache: "force-cache" })
       .then(function (r) { return r.json(); })
       .then(function (list) { return Array.isArray(list) ? list : []; })
       .catch(function () { return []; });
   }
+  function clinicLabel(c) {
+    return c.name + " · " + (c.gu_name || c.gu || "") + " " + (c.dong || "") + " (#" + c.id + ")";
+  }
+  function clinicDatalist(list) {
+    return '<datalist id="df-clinic-list">' + list.map(function (c) {
+      return '<option value="' + esc(clinicLabel(c)) + '"></option>';
+    }).join("") + "</datalist>";
+  }
+  function findClinic(list, label) {
+    var v = String(label || "").trim();
+    for (var i = 0; i < list.length; i++) if (clinicLabel(list[i]) === v) return list[i];
+    // 이름만 적어도 유일하면 받아 준다.
+    var hits = list.filter(function (c) { return c.name === v; });
+    return hits.length === 1 ? hits[0] : null;
+  }
 
+  /* ---------------------------------------------------------------- 로그인 화면 */
   function appShell(root) {
     root.innerHTML =
       '<div data-bp-intro>' +
-      '<a class="btn bp-google" href="' + SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' +
-        encodeURIComponent(location.origin + "/briefings/") + '">Google 계정으로 로그인</a>' +
-      '<p class="bp-srcline">치과에서 쓰는 구글 계정이면 비밀번호 없이 바로 들어옵니다.</p>' +
-      '<div class="bp-tabs" role="tablist">' +
-      '<button type="button" class="bp-tab on" data-bp-tab="login">치과 회원 로그인</button>' +
-      '<button type="button" class="bp-tab" data-bp-tab="join">회원 가입</button>' +
-      "</div></div>" +
-      '<div data-bp-panel="login">' +
-      '<form class="bp-form" data-bp-login>' +
-      '<label class="field"><span>이메일</span><input type="email" name="email" autocomplete="username" required placeholder="치과에서 쓰는 이메일"></label>' +
-      '<label class="field"><span>비밀번호</span><input type="password" name="password" autocomplete="current-password" required minlength="6"></label>' +
-      '<button class="btn btn-primary" type="submit">로그인</button>' +
-      '<p class="bp-msg" data-bp-login-msg></p>' +
-      "</form></div>" +
-      '<div data-bp-panel="join" hidden>' +
-      '<form class="bp-form" data-bp-join>' +
-      '<label class="field field-grow"><span>우리 치과</span><select name="entity_id" required><option value="">치과를 선택하세요</option></select></label>' +
-      '<label class="field"><span>담당자 실명</span><input type="text" name="contact_name" required placeholder="예: 김원장"></label>' +
-      '<label class="field"><span>직책</span><input type="text" name="contact_title" placeholder="예: 원장 / 실장"></label>' +
-      '<label class="field"><span>이메일</span><input type="email" name="email" autocomplete="username" required></label>' +
-      '<label class="field"><span>비밀번호 (6자 이상)</span><input type="password" name="password" autocomplete="new-password" required minlength="6"></label>' +
-      '<button class="btn btn-primary" type="submit">가입하고 인증 메일 받기</button>' +
-      '<p class="bp-msg" data-bp-join-msg></p>' +
-      '<p class="srcline">가입 후 받으신 인증 메일의 링크를 누르면 로그인할 수 있습니다. ' +
-      "회원 정보는 브리핑 제출·본인 글 확인에만 쓰고, 다른 곳에 넘기지 않습니다.</p>" +
-      "</form></div>" +
+      '<p class="bp-social-lead">가입과 로그인을 나누지 않습니다. 아래 버튼 하나로 바로 시작됩니다.</p>' +
+      '<div class="bp-social">' +
+      '<a class="bp-sns bp-sns-kakao" data-bp-sns="kakao" href="/api/auth/kakao/login">' +
+      '<span class="bp-sns-ico" aria-hidden="true">' + icoKakao() + "</span>카카오로 시작하기</a>" +
+      '<a class="bp-sns bp-sns-naver" data-bp-sns="naver" href="/api/auth/naver/login">' +
+      '<span class="bp-sns-ico" aria-hidden="true">N</span>네이버로 시작하기</a>' +
+      '<a class="bp-sns bp-sns-google" data-bp-sns="google" href="' + SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' +
+      encodeURIComponent(location.origin + "/briefings/") + '">' +
+      '<span class="bp-sns-ico" aria-hidden="true">' + icoGoogle() + "</span>Google로 시작하기</a>" +
+      "</div>" +
+      '<p class="bp-notice" data-bp-auth-note hidden></p>' +
+      '<p class="bp-srcline">로그인 정보는 회원 확인에만 쓰고 다른 곳에 넘기지 않습니다. ' +
+      "처음 누르면 그대로 가입됩니다.</p>" +
+      "</div>" +
       '<div data-bp-panel="member" hidden></div>';
+  }
 
-    $all("[data-bp-tab]", root).forEach(function (b) {
-      b.addEventListener("click", function () {
-        $all("[data-bp-tab]", root).forEach(function (x) { x.classList.toggle("on", x === b); });
-        $all("[data-bp-panel]", root).forEach(function (p) {
-          p.hidden = p.getAttribute("data-bp-panel") !== b.getAttribute("data-bp-tab");
-        });
-      });
-    });
+  function icoKakao() {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" ' +
+      'd="M12 3C6.9 3 2.8 6.2 2.8 10.1c0 2.5 1.6 4.7 4.1 6.1l-1 3.7c-.1.4.4.7.7.4l4.3-2.9c.4.1.8.1 1.1.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3 12 3z"/></svg>';
+  }
+  function icoGoogle() {
+    return '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">' +
+      '<path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.8 6.1C12.2 13.2 17.6 9.5 24 9.5z"/>' +
+      '<path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.1h12.6c-.3 2.1-1.7 5.2-4.9 7.3l7.6 5.9c4.5-4.2 6.8-10.3 6.8-17.2z"/>' +
+      '<path fill="#FBBC05" d="M10.3 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.5 10.8l7.8-6.1z"/>' +
+      '<path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.6-5.9c-2 1.4-4.8 2.4-8.4 2.4-6.4 0-11.8-3.7-13.7-8.9l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>';
+  }
+
+  function showAuthFlash(root) {
+    var msg = "";
+    try { msg = sessionStorage.getItem("df_auth_flash") || ""; sessionStorage.removeItem("df_auth_flash"); } catch (e) {}
+    var el = $("[data-bp-auth-note]", root);
+    if (el && msg) { el.hidden = false; el.textContent = msg; el.className = "bp-notice bad"; }
   }
 
   function loadBriefingApp() {
     var root = $("[data-briefing-app]");
     if (!root) return;
     appShell(root);
-    loadClinics().then(function (list) {
-      var sel = $('[data-bp-join] select[name="entity_id"]', root);
-      if (sel) {
-        sel.innerHTML = '<option value="">치과를 선택하세요</option>' + list.map(function (c) {
-          return '<option value="' + esc(c.id) + '" data-name="' + esc(c.name) + '" data-gu="' + esc(c.gu_name || "") + '">' +
-            esc(c.name) + (c.gu_name ? " · " + esc(c.gu_name) : "") + "</option>";
-        }).join("");
-      }
-    });
+    showAuthFlash(root);
 
-    $("[data-bp-login]", root).addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = e.target, msg = $("[data-bp-login-msg]", root);
-      msg.textContent = "로그인 중…";
-      signIn(f.email.value.trim(), f.password.value).then(function () {
-        return applyPendingProfile();
-      }).then(function () { paintMember(); })
-        .catch(function (err) { msg.textContent = err.message === "login_required" ? "로그인이 필요합니다." : err.message; });
-    });
-
-    $("[data-bp-join]", root).addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = e.target, msg = $("[data-bp-join-msg]", root);
-      var opt = f.entity_id.options[f.entity_id.selectedIndex];
-      var profile = {
-        entity_id: f.entity_id.value,
-        entity_name: opt ? opt.getAttribute("data-name") : "",
-        district: opt ? opt.getAttribute("data-gu") : "",
-        contact_name: f.contact_name.value.trim(),
-        contact_title: f.contact_title.value.trim(),
-        email: f.email.value.trim()
-      };
-      if (!profile.entity_id || !profile.contact_name) { msg.textContent = "치과와 담당자 실명을 넣어 주세요."; return; }
-      msg.textContent = "가입하는 중…";
-      fetch(SUPABASE_URL + "/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + "/briefings/"), {
-        method: "POST", headers: authHeaders(), body: JSON.stringify({ email: profile.email, password: f.password.value })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j.error || j.code) { throw new Error(authError(j)); }
-        try { localStorage.setItem(PENDING_KEY, JSON.stringify(profile)); } catch (err) {}
-        if (j.access_token) {
-          writeSession({ access_token: j.access_token, refresh_token: j.refresh_token,
-            expires_at: Date.now() + ((j.expires_in || 3600) * 1000), email: profile.email, user_id: j.user && j.user.id });
-          return applyPendingProfile().then(function () { paintMember(); });
+    // 지금 켜져 있는 로그인 경로만 눌리게 한다.
+    fetch("/api/auth/providers").then(function (r) { return r.json(); }).then(function (d) {
+      var p = (d && d.providers) || {};
+      $all("[data-bp-sns]", root).forEach(function (a) {
+        var k = a.getAttribute("data-bp-sns");
+        if (!p[k]) {
+          a.classList.add("off");
+          a.setAttribute("aria-disabled", "true");
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var el = $("[data-bp-auth-note]", root);
+            if (el) {
+              el.hidden = false;
+              el.className = "bp-notice bad";
+              el.textContent = providerLabel(k) + " 로그인은 준비 중입니다. 지금은 Google로 시작해 주세요.";
+            }
+          });
         }
-        msg.innerHTML = "가입 접수했습니다. <b>" + esc(profile.email) + "</b> 로 보낸 <b>인증 메일</b>의 링크를 누른 뒤, " +
-          "위쪽 <b>치과 회원 로그인</b>에서 로그인해 주세요.";
-      }).catch(function (err) { msg.textContent = err.message; });
-    });
+      });
+    }).catch(function () {});
 
     paintMember();
   }
 
-  function applyPendingProfile() {
-    var p = null;
-    try { p = JSON.parse(localStorage.getItem(PENDING_KEY) || "null"); } catch (e) {}
-    if (!p || !p.entity_id) return Promise.resolve();
-    return withAuth(function (token) {
-      return rpc("portal_register_member", {
-        p_portal_key: PORTAL, p_entity_id: p.entity_id, p_entity_name: p.entity_name,
-        p_district: p.district, p_contact_name: p.contact_name,
-        p_contact_title: p.contact_title, p_email: p.email
-      }, token);
-    }).then(function (res) {
-      if (res && res.ok) { try { localStorage.removeItem(PENDING_KEY); } catch (e) {} }
-    }).catch(function () {});
-  }
-
+  /* ---------------------------------------------------------------- 회원 상태 */
   function paintMember() {
     var root = $("[data-briefing-app]");
     if (!root) return;
@@ -334,7 +325,6 @@
       return;
     }
     if (intro) intro.hidden = true;
-    $all('[data-bp-panel="login"], [data-bp-panel="join"]', root).forEach(function (p) { p.hidden = true; });
     if (panel) panel.hidden = false;
     panel.innerHTML = '<p class="bp-msg">확인 중…</p>';
 
@@ -355,73 +345,175 @@
     });
   }
 
-  /* 구글 로그인 등으로 들어온 계정이 아직 치과 회원이 아닐 때: 한 번만 치과를 고르게 한다. */
+  function whoLine(s, m) {
+    var prov = providerLabel((m && m.provider) || s.provider);
+    var who = (m && m.contact_name) ? esc(m.contact_name) : "";
+    var title = (m && m.contact_title) ? " · " + esc(m.contact_title) : "";
+    var mail = s.email && s.email.indexOf("@social.dentalfinder.onemacs.com") < 0 ? " · " + esc(s.email) : "";
+    return (prov ? '<span class="bst st-approved">' + esc(prov) + " 로그인</span> " : "") + (who ? "<b>" + who + "</b>" + title : "") + '<span class="muted">' + mail + "</span>";
+  }
+
+  /* ---------------------------------------------------------------- 소속 치과병원 인증 신청 */
   function renderRegisterForm(panel, s, token) {
-    panel.innerHTML = '<div class="bp-note"><b>' + esc(s.email || "") + "</b> 계정으로 로그인됐습니다. " +
-      "아직 치과 회원 등록이 안 됐으니, 우리 치과를 한 번만 골라 주세요." +
-      ' <button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button></div>' +
-      '<form class="bp-form" data-bp-register style="margin-top:12px">' +
-      '<label class="field"><span>우리 치과</span><select name="entity_id" required><option value="">치과를 선택하세요</option></select></label>' +
-      '<label class="field"><span>담당자 실명</span><input name="contact_name" required></label>' +
-      '<label class="field"><span>직책</span><input name="contact_title" placeholder="예: 원장 / 실장"></label>' +
-      '<button class="btn btn-primary" type="submit">회원 등록</button>' +
-      '<p class="bp-msg" data-bp-reg-msg></p></form>';
+    panel.innerHTML =
+      '<div class="bp-who">' + whoLine(s, null) +
+      ' <span class="muted">일반 회원으로 로그인됐습니다.</span>' +
+      '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button></div>' +
+      '<div class="bp-verify-intro">' +
+      "<h3>소속 치과병원 인증</h3>" +
+      "<p>공식 브리핑 작성과 검색 최적화 지수는 <b>소속 치과병원 인증</b>을 받은 뒤에 열립니다. " +
+      "아래에 소속 치과병원과 담당자 정보를 적고 <b>사업자등록증 사본</b>을 한 장 올려 주세요.</p>" +
+      '<ol class="bp-steps"><li>신청서 보내기</li><li>운영자가 사업자등록증 확인</li><li>등록된 치과병원 대표전화로 10초 확인 전화</li><li>승인 — 브리핑 작성 열림</li></ol>' +
+      "</div>" +
+      '<form class="bp-form" data-bp-register>' +
+      '<label class="field"><span>소속 치과병원 선택</span>' +
+      '<input name="clinic" list="df-clinic-list" autocomplete="off" required placeholder="치과병원 이름을 입력하고 목록에서 골라 주세요"></label>' +
+      clinicDatalistPlaceholder() +
+      '<label class="field"><span>담당자 이름</span><input name="contact_name" required maxlength="40" placeholder="예: 김원장"></label>' +
+      '<label class="field"><span>직책</span><input name="contact_title" maxlength="40" placeholder="예: 원장 / 실장"></label>' +
+      '<label class="field"><span>사업자등록증 사본</span>' +
+      '<input type="file" name="doc" accept="image/jpeg,image/png,image/webp,application/pdf">' +
+      '<span class="bp-hint">휴대폰으로 찍은 사진 그대로 올리시면 됩니다. PDF도 됩니다. (10MB 이하)</span></label>' +
+      '<label class="bp-check-line"><input type="checkbox" name="phone_only"> 사업자등록증 사본 없이, 등록된 치과병원 대표전화 확인으로 신청합니다</label>' +
+      '<button class="btn btn-primary" type="submit">소속 인증 신청</button>' +
+      '<p class="bp-msg" data-bp-reg-msg role="status" aria-live="polite"></p>' +
+      '<p class="srcline">사업자등록증은 비공개 저장소에 보관하고 운영자만 확인합니다. ' +
+      "인증 목적을 다하면 회원 탈퇴·삭제 요청 때 함께 지웁니다.</p>" +
+      "</form>";
+
     loadClinics().then(function (list) {
-      var sel = $('[data-bp-register] select[name="entity_id"]', panel);
-      if (sel) {
-        sel.innerHTML = '<option value="">치과를 선택하세요</option>' + list.map(function (c) {
-          return '<option value="' + esc(c.id) + '" data-name="' + esc(c.name) + '" data-gu="' + esc(c.gu_name || "") + '">' + esc(c.name) + "</option>";
-        }).join("");
-      }
+      var dl = $("datalist#df-clinic-list", panel);
+      if (dl) dl.outerHTML = clinicDatalist(list);
+      var form = $("[data-bp-register]", panel);
+      form._clinics = list;
     });
+
     $("[data-bp-logout]", panel).addEventListener("click", signOut);
-    $("[data-bp-register]", panel).addEventListener("submit", function (e) {
+
+    var form = $("[data-bp-register]", panel);
+    var msg = $("[data-bp-reg-msg]", panel);
+    var fileInput = form.querySelector('input[name="doc"]');
+    var phoneOnly = form.querySelector('input[name="phone_only"]');
+    phoneOnly.addEventListener("change", function () {
+      fileInput.disabled = phoneOnly.checked;
+      if (phoneOnly.checked) fileInput.value = "";
+    });
+
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var f = e.target, msg = $("[data-bp-reg-msg]", panel);
-      var opt = f.entity_id.options[f.entity_id.selectedIndex];
-      msg.textContent = "등록 중…";
-      rpc("portal_register_member", {
-        p_portal_key: PORTAL, p_entity_id: f.entity_id.value, p_entity_name: opt ? opt.getAttribute("data-name") : "",
-        p_district: opt ? opt.getAttribute("data-gu") : "", p_contact_name: f.contact_name.value.trim(),
-        p_contact_title: f.contact_title.value.trim(), p_email: s.email || null
-      }, token).then(function (res) {
-        if (!res || !res.ok) { msg.textContent = "등록하지 못했습니다."; return; }
+      var list = form._clinics || [];
+      var clinic = findClinic(list, form.clinic.value);
+      if (!clinic) { msg.textContent = "소속 치과병원을 목록에서 골라 주세요."; form.clinic.focus(); return; }
+      var name = form.contact_name.value.trim();
+      if (!name) { msg.textContent = "담당자 이름을 적어 주세요."; form.contact_name.focus(); return; }
+      var only = phoneOnly.checked;
+      var file = fileInput.files && fileInput.files[0];
+      if (!only && !file) { msg.textContent = "사업자등록증 사본을 한 장 올려 주세요. 사본이 없으면 아래 확인란을 체크해 주세요."; return; }
+      if (only && !confirm("사업자등록증 없이 대표전화 확인으로 신청할까요? 운영자가 등록된 치과병원 대표전화로 확인합니다.")) return;
+
+      msg.textContent = only ? "신청하는 중…" : "사업자등록증 올리는 중…";
+      var docPath = null;
+
+      var upload = only ? Promise.resolve(null) : uploadDoc(token, file).then(function (r) {
+        docPath = r.path;
+        return r;
+      });
+
+      upload.then(function () {
+        msg.textContent = "신청하는 중…";
+        return withAuth(function (tk) {
+          return rpc("portal_register_member", {
+            p_portal_key: PORTAL,
+            p_entity_id: clinic.id,
+            p_contact_name: name,
+            p_contact_title: form.contact_title.value.trim(),
+            p_doc_path: docPath,
+            p_phone_only: only
+          }, tk);
+        });
+      }).then(function (res) {
+        if (!res || !res.ok) {
+          msg.innerHTML = '<span class="bp-scan bad">' + esc((res && res.message) || "신청하지 못했습니다.") + "</span>";
+          return;
+        }
         paintMember();
-      }).catch(function (err) { msg.textContent = err.message; });
+      }).catch(function (err) {
+        if (err && err.code === "too_large") msg.innerHTML = '<span class="bp-scan bad">10MB 이하 사진만 올릴 수 있습니다.</span>';
+        else if (err && err.code === "bad_type") msg.innerHTML = '<span class="bp-scan bad">JPEG·PNG·WEBP 사진이나 PDF만 올릴 수 있습니다.</span>';
+        else msg.innerHTML = '<span class="bp-scan bad">' + esc(err.message || "신청하지 못했습니다.") + "</span>";
+      });
     });
   }
 
+  function clinicDatalistPlaceholder() {
+    return '<datalist id="df-clinic-list"></datalist>';
+  }
+
+  function uploadDoc(token, file) {
+    var fd = new FormData();
+    fd.append("file", file);
+    return fetch("/api/portal/doc", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token },
+      body: fd
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok || !j.ok) {
+          var err = new Error((j && j.message) || "업로드하지 못했습니다.");
+          err.code = j && j.code;
+          throw err;
+        }
+        return j;
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- 회원 패널 */
   function renderMemberPanel(panel, m, token, s) {
-    var canSeeIndex = (m.role === "admin" || m.verified_status === "verified");
-    var pendingNote = (m.role !== "admin" && m.verified_status !== "verified")
-      ? '<div class="bp-note" style="border-left:4px solid #d9a441"><b>운영자 승인 대기 중입니다.</b> ' +
-        (m.verified_status === "rejected"
-          ? "이 계정은 반려되었습니다. 치과 정보가 다르면 정보 정정으로 알려 주세요."
-          : "등록한 치과를 운영자가 확인한 뒤 승인합니다. 승인되면 「검색 최적화 지수」를 볼 수 있습니다.") +
-        "</div>"
-      : "";
-    panel.innerHTML =
-      pendingNote +
-      '<div class="bp-who"><span class="bst ' + (m.verified_status === 'verified' || m.role === 'admin' ? 'st-approved' : 'st-pending') + '">' + esc(m.role === "admin" ? "운영자" : "회원") + "</span>" +
-      "<b>" + esc(m.entity_name || "") + "</b> <span class=\"muted\">" + esc(m.contact_name || "") +
-      (m.contact_title ? " · " + esc(m.contact_title) : "") + " · " + esc(s.email) + "</span>" +
+    var verified = m.verified_status === "verified" || m.role === "admin";
+    var providerNote = providerLabel(m.provider || s.provider);
+    var head =
+      '<div class="bp-who"><span class="bst ' + (verified ? "st-approved" : "st-pending") + '">' +
+      (m.role === "admin" ? "운영자" : verified ? "소속 인증 완료" : "소속 인증 확인 중") + "</span>" +
+      "<b>" + esc(m.entity_name || "") + "</b>" +
+      '<span class="muted">' + esc(m.contact_name || "") + (m.contact_title ? " · " + esc(m.contact_title) : "") +
+      (providerNote ? " · " + esc(providerNote) + " 로그인" : "") + "</span>" +
       '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button>' +
       (m.role === "admin" ? ' <a class="btn btn-line btn-sm" href="/briefings/admin/">승인 화면</a>' : "") +
       (m.role === "admin" ? ' <a class="btn btn-line btn-sm" href="/bot-stats/">접속 현황</a>' : "") +
-      "</div>" +
-      /* 검색 최적화 지수 — 공식 브리핑을 관리하는 치과 회원 영역에 둔다 (2026-12-06).
-         승인된 회원·운영자만 열린다. 링크는 누구에게나 보이지만, 승인 전에는 열람이 막힌다. */
+      "</div>";
+
+    if (!verified) {
+      var pending = m.verified_status === "rejected";
+      panel.innerHTML = head +
+        '<div class="bp-note" style="border-left:4px solid ' + (pending ? "#c25a4a" : "#d9a441") + '">' +
+        "<b>" + (pending ? "소속 인증이 반려되었습니다." : "소속 인증을 확인하고 있습니다.") + "</b> " +
+        (pending
+          ? (m.review_note ? esc(m.review_note) + " " : "") + "아래에서 다시 신청할 수 있습니다."
+          : "운영자가 사업자등록증을 확인하고 등록된 치과병원 대표전화로 10초 확인 전화를 드린 뒤 승인합니다. 승인되면 브리핑 작성과 검색 최적화 지수가 열립니다.") +
+        "</div>" +
+        '<dl class="bp-meta">' +
+        "<div><dt>소속 치과병원</dt><dd>" + esc(m.entity_name || "") + (m.district ? " · " + esc(m.district) : "") + "</dd></div>" +
+        "<div><dt>담당자</dt><dd>" + esc(m.contact_name || "") + (m.contact_title ? " · " + esc(m.contact_title) : "") + "</dd></div>" +
+        "<div><dt>확인 방법</dt><dd>" + (m.verify_method === "phone" ? "등록된 대표전화 확인" : "사업자등록증 사본" + (m.doc_name ? " (" + esc(m.doc_name) + ")" : "")) + "</dd></div>" +
+        "<div><dt>신청일</dt><dd>" + esc(dateText(m.created_at)) + "</dd></div>" +
+        "</dl>" +
+        '<div class="bp-actions"><button class="btn btn-line" type="button" data-bp-reapply>' +
+        (pending ? "다시 신청" : "신청 정보 고치기") + "</button></div>";
+      $("[data-bp-logout]", panel).addEventListener("click", signOut);
+      $("[data-bp-reapply]", panel).addEventListener("click", function () { renderRegisterForm(panel, s, token); });
+      return;
+    }
+
+    panel.innerHTML = head +
+      /* 검색 최적화 지수 — 소속 인증을 받은 회원·운영자만 열린다. */
       '<div class="bp-index">' +
       '<div><h3>검색 최적화 지수 <span class="bp-index-tag">SEO · AEO · GEO</span></h3>' +
-      '<p>' + (canSeeIndex
-        ? "우리 치과가 검색엔진과 AI 답변에 어떻게 잡히는지 확인하고, 부족한 부분을 공식 브리핑으로 보강하세요."
-        : "운영자 승인을 받으면 열립니다. 승인 전에는 어떤 측정값도 전송되지 않습니다.") + "</p></div>" +
-      (canSeeIndex
-        ? '<a class="btn btn-primary btn-sm" href="/search-index/">검색 최적화 지수 열기</a>'
-        : '<span class="bp-index-lock">승인 후 열람</span>') +
+      "<p>우리 치과가 검색엔진과 AI 답변에 어떻게 잡히는지 확인하고, 부족한 부분을 공식 브리핑으로 보강하세요.</p></div>" +
+      '<a class="btn btn-primary btn-sm" href="/search-index/">검색 최적화 지수 열기</a>' +
       "</div>" +
       '<form class="bp-form bp-submit" data-bp-submit>' +
-      "<h3>브리핑 올리기</h3>" +
+      "<h3>공식 브리핑 작성</h3>" +
       '<label class="field"><span>제목</span><input name="title" required maxlength="120" placeholder="예: 토요일 오전 초진 접수 안내"></label>' +
       '<label class="field"><span>본문</span><textarea name="body" rows="6" required placeholder="확인된 사실만 적어 주세요. 진료시간·장비·진료과목처럼 근거가 있는 내용."></textarea></label>' +
       '<label class="field"><span>근거 출처 주소</span><input name="source_url" type="url" required placeholder="https://... (병원 공식 홈페이지·공지)"></label>' +
@@ -438,7 +530,6 @@
     var form = $("[data-bp-submit]", panel);
     var msg = $("[data-bp-submit-msg]", panel);
     var check = $("[data-bp-check]", panel);
-    // 확인일은 오늘로 미리 채워 두고, 필요하면 고친다.
     try {
       var d = new Date();
       var p2 = function (v) { return (v < 10 ? "0" : "") + v; };
@@ -505,8 +596,22 @@
     if (!root) return;
     var s = readSession();
     if (!s) {
-      root.innerHTML = '<div class="bp-note">운영자 계정으로 로그인해 주세요. ' +
-        '<a class="btn btn-primary btn-sm" href="/briefings/#apply">치과 회원 로그인</a></div>';
+      root.innerHTML = '<div class="bp-note">운영자 전용 화면입니다. ' +
+        '운영자 계정으로 로그인해 주세요.</div>' +
+        '<details class="bp-oplogin"><summary>운영자 로그인 (이메일)</summary>' +
+        '<form class="bp-form" data-bp-oplogin style="margin-top:12px">' +
+        '<label class="field"><span>이메일</span><input type="email" name="email" autocomplete="username" required></label>' +
+        '<label class="field"><span>비밀번호</span><input type="password" name="password" autocomplete="current-password" required></label>' +
+        '<button class="btn btn-primary" type="submit">로그인</button>' +
+        '<p class="bp-msg" data-bp-oplogin-msg></p></form></details>' +
+        '<p class="srcline">치과 회원은 <a href="/briefings/">공식 브리핑</a>에서 카카오·네이버·구글로 로그인합니다.</p>';
+      $("[data-bp-oplogin]", root).addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = e.target, msg = $("[data-bp-oplogin-msg]", root);
+        msg.textContent = "로그인 중…";
+        signIn(f.email.value.trim(), f.password.value).then(function () { loadAdmin(); })
+          .catch(function (err) { msg.textContent = err.message; });
+      });
       return;
     }
     root.innerHTML = '<p class="bp-msg">확인 중…</p>';
@@ -530,23 +635,116 @@
 
   function renderAdmin(root, token, s) {
     root.innerHTML =
-      '<div class="bp-who"><span class="bst st-approved">운영자</span> <b>' + esc(s.email) + "</b>" +
+      '<div class="bp-who"><span class="bst st-approved">운영자</span> <b>' + esc(s.email || "") + "</b>" +
       '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button></div>' +
-      '<h2 style="margin:18px 0 6px;font-size:17px">브리핑 승인</h2>' +
+      '<h2 style="margin:18px 0 6px;font-size:17px">소속 치과병원 인증 승인</h2>' +
+      '<p class="srcline">사업자등록증을 확인하고, DB에 등록된 치과병원 대표전화로 10초 확인 전화를 한 뒤 승인합니다.</p>' +
+      '<div class="bp-filter" data-adm-mstatus><button class="on" data-ms="pending">승인 대기</button>' +
+      '<button data-ms="verified">승인됨</button><button data-ms="rejected">반려</button><button data-ms="">전체</button></div>' +
+      '<div data-adm-members><p class="muted">불러오는 중…</p></div>' +
+      '<h2 style="margin:30px 0 6px;font-size:17px">브리핑 승인</h2>' +
       '<div class="bp-filter"><button class="on" data-adm="pending">승인 대기</button>' +
       '<button data-adm="approved">게시됨</button><button data-adm="rejected">반려</button>' +
       '<button data-adm="">전체</button></div>' +
-      '<div data-bp-admin-list><p class="muted">불러오는 중…</p></div>' +
-      '<h2 style="margin:30px 0 6px;font-size:17px">회원 승인 <span class="muted" style="font-weight:400;font-size:13px">치과 회원 자격을 운영자가 확인해 승인합니다</span></h2>' +
-      '<p class="srcline">가입만으로는 「검색 최적화 지수」를 볼 수 없습니다. 아래에서 <b>승인</b>한 회원만 열람할 수 있습니다. ' +
-      '치과 이름은 회원이 고른 번호를 서버가 정본(공개 치과 목록)에서 채우므로, 신청한 치과와 담당자 정보를 확인해 주세요.</p>' +
-      '<div class="bp-filter" data-adm-mstatus><button class="on" data-ms="pending">승인 대기</button>' +
-      '<button data-ms="verified">승인됨</button><button data-ms="rejected">반려</button><button data-ms="">전체</button></div>' +
-      '<div data-adm-members><p class="muted">불러오는 중…</p></div>';
+      '<div data-bp-admin-list><p class="muted">불러오는 중…</p></div>';
 
     $("[data-bp-logout]", root).addEventListener("click", signOut);
     var listBox = $("[data-bp-admin-list]", root);
+    var mBox = $("[data-adm-members]", root);
 
+    /* ── 회원(소속 인증) 승인 ─────────────────────────────────────── */
+    var MSTATUS = { pending: ["확인 중", "st-pending"], verified: ["승인됨", "st-approved"], rejected: ["반려", "st-rejected"] };
+    var clinicMap = {};
+    loadClinics().then(function (list) {
+      list.forEach(function (c) { clinicMap[String(c.id)] = c; });
+      if (mBox && !mBox._loaded) { loadMembers("pending"); mBox._loaded = true; }
+    });
+
+    function siteTel(c) { return (c && (c.phone || c.tel)) || ""; }
+
+    function loadMembers(status) {
+      if (!mBox) return;
+      mBox.innerHTML = '<p class="muted">불러오는 중…</p>';
+      withAuth(function (tk) {
+        return rpc("portal_admin_members", { p_portal_key: PORTAL, p_status: status || null }, tk);
+      }).then(function (res) {
+        if (!res || !res.ok) { mBox.innerHTML = '<p class="bp-msg">' + esc((res && (res.message || res.code)) || "오류") + "</p>"; return; }
+        var rows = res.rows || [];
+        if (!rows.length) { mBox.innerHTML = '<p class="muted">해당 상태의 회원이 없습니다.</p>'; return; }
+        mBox.innerHTML = rows.map(function (m) {
+          var st = MSTATUS[m.verified_status] || [m.verified_status, ""];
+          var c = clinicMap[String(m.entity_id || "")] || {};
+          var tel = siteTel(c);
+          var docBtn = m.doc_path
+            ? '<button class="btn btn-line btn-sm" type="button" data-doc="' + esc(m.id) + '">사업자등록증 보기</button>'
+            : '<span class="bp-tag">서류 없음 · 대표전화 확인 신청</span>';
+          var act = m.verified_status === "pending"
+            ? '<label class="field bp-note-field"><span>메모 (선택)</span><input type="text" data-mnote="' + esc(m.id) + '" placeholder="예: 대표전화 10초 확인 완료"></label>' +
+              '<div class="bp-actions"><button class="btn btn-primary btn-sm" data-mapprove="' + esc(m.id) + '">승인</button>' +
+              '<button class="btn btn-line btn-sm" data-mreject="' + esc(m.id) + '">반려</button></div>'
+            : '<div class="bp-actions"><button class="btn btn-line btn-sm" type="button" data-mapprove="' + esc(m.id) + '">' +
+              (m.verified_status === "verified" ? "승인 유지" : "다시 승인") + "</button>" +
+              (m.verified_status === "verified" ? '<button class="btn btn-line btn-sm" type="button" data-mreject="' + esc(m.id) + '">승인 취소·반려</button>' : "") + "</div>";
+          return '<article class="bp-card adm"><div class="bp-head"><span class="bst ' + st[1] + '">' + esc(st[0]) + "</span>" +
+            '<span class="bp-entity">' + esc(m.entity_name || "(치과명 없음)") + "</span>" +
+            '<span class="bp-dist">' + esc(m.district || "") + (m.entity_id ? " · 치과 #" + esc(m.entity_id) : "") + "</span>" +
+            '<span class="bp-date">' + esc(dateText(m.created_at)) + " 신청</span></div>" +
+            '<dl class="bp-clinic-info">' +
+            "<div><dt>상호</dt><dd>" + esc(m.entity_name || "") + "</dd></div>" +
+            "<div><dt>주소</dt><dd>" + esc(m.address || c.addr || "—") + "</dd></div>" +
+            "<div><dt>등록 대표전화</dt><dd>" + (tel ? '<a href="tel:' + esc(tel.replace(/[^0-9+]/g, "")) + '">' + esc(tel) + "</a>" : "—") + "</dd></div>" +
+            "</dl>" +
+            '<p class="srcline">담당자 ' + esc(m.contact_name || "") + (m.contact_title ? " · " + esc(m.contact_title) : "") +
+            (m.email && m.email.indexOf("@social.dentalfinder.onemacs.com") < 0 ? " · " + esc(m.email) : "") +
+            " · " + esc(providerLabel(m.provider) || "—") + " 로그인" +
+            (m.verify_method === "phone" ? " · 대표전화 확인 신청" : " · 사업자등록증 첨부") + "</p>" +
+            '<div class="bp-actions">' + docBtn + "</div>" +
+            (m.review_note ? '<p class="bp-note">메모: ' + esc(m.review_note) + "</p>" : "") + act + "</article>";
+        }).join("");
+      }).catch(function (err) { mBox.innerHTML = '<p class="bp-msg">' + esc(err.message) + "</p>"; });
+    }
+
+    $all("[data-ms]", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $all("[data-ms]", root).forEach(function (x) { x.classList.toggle("on", x === b); });
+        loadMembers(b.getAttribute("data-ms"));
+      });
+    });
+
+    if (mBox) mBox.addEventListener("click", function (e) {
+      var docBtn = e.target.closest("[data-doc]");
+      if (docBtn) {
+        docBtn.disabled = true;
+        var old = docBtn.textContent;
+        docBtn.textContent = "여는 중…";
+        fetch("/api/portal/doc-url?member_id=" + encodeURIComponent(docBtn.getAttribute("data-doc")), {
+          headers: { Authorization: "Bearer " + token }
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          docBtn.disabled = false;
+          docBtn.textContent = old;
+          if (!j || !j.ok || !j.url) { alert("사업자등록증을 열지 못했습니다. (" + ((j && j.code) || "오류") + ")"); return; }
+          window.open(j.url, "_blank", "noopener");
+        }).catch(function () { docBtn.disabled = false; docBtn.textContent = old; alert("사업자등록증을 열지 못했습니다."); });
+        return;
+      }
+      var ap = e.target.closest("[data-mapprove]");
+      var rj = e.target.closest("[data-mreject]");
+      if (!ap && !rj) return;
+      var id = (ap || rj).getAttribute(ap ? "data-mapprove" : "data-mreject");
+      var noteEl = $('[data-mnote="' + id + '"]', mBox);
+      var note = noteEl ? noteEl.value.trim() : "";
+      var status = ap ? "verified" : "rejected";
+      if (status === "rejected" && !confirm("이 회원의 소속 인증을 반려할까요? 반려된 계정은 브리핑 작성과 검색 최적화 지수를 쓸 수 없습니다.")) return;
+      (ap || rj).disabled = true;
+      withAuth(function (tk) {
+        return rpc("portal_member_decide", { p_member_id: id, p_status: status, p_note: note || null }, tk);
+      }).then(function (res) {
+        if (!res || !res.ok) { alert("처리하지 못했습니다: " + ((res && (res.message || res.code)) || "")); (ap || rj).disabled = false; return; }
+        loadMembers("pending");
+      }).catch(function (err) { alert(err.message); (ap || rj).disabled = false; });
+    });
+
+    /* ── 브리핑 승인 ─────────────────────────────────────────────── */
     function load(status) {
       listBox.innerHTML = '<p class="muted">불러오는 중…</p>';
       withAuth(function (tk) { return rpc("portal_admin_briefings", { p_portal_key: PORTAL, p_status: status || null }, tk); })
@@ -580,65 +778,6 @@
         load(b.getAttribute("data-adm"));
       });
     });
-
-    /* ── 회원 승인 ─────────────────────────────────────────────── */
-    var mBox = $("[data-adm-members]", root);
-    var MSTATUS = { pending: ["승인 대기", "st-pending"], verified: ["승인됨", "st-approved"], rejected: ["반려", "st-rejected"] };
-    function loadMembers(status) {
-      if (!mBox) return;
-      mBox.innerHTML = '<p class="muted">불러오는 중…</p>';
-      withAuth(function (tk) {
-        return rpc("portal_admin_members", { p_portal_key: PORTAL, p_status: status || null }, tk);
-      }).then(function (res) {
-        if (!res || !res.ok) { mBox.innerHTML = '<p class="bp-msg">' + esc((res && (res.message || res.code)) || "오류") + "</p>"; return; }
-        var rows = res.rows || [];
-        if (!rows.length) { mBox.innerHTML = '<p class="muted">해당 상태의 회원이 없습니다.</p>'; return; }
-        mBox.innerHTML = rows.map(function (m) {
-          var st = MSTATUS[m.verified_status] || [m.verified_status, ""];
-          var act = m.verified_status === "pending"
-            ? '<label class="field bp-note-field"><span>메모 (선택)</span><input type="text" data-mnote="' + esc(m.id) + '" placeholder="예: 사업자등록증 확인"></label>' +
-              '<div class="bp-actions"><button class="btn btn-primary btn-sm" data-mapprove="' + esc(m.id) + '">승인</button>' +
-              '<button class="btn btn-line btn-sm" data-mreject="' + esc(m.id) + '">반려</button></div>'
-            : '<div class="bp-actions"><button class="btn btn-line btn-sm" type="button" data-mapprove="' + esc(m.id) + '">' +
-              (m.verified_status === "verified" ? "승인 유지" : "다시 승인") + "</button>" +
-              (m.verified_status === "verified" ? '<button class="btn btn-line btn-sm" type="button" data-mreject="' + esc(m.id) + '">승인 취소·반려</button>' : "") + "</div>";
-          return '<article class="bp-card adm"><div class="bp-head"><span class="bst ' + st[1] + '">' + esc(st[0]) + '</span>' +
-            '<span class="bp-entity">' + esc(m.entity_name || "(치과명 없음)") + '</span>' +
-            '<span class="bp-dist">' + esc(m.district || "") + (m.entity_id ? " · 치과 #" + esc(m.entity_id) : "") + '</span>' +
-            '<span class="bp-date">' + esc(dateText(m.created_at)) + ' 가입</span></div>' +
-            '<p class="srcline">' + esc(m.contact_name || "") + (m.contact_title ? " · " + esc(m.contact_title) : "") +
-            (m.email ? " · " + esc(m.email) : "") + (m.role === "admin" ? " · 운영자" : "") + '</p>' +
-            (m.review_note ? '<p class="bp-note">메모: ' + esc(m.review_note) + "</p>" : "") + act + "</article>";
-        }).join("");
-      }).catch(function (err) { mBox.innerHTML = '<p class="bp-msg">' + esc(err.message) + "</p>"; });
-    }
-
-    $all("[data-ms]", root).forEach(function (b) {
-      b.addEventListener("click", function () {
-        $all("[data-ms]", root).forEach(function (x) { x.classList.toggle("on", x === b); });
-        loadMembers(b.getAttribute("data-ms"));
-      });
-    });
-
-    if (mBox) mBox.addEventListener("click", function (e) {
-      var ap = e.target.closest("[data-mapprove]");
-      var rj = e.target.closest("[data-mreject]");
-      if (!ap && !rj) return;
-      var id = (ap || rj).getAttribute(ap ? "data-mapprove" : "data-mreject");
-      var noteEl = $('[data-mnote="' + id + '"]', mBox);
-      var note = noteEl ? noteEl.value.trim() : "";
-      var status = ap ? "verified" : "rejected";
-      if (status === "rejected" && !confirm("이 회원을 반려할까요? 반려된 계정은 「검색 최적화 지수」를 볼 수 없습니다.")) return;
-      (ap || rj).disabled = true;
-      withAuth(function (tk) {
-        return rpc("portal_member_decide", { p_member_id: id, p_status: status, p_note: note || null }, tk);
-      }).then(function (res) {
-        if (!res || !res.ok) { alert("처리하지 못했습니다: " + ((res && (res.message || res.code)) || "")); (ap || rj).disabled = false; return; }
-        loadMembers("pending");
-      }).catch(function (err) { alert(err.message); (ap || rj).disabled = false; });
-    });
-
-    loadMembers("pending");
 
     listBox.addEventListener("click", function (e) {
       var ap = e.target.closest("[data-approve]");
