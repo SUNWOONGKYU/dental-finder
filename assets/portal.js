@@ -221,7 +221,7 @@
 
   /* ---------------------------------------------------------------- 치과 목록 */
   function loadClinics() {
-    return fetch("/briefings/clinics.json", { cache: "force-cache" })
+    return fetch("/briefings/clinics.json")
       .then(function (r) { return r.json(); })
       .then(function (list) { return Array.isArray(list) ? list : []; })
       .catch(function () { return []; });
@@ -236,7 +236,13 @@
   }
   function findClinic(list, label) {
     var v = String(label || "").trim();
-    for (var i = 0; i < list.length; i++) if (clinicLabel(list[i]) === v) return list[i];
+    if (!v) return null;
+    // 끝의 (#치과번호) 로 먼저 찾는다 — 목록 표기가 조금 달라도 번호가 맞으면 받는다.
+    var m = v.match(/\(#([0-9]{1,6})\)\s*$/);
+    if (m) {
+      for (var i = 0; i < list.length; i++) if (String(list[i].id) === m[1]) return list[i];
+    }
+    for (var j = 0; j < list.length; j++) if (clinicLabel(list[j]) === v) return list[j];
     // 이름만 적어도 유일하면 받아 준다.
     var hits = list.filter(function (c) { return c.name === v; });
     return hits.length === 1 ? hits[0] : null;
