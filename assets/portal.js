@@ -334,6 +334,10 @@
       });
     }).then(function (x) {
       var m = x.member;
+      if (m && m.role === "admin" && !m.entity_id) {
+        renderAdminCard(panel, s, x.token);
+        return;
+      }
       if (!m || !m.entity_id) {
         renderRegisterForm(panel, s, x.token);
         return;
@@ -349,8 +353,20 @@
     var prov = providerLabel((m && m.provider) || s.provider);
     var who = (m && m.contact_name) ? esc(m.contact_name) : "";
     var title = (m && m.contact_title) ? " · " + esc(m.contact_title) : "";
-    var mail = s.email && s.email.indexOf("@social.dentalfinder.onemacs.com") < 0 ? " · " + esc(s.email) : "";
-    return (prov ? '<span class="bst st-approved">' + esc(prov) + " 로그인</span> " : "") + (who ? "<b>" + who + "</b>" + title : "") + '<span class="muted">' + mail + "</span>";
+    var mail = s.email && s.email.indexOf("@social.dentalfinder.onemacs.com") < 0 ? esc(s.email) : "";
+    return (prov ? '<span class="bst st-approved">' + esc(prov) + " 로그인</span> " : "") +
+      (who || title ? "<b>" + who + "</b>" + title : "") +
+      (mail ? '<span class="muted">' + (who || title ? " · " : "") + mail + "</span>" : "");
+  }
+
+  /* 운영자 계정: 소속 인증 신청 대신 승인 화면으로 안내한다. */
+  function renderAdminCard(panel, s, token) {
+    panel.innerHTML =
+      '<div class="bp-who"><span class="bst st-approved">운영자</span> <b>' + esc(s.email || "") + "</b>" +
+      '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button></div>' +
+      '<div class="bp-note">운영자 계정입니다. 치과 회원의 소속 인증과 브리핑 승인은 ' +
+      '<a href="/briefings/admin/">승인 화면</a>에서 하고, 접속 현황은 <a href="/bot-stats/">접속 현황판</a>에서 봅니다.</div>';
+    $("[data-bp-logout]", panel).addEventListener("click", signOut);
   }
 
   /* ---------------------------------------------------------------- 소속 치과병원 인증 신청 */

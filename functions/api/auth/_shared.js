@@ -65,14 +65,16 @@ export function clearStateCookie(provider, origin) {
   return "df_oauth_state_" + provider + "=; Path=/api/auth/" + provider + "; Max-Age=0; HttpOnly; SameSite=Lax" + secure;
 }
 
-export function backToBriefings(origin, params) {
+export function backToBriefings(origin, params, cookie) {
   const h = new URLSearchParams(params).toString();
-  return Response.redirect(origin + "/briefings/#" + h, 302);
+  const headers = { location: origin + "/briefings/#" + h, "cache-control": "no-store" };
+  if (cookie) headers["set-cookie"] = cookie;
+  return new Response(null, { status: 302, headers: headers });
 }
 
 /** 사람이 읽는 오류 화면 대신, /briefings/ 로 돌려보내 화면에서 안내한다. */
-export function fail(origin, message, code) {
-  return backToBriefings(origin, { auth_error: message, auth_code: code || "error" });
+export function fail(origin, message, code, cookie) {
+  return backToBriefings(origin, { auth_error: message, auth_code: code || "error" }, cookie);
 }
 
 /**
@@ -104,10 +106,21 @@ export async function mintSession(env, { provider, id, display }) {
     return { ok: false, error: "generate_link_failed", detail: (gl && (gl.msg || gl.message)) || glText.slice(0, 200) };
   }
 
+  // 새로 만든 계정에는 generate_link 의 options.data 가 붙지 않을 수 있어 한 번 더 적는다.
+  if (gl.id) {
+    try {
+      await fetch(base + "/auth/v1/admin/users/" + gl.id, {
+        method: "PUT",
+        headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+        body: JSON.stringify({ user_metadata: { df_provider: provider, df_display: display || provider } })
+      });
+    } catch (e) {}
+  }
+
   const vRes = await fetch(base + "/auth/v1/verify", {
     method: "POST",
     headers: { apikey: anonKey(env), "Content-Type": "application/json" },
-    body: JSON.stringify({ type: "magiclink", token_hash: gl.hashed_token })
+    body: JSON.stringify({ type: gl.verification_type || "magiclink", token_hash: gl.hashed_token })
   });
   const vText = await vRes.text();
   let v = null;
