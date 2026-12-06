@@ -657,7 +657,8 @@
 
   function renderAdmin(root, token, s) {
     root.innerHTML =
-      '<div class="bp-who"><span class="bst st-approved">운영자</span> <b>' + esc(s.email || "") + "</b>" +
+      '<div class="bp-who"><span class="bst st-approved">운영자</span> <b>' +
+      esc(s.email && s.email.indexOf("@social.dentalfinder.onemacs.com") < 0 ? s.email : (providerLabel(s.provider) || "로그인") + " 계정") + "</b>" +
       '<button class="btn btn-line btn-sm" type="button" data-bp-logout>로그아웃</button></div>' +
       '<h2 style="margin:18px 0 6px;font-size:17px">소속 치과병원 인증 승인</h2>' +
       '<p class="srcline">사업자등록증을 확인하고, DB에 등록된 치과병원 대표전화로 10초 확인 전화를 한 뒤 승인합니다.</p>' +
@@ -736,6 +737,7 @@
     if (mBox) mBox.addEventListener("click", function (e) {
       var docBtn = e.target.closest("[data-doc]");
       if (docBtn) {
+        var win = window.open("", "_blank"); // 팝업 차단을 피하려면 클릭 순간에 먼저 연다.
         docBtn.disabled = true;
         var old = docBtn.textContent;
         docBtn.textContent = "여는 중…";
@@ -744,9 +746,18 @@
         }).then(function (r) { return r.json(); }).then(function (j) {
           docBtn.disabled = false;
           docBtn.textContent = old;
-          if (!j || !j.ok || !j.url) { alert("사업자등록증을 열지 못했습니다. (" + ((j && j.code) || "오류") + ")"); return; }
-          window.open(j.url, "_blank", "noopener");
-        }).catch(function () { docBtn.disabled = false; docBtn.textContent = old; alert("사업자등록증을 열지 못했습니다."); });
+          if (!j || !j.ok || !j.url) {
+            if (win) win.close();
+            alert("사업자등록증을 열지 못했습니다. (" + ((j && j.code) || "오류") + ")");
+            return;
+          }
+          if (win) win.location.href = j.url;
+          else window.location.href = j.url;
+        }).catch(function () {
+          if (win) win.close();
+          docBtn.disabled = false; docBtn.textContent = old;
+          alert("사업자등록증을 열지 못했습니다.");
+        });
         return;
       }
       var ap = e.target.closest("[data-mapprove]");
