@@ -96,4 +96,4 @@ Disallow: /api/
 Disallow: /briefings/admin/
 Disallow: /search-index/
 
-Sitemap: https://dentalfinder.onemacs.com/sitemap.xml
+Sitemap: https://dental.finderworld.org/sitemap.xml

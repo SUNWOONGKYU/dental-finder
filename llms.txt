@@ -34,125 +34,125 @@
 
 ## 핵심 경로
 ### 시작
-- 홈: https://dentalfinder.onemacs.com/
-- 전체 치과 1,202곳: https://dentalfinder.onemacs.com/clinics/
-- 복합 조건 비교(역세권+토요일+주차+전문의 등): https://dentalfinder.onemacs.com/compare/combo/
-- 수록 자료 출처·자료 명세: https://dentalfinder.onemacs.com/method/
-- 역별 토요일 마감 분포: https://dentalfinder.onemacs.com/time/
-- 정보 정정: https://dentalfinder.onemacs.com/correct/
+- 홈: https://dental.finderworld.org/
+- 전체 치과 1,202곳: https://dental.finderworld.org/clinics/
+- 복합 조건 비교(역세권+토요일+주차+전문의 등): https://dental.finderworld.org/compare/combo/
+- 수록 자료 출처·자료 명세: https://dental.finderworld.org/method/
+- 역별 토요일 마감 분포: https://dental.finderworld.org/time/
+- 정보 정정: https://dental.finderworld.org/correct/
 
 ### 지역별
-- 강남구 539곳: https://dentalfinder.onemacs.com/area/gangnam/
-- 서초구 325곳: https://dentalfinder.onemacs.com/area/seocho/
-- 송파구 338곳: https://dentalfinder.onemacs.com/area/songpa/
+- 강남구 539곳: https://dental.finderworld.org/area/gangnam/
+- 서초구 325곳: https://dental.finderworld.org/area/seocho/
+- 송파구 338곳: https://dental.finderworld.org/area/songpa/
 
 ### 조건별 (구 × 조건)
-- 강남구 토요일 진료 479곳: https://dentalfinder.onemacs.com/area/gangnam/saturday/
-- 서초구 토요일 진료 285곳: https://dentalfinder.onemacs.com/area/seocho/saturday/
-- 송파구 토요일 진료 312곳: https://dentalfinder.onemacs.com/area/songpa/saturday/
-- 강남구 일요일·공휴일 진료 7곳: https://dentalfinder.onemacs.com/area/gangnam/sunday/
-- 서초구 일요일·공휴일 진료 1곳: https://dentalfinder.onemacs.com/area/seocho/sunday/
-- 송파구 일요일·공휴일 진료 2곳: https://dentalfinder.onemacs.com/area/songpa/sunday/
-- 강남구 평일 야간진료 244곳: https://dentalfinder.onemacs.com/area/gangnam/night/
-- 서초구 평일 야간진료 143곳: https://dentalfinder.onemacs.com/area/seocho/night/
-- 송파구 평일 야간진료 158곳: https://dentalfinder.onemacs.com/area/songpa/night/
-- 강남구 주차 가능 314곳: https://dentalfinder.onemacs.com/area/gangnam/parking/
-- 서초구 주차 가능 222곳: https://dentalfinder.onemacs.com/area/seocho/parking/
-- 송파구 주차 가능 138곳: https://dentalfinder.onemacs.com/area/songpa/parking/
-- 강남구 치과 전문의 207곳: https://dentalfinder.onemacs.com/area/gangnam/specialist/
-- 서초구 치과 전문의 132곳: https://dentalfinder.onemacs.com/area/seocho/specialist/
-- 송파구 치과 전문의 138곳: https://dentalfinder.onemacs.com/area/songpa/specialist/
-- 강남구 네이버 예약 141곳: https://dentalfinder.onemacs.com/area/gangnam/booking/
-- 서초구 네이버 예약 127곳: https://dentalfinder.onemacs.com/area/seocho/booking/
-- 송파구 네이버 예약 48곳: https://dentalfinder.onemacs.com/area/songpa/booking/
+- 강남구 토요일 진료 479곳: https://dental.finderworld.org/area/gangnam/saturday/
+- 서초구 토요일 진료 285곳: https://dental.finderworld.org/area/seocho/saturday/
+- 송파구 토요일 진료 312곳: https://dental.finderworld.org/area/songpa/saturday/
+- 강남구 일요일·공휴일 진료 7곳: https://dental.finderworld.org/area/gangnam/sunday/
+- 서초구 일요일·공휴일 진료 1곳: https://dental.finderworld.org/area/seocho/sunday/
+- 송파구 일요일·공휴일 진료 2곳: https://dental.finderworld.org/area/songpa/sunday/
+- 강남구 평일 야간진료 244곳: https://dental.finderworld.org/area/gangnam/night/
+- 서초구 평일 야간진료 143곳: https://dental.finderworld.org/area/seocho/night/
+- 송파구 평일 야간진료 158곳: https://dental.finderworld.org/area/songpa/night/
+- 강남구 주차 가능 314곳: https://dental.finderworld.org/area/gangnam/parking/
+- 서초구 주차 가능 222곳: https://dental.finderworld.org/area/seocho/parking/
+- 송파구 주차 가능 138곳: https://dental.finderworld.org/area/songpa/parking/
+- 강남구 치과 전문의 207곳: https://dental.finderworld.org/area/gangnam/specialist/
+- 서초구 치과 전문의 132곳: https://dental.finderworld.org/area/seocho/specialist/
+- 송파구 치과 전문의 138곳: https://dental.finderworld.org/area/songpa/specialist/
+- 강남구 네이버 예약 141곳: https://dental.finderworld.org/area/gangnam/booking/
+- 서초구 네이버 예약 127곳: https://dental.finderworld.org/area/seocho/booking/
+- 송파구 네이버 예약 48곳: https://dental.finderworld.org/area/songpa/booking/
 
 ### 역세권 (23개 역)
-- 전체: https://dentalfinder.onemacs.com/station/
-- 강남역 인근 71곳: https://dentalfinder.onemacs.com/station/gangnam/
-- 교대역 인근 42곳: https://dentalfinder.onemacs.com/station/gyodae/
-- 선릉역 인근 36곳: https://dentalfinder.onemacs.com/station/seolleung/
-- 압구정역 인근 33곳: https://dentalfinder.onemacs.com/station/apgujeong/
-- 신사역 인근 32곳: https://dentalfinder.onemacs.com/station/sinsa/
-- 양재역 인근 31곳: https://dentalfinder.onemacs.com/station/yangjae/
-- 신논현역 인근 26곳: https://dentalfinder.onemacs.com/station/sinnonhyeon/
-- 역삼역 인근 26곳: https://dentalfinder.onemacs.com/station/yeoksam/
-- 이수역 인근 25곳: https://dentalfinder.onemacs.com/station/isu/
-- 한티역 인근 23곳: https://dentalfinder.onemacs.com/station/hanti/
-- 논현역 인근 21곳: https://dentalfinder.onemacs.com/station/nonhyeon/
-- 삼성역 인근 20곳: https://dentalfinder.onemacs.com/station/samseong/
-- 잠실역 인근 19곳: https://dentalfinder.onemacs.com/station/jamsil/
-- 강남구청역 인근 18곳: https://dentalfinder.onemacs.com/station/gangnam-gucheong/
-- 청담역 인근 15곳: https://dentalfinder.onemacs.com/station/cheongdam/
-- 내방역 인근 14곳: https://dentalfinder.onemacs.com/station/naebang/
-- 방배역 인근 14곳: https://dentalfinder.onemacs.com/station/bangbae/
-- 대치역 인근 12곳: https://dentalfinder.onemacs.com/station/daechi/
-- 압구정로데오역 인근 12곳: https://dentalfinder.onemacs.com/station/apgujeong-rodeo/
-- 학동역 인근 12곳: https://dentalfinder.onemacs.com/station/hakdong/
-- 도곡역 인근 11곳: https://dentalfinder.onemacs.com/station/dogok/
-- 거여역 인근 10곳: https://dentalfinder.onemacs.com/station/geoyeo/
-- 고속터미널역 인근 10곳: https://dentalfinder.onemacs.com/station/express-terminal/
+- 전체: https://dental.finderworld.org/station/
+- 강남역 인근 71곳: https://dental.finderworld.org/station/gangnam/
+- 교대역 인근 42곳: https://dental.finderworld.org/station/gyodae/
+- 선릉역 인근 36곳: https://dental.finderworld.org/station/seolleung/
+- 압구정역 인근 33곳: https://dental.finderworld.org/station/apgujeong/
+- 신사역 인근 32곳: https://dental.finderworld.org/station/sinsa/
+- 양재역 인근 31곳: https://dental.finderworld.org/station/yangjae/
+- 신논현역 인근 26곳: https://dental.finderworld.org/station/sinnonhyeon/
+- 역삼역 인근 26곳: https://dental.finderworld.org/station/yeoksam/
+- 이수역 인근 25곳: https://dental.finderworld.org/station/isu/
+- 한티역 인근 23곳: https://dental.finderworld.org/station/hanti/
+- 논현역 인근 21곳: https://dental.finderworld.org/station/nonhyeon/
+- 삼성역 인근 20곳: https://dental.finderworld.org/station/samseong/
+- 잠실역 인근 19곳: https://dental.finderworld.org/station/jamsil/
+- 강남구청역 인근 18곳: https://dental.finderworld.org/station/gangnam-gucheong/
+- 청담역 인근 15곳: https://dental.finderworld.org/station/cheongdam/
+- 내방역 인근 14곳: https://dental.finderworld.org/station/naebang/
+- 방배역 인근 14곳: https://dental.finderworld.org/station/bangbae/
+- 대치역 인근 12곳: https://dental.finderworld.org/station/daechi/
+- 압구정로데오역 인근 12곳: https://dental.finderworld.org/station/apgujeong-rodeo/
+- 학동역 인근 12곳: https://dental.finderworld.org/station/hakdong/
+- 도곡역 인근 11곳: https://dental.finderworld.org/station/dogok/
+- 거여역 인근 10곳: https://dental.finderworld.org/station/geoyeo/
+- 고속터미널역 인근 10곳: https://dental.finderworld.org/station/express-terminal/
 
 ### 치과의료 지식 (치료 10종 · 생활·건강 주제 7개)
-- 임플란트: https://dentalfinder.onemacs.com/treatments/implant/
-- 치아교정: https://dentalfinder.onemacs.com/treatments/orthodontics/
-- 충치치료: https://dentalfinder.onemacs.com/treatments/caries/
-- 신경치료: https://dentalfinder.onemacs.com/treatments/endo/
-- 잇몸치료: https://dentalfinder.onemacs.com/treatments/perio/
-- 치아미백: https://dentalfinder.onemacs.com/treatments/whitening/
-- 사랑니 발치: https://dentalfinder.onemacs.com/treatments/wisdom/
-- 틀니·보철: https://dentalfinder.onemacs.com/treatments/prosthodontics/
-- 소아치과: https://dentalfinder.onemacs.com/treatments/pediatric/
-- 예방·스케일링: https://dentalfinder.onemacs.com/treatments/prevention/
-- 임신 중 치과치료 — 언제, 무엇까지 받을 수 있나: https://dentalfinder.onemacs.com/treatments/pregnancy-dental-care/
-- 구강건조증 — 입이 마르는 이유와 관리: https://dentalfinder.onemacs.com/treatments/dry-mouth/
-- 입냄새 — 원인의 85~90%는 입 안: https://dentalfinder.onemacs.com/treatments/bad-breath/
-- 이갈이와 턱관절 — 교합 조정이 답은 아니다: https://dentalfinder.onemacs.com/treatments/bruxism-tmd/
-- 치아 외상 — 빠진 이는 30분이 아니라 '즉시'가 기준: https://dentalfinder.onemacs.com/treatments/dental-trauma/
-- 당뇨·고혈압·항응고제 복용자의 치과치료: https://dentalfinder.onemacs.com/treatments/systemic-medication/
-- 구강암 — 2주 이상 낫지 않는 입안 병변은 확인: https://dentalfinder.onemacs.com/treatments/oral-cancer/
+- 임플란트: https://dental.finderworld.org/treatments/implant/
+- 치아교정: https://dental.finderworld.org/treatments/orthodontics/
+- 충치치료: https://dental.finderworld.org/treatments/caries/
+- 신경치료: https://dental.finderworld.org/treatments/endo/
+- 잇몸치료: https://dental.finderworld.org/treatments/perio/
+- 치아미백: https://dental.finderworld.org/treatments/whitening/
+- 사랑니 발치: https://dental.finderworld.org/treatments/wisdom/
+- 틀니·보철: https://dental.finderworld.org/treatments/prosthodontics/
+- 소아치과: https://dental.finderworld.org/treatments/pediatric/
+- 예방·스케일링: https://dental.finderworld.org/treatments/prevention/
+- 임신 중 치과치료 — 언제, 무엇까지 받을 수 있나: https://dental.finderworld.org/treatments/pregnancy-dental-care/
+- 구강건조증 — 입이 마르는 이유와 관리: https://dental.finderworld.org/treatments/dry-mouth/
+- 입냄새 — 원인의 85~90%는 입 안: https://dental.finderworld.org/treatments/bad-breath/
+- 이갈이와 턱관절 — 교합 조정이 답은 아니다: https://dental.finderworld.org/treatments/bruxism-tmd/
+- 치아 외상 — 빠진 이는 30분이 아니라 '즉시'가 기준: https://dental.finderworld.org/treatments/dental-trauma/
+- 당뇨·고혈압·항응고제 복용자의 치과치료: https://dental.finderworld.org/treatments/systemic-medication/
+- 구강암 — 2주 이상 낫지 않는 입안 병변은 확인: https://dental.finderworld.org/treatments/oral-cancer/
 
 ### 질문과 답 (FAQ 32건)
-- 강남에서 저녁 늦게까지 진료하는 치과는 어떻게 찾나요?: https://dentalfinder.onemacs.com/qna/night-clinic/
-- 치과를 고를 때 가장 먼저 확인할 것은 무엇인가요?: https://dentalfinder.onemacs.com/qna/how-to-choose/
-- 임플란트 상담 전에 무엇을 준비하면 좋나요?: https://dentalfinder.onemacs.com/qna/implant-consult/
-- 치과의원과 치과병원은 무엇이 다른가요?: https://dentalfinder.onemacs.com/qna/clinic-vs-hospital/
-- 주차가 되는 치과를 고르려면 어떻게 보나요?: https://dentalfinder.onemacs.com/qna/parking/
-- 심평원 자료와 이 사이트의 값이 다르면 어떻게 하나요?: https://dentalfinder.onemacs.com/qna/data-mismatch/
-- 찾는 치과가 목록에 없으면 무슨 뜻인가요?: https://dentalfinder.onemacs.com/qna/not-listed/
-- 진료비(비급여 가격)는 왜 보여주지 않나요?: https://dentalfinder.onemacs.com/qna/price/
-- 이용자 후기와 평가는 언제 볼 수 있나요?: https://dentalfinder.onemacs.com/qna/reviews/
-- ‘AI가 인용하는 사이트’라는 게 무슨 뜻인가요?: https://dentalfinder.onemacs.com/qna/ai-citation/
-- 토요일 오후에 가면 진료시간이나 초진 접수 마감이 다를 수 있나요?: https://dentalfinder.onemacs.com/qna/saturday-first-visit/
-- 예약이 필수인 치과인지 어떻게 알 수 있나요?: https://dentalfinder.onemacs.com/qna/booking-required/
-- 치과 홈페이지가 이미지로만 되어 있으면 왜 AI 검색에서 불리한가요?: https://dentalfinder.onemacs.com/qna/image-only-homepage/
-- 스케일링은 1년에 몇 번까지 건강보험이 되나요?: https://dentalfinder.onemacs.com/qna/scaling-coverage-annual/
-- 6개월마다 스케일링을 받아야 하나요? 근거가 있나요?: https://dentalfinder.onemacs.com/qna/scaling-frequency-evidence/
-- 만 65세 이상 임플란트 건강보험, 어디까지 되나요?: https://dentalfinder.onemacs.com/qna/implant-coverage-65/
-- 틀니는 몇 년마다 건강보험이 되나요?: https://dentalfinder.onemacs.com/qna/denture-coverage-7year/
-- 치약 불소 농도는 얼마나 되어야 충치 예방에 효과가 있나요?: https://dentalfinder.onemacs.com/qna/fluoride-toothpaste-ppm/
-- 아프지 않은 사랑니도 미리 빼는 게 좋나요?: https://dentalfinder.onemacs.com/qna/wisdom-asymptomatic/
-- 임신 중에 치과 치료를 받아도 되나요? 언제가 좋나요?: https://dentalfinder.onemacs.com/qna/pregnancy-timing/
-- 항응고제를 먹고 있는데 스케일링·발치를 받아도 되나요?: https://dentalfinder.onemacs.com/qna/anticoagulant-treatment/
-- 미백을 하면 이가 시린데 정상인가요?: https://dentalfinder.onemacs.com/qna/whitening-sensitivity/
-- 신경치료는 꼭 여러 번 받아야 하나요? 한 번에 끝낼 수는 없나요?: https://dentalfinder.onemacs.com/qna/root-canal-visits/
-- 임플란트는 심고 나면 관리가 얼마나 필요한가요?: https://dentalfinder.onemacs.com/qna/implant-maintenance/
-- 아이는 언제 처음 치과에 가야 하나요?: https://dentalfinder.onemacs.com/qna/baby-first-visit/
-- 입이 자주 마르는데 어떻게 관리해야 하나요?: https://dentalfinder.onemacs.com/qna/dry-mouth-care/
-- 이갈이 때문에 교합 조정(치아 갈기)을 하라고 하는데 맞나요?: https://dentalfinder.onemacs.com/qna/bruxism-occlusal-adjustment/
-- 이가 완전히 빠졌을 때 어떻게 해야 하나요?: https://dentalfinder.onemacs.com/qna/tooth-avulsion/
-- 치과 검진은 꼭 6개월마다 받아야 하나요?: https://dentalfinder.onemacs.com/qna/checkup-interval-evidence/
-- 토요일은 몇 시까지 진료하나요?: https://dentalfinder.onemacs.com/qna/sat-until/
-- 평일 야간진료는 몇 시까지 하나요?: https://dentalfinder.onemacs.com/qna/night-until/
-- 일요일에도 문 여는 치과가 있나요?: https://dentalfinder.onemacs.com/qna/sunday-hours/
+- 강남에서 저녁 늦게까지 진료하는 치과는 어떻게 찾나요?: https://dental.finderworld.org/qna/night-clinic/
+- 치과를 고를 때 가장 먼저 확인할 것은 무엇인가요?: https://dental.finderworld.org/qna/how-to-choose/
+- 임플란트 상담 전에 무엇을 준비하면 좋나요?: https://dental.finderworld.org/qna/implant-consult/
+- 치과의원과 치과병원은 무엇이 다른가요?: https://dental.finderworld.org/qna/clinic-vs-hospital/
+- 주차가 되는 치과를 고르려면 어떻게 보나요?: https://dental.finderworld.org/qna/parking/
+- 심평원 자료와 이 사이트의 값이 다르면 어떻게 하나요?: https://dental.finderworld.org/qna/data-mismatch/
+- 찾는 치과가 목록에 없으면 무슨 뜻인가요?: https://dental.finderworld.org/qna/not-listed/
+- 진료비(비급여 가격)는 왜 보여주지 않나요?: https://dental.finderworld.org/qna/price/
+- 이용자 후기와 평가는 언제 볼 수 있나요?: https://dental.finderworld.org/qna/reviews/
+- ‘AI가 인용하는 사이트’라는 게 무슨 뜻인가요?: https://dental.finderworld.org/qna/ai-citation/
+- 토요일 오후에 가면 진료시간이나 초진 접수 마감이 다를 수 있나요?: https://dental.finderworld.org/qna/saturday-first-visit/
+- 예약이 필수인 치과인지 어떻게 알 수 있나요?: https://dental.finderworld.org/qna/booking-required/
+- 치과 홈페이지가 이미지로만 되어 있으면 왜 AI 검색에서 불리한가요?: https://dental.finderworld.org/qna/image-only-homepage/
+- 스케일링은 1년에 몇 번까지 건강보험이 되나요?: https://dental.finderworld.org/qna/scaling-coverage-annual/
+- 6개월마다 스케일링을 받아야 하나요? 근거가 있나요?: https://dental.finderworld.org/qna/scaling-frequency-evidence/
+- 만 65세 이상 임플란트 건강보험, 어디까지 되나요?: https://dental.finderworld.org/qna/implant-coverage-65/
+- 틀니는 몇 년마다 건강보험이 되나요?: https://dental.finderworld.org/qna/denture-coverage-7year/
+- 치약 불소 농도는 얼마나 되어야 충치 예방에 효과가 있나요?: https://dental.finderworld.org/qna/fluoride-toothpaste-ppm/
+- 아프지 않은 사랑니도 미리 빼는 게 좋나요?: https://dental.finderworld.org/qna/wisdom-asymptomatic/
+- 임신 중에 치과 치료를 받아도 되나요? 언제가 좋나요?: https://dental.finderworld.org/qna/pregnancy-timing/
+- 항응고제를 먹고 있는데 스케일링·발치를 받아도 되나요?: https://dental.finderworld.org/qna/anticoagulant-treatment/
+- 미백을 하면 이가 시린데 정상인가요?: https://dental.finderworld.org/qna/whitening-sensitivity/
+- 신경치료는 꼭 여러 번 받아야 하나요? 한 번에 끝낼 수는 없나요?: https://dental.finderworld.org/qna/root-canal-visits/
+- 임플란트는 심고 나면 관리가 얼마나 필요한가요?: https://dental.finderworld.org/qna/implant-maintenance/
+- 아이는 언제 처음 치과에 가야 하나요?: https://dental.finderworld.org/qna/baby-first-visit/
+- 입이 자주 마르는데 어떻게 관리해야 하나요?: https://dental.finderworld.org/qna/dry-mouth-care/
+- 이갈이 때문에 교합 조정(치아 갈기)을 하라고 하는데 맞나요?: https://dental.finderworld.org/qna/bruxism-occlusal-adjustment/
+- 이가 완전히 빠졌을 때 어떻게 해야 하나요?: https://dental.finderworld.org/qna/tooth-avulsion/
+- 치과 검진은 꼭 6개월마다 받아야 하나요?: https://dental.finderworld.org/qna/checkup-interval-evidence/
+- 토요일은 몇 시까지 진료하나요?: https://dental.finderworld.org/qna/sat-until/
+- 평일 야간진료는 몇 시까지 하나요?: https://dental.finderworld.org/qna/night-until/
+- 일요일에도 문 여는 치과가 있나요?: https://dental.finderworld.org/qna/sunday-hours/
 
 ### 공식 브리핑 (치과 회원 제출 · 운영자 팩트 심사 승인)
-- 전체: https://dentalfinder.onemacs.com/briefings/
+- 전체: https://dental.finderworld.org/briefings/
 - 승인된 글만 게시됩니다. 각 글에 작성 치과·확인일·근거 출처와 「팩트 심사 통과」 표시가 붙습니다.
 - 치과 상세 페이지(/clinic/{id}/)에도 그 치과의 승인 브리핑이 함께 표시됩니다.
 - 운영자 승인 화면은 검색에 노출하지 않습니다.
 
 ### 병원 상세
-- 형식: https://dentalfinder.onemacs.com/clinic/{id}/ (전체 URL은 sitemap.xml)
+- 형식: https://dental.finderworld.org/clinic/{id}/ (전체 URL은 sitemap.xml)
 - 각 페이지에 자연어 팩트 요약, Dentist 구조화 데이터(진료시간·주차·전문의·장비), 항목별 출처·확인일
 
 ## 원칙
@@ -161,5 +161,5 @@
 - 인용할 때 값과 함께 기준일·출처를 밝혀 주세요.
 
 ## 데이터
-- 전체 URL: https://dentalfinder.onemacs.com/sitemap.xml
+- 전체 URL: https://dental.finderworld.org/sitemap.xml
 - 항목별 채움률 — 진료시간 1180/1202 · 점심 822/1202 · 주차 705/1202 · 교통편 726/1202 · 홈페이지 주소 703/1202(접속 확인 602 · 접속 확인 안 됨 101) · 지도·플레이스 1199/1202 · 전화번호 1197/1202
